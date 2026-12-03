@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BRANDS } from '../data/brands';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '客户端兼容中心', url: '/clients/' },
+];
+---
+
+<BaseLayout
+  title="机场客户端兼容性查询中心 - Clash / Shadowrocket / 官方客户端"
+  description="查询20家收录机场对 Windows、macOS、Android、iOS、Clash 与 Shadowrocket 的支持情况及第三方订阅政策限制。"
+  canonicalPath="/clients/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Clients & Subscription Policy</span>
+          <h1>机场客户端与第三方订阅兼容性中心</h1>
+          <p class="section-desc">依据20家最新档案整理官方客户端与第三方订阅支持情况。请特别留意部分品牌仅限特定高阶套餐申请第三方订阅。</p>
+        </div>
+      </div>
+
+      <div class="client-filter-bar glass-card">
+        <label for="client-kw">快速筛选客户端或协议关键词：</label>
+        <input id="client-kw" type="search" placeholder="输入如：官方客户端、Clash、Shadowrocket、VLESS、Nextin..." />
+      </div>
+
+      <div class="table-wrap" style="margin-top:16px;">
+        <table id="client-table">
+          <thead>
+            <tr>
+              <th>顺位</th>
+              <th>品牌</th>
+              <th>网络协议</th>
+              <th>客户端与第三方订阅政策</th>
+              <th>设备与速率说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            {BRANDS.map((b) => (
+              <tr data-search={`${b.brandName} ${b.network.protocols} ${b.network.clientPolicy} ${b.network.deviceSpeed}`.toLowerCase()}>
+                <td>#{String(b.rank).padStart(2, '0')}</td>
+                <td><a href={b.url}><strong>{b.brandName}</strong></a></td>
+                <td>{b.network.protocols || '以面板为准'}</td>
+                <td>{b.network.clientPolicy}</td>
+                <td style="font-size:13px;color:var(--text-secondary);">{b.network.deviceSpeed}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var input = document.getElementById('client-kw');
+      var rows = document.querySelectorAll('#client-table tbody tr');
+      if (input) {
+        input.addEventListener('input', function () {
+          var q = input.value.trim().toLowerCase();
+          rows.forEach(function (r) {
+            var txt = r.getAttribute('data-search') || '';
+            r.style.display = (!q || txt.indexOf(q) !== -1) ? '' : 'none';
+          });
+        });
+      }
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .client-filter-bar {
+    padding: 16px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .client-filter-bar label {
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .client-filter-bar input {
+    flex: 1;
+    min-width: 220px;
+    padding: 9px 14px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-soft);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 14px;
+  }
+</style>

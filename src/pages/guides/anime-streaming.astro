@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '知识指南', url: '/guides/' },
+  { name: '动漫影音需求指南', url: '/guides/anime-streaming/' },
+];
+---
+
+<BaseLayout
+  title="动漫追番与影音网络指南 - 追番流量规划与套餐建议 - 二次元机场"
+  description="针对动漫爱好者与日常影音用户的网络流量规划指南：估算720p/1080p/4K番剧流量需求，严禁虚构流媒体解锁承诺。"
+  canonicalPath="/guides/anime-streaming/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container guide-wrap">
+      <div class="glass-card guide-body">
+        <span class="badge">S 级栏目 · 动漫与日常影音</span>
+        <h1>动漫追番与日常影音网络选购指南</h1>
+        <p>对于喜欢浏览二次元插画站、海外视频网站与追新番的用户来说，选购重点在于<strong>月度流量余量</strong>与<strong>节点稳定性</strong>。需要明确声明：本站不根据品牌名称或宣传文案直接推断任何特定动漫流媒体平台一定能正常访问或解锁。</p>
+
+        <h2>一、不同追番频率对应的流量建议</h2>
+        <ul>
+          <li><strong>轻度追番（每周 3–5 集 1080p + 日常浏览）：</strong>月消耗约 50GB–100GB，可选 100GB–120GB 入门档（如灵动云拂风、暮光加速基础版）。</li>
+          <li><strong>中度追番（每日观看 1–2 小时 1080p）：</strong>月消耗约 130GB–220GB，建议选择微风网络乘风（200GB）或灵动云驭浪（300GB）。</li>
+          <li><strong>4K 影音与多设备家庭共享：</strong>建议 300GB–700GB 起步，避免月底限速或频繁加购流量包。</li>
+        </ul>
+
+        <div class="guide-cta">
+          <a href="/tools/traffic/" class="btn btn-primary btn-sm">测算追番月流量 →</a>
+          <a href="/articles/anime-fans-monthly-traffic-planning/" class="btn btn-outline btn-sm">阅读详细流量规划文章 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .guide-wrap { max-width: 920px; }
+  .guide-body { padding: 28px; }
+  .guide-body ul { line-height: 1.85; color: var(--text-secondary); }
+  .guide-cta { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+</style>

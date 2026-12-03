@@ -1,0 +1,191 @@
+{
+  "rank": 19,
+  "id": "lightspeed",
+  "slug": "lightspeed",
+  "url": "/brands/lightspeed/",
+  "brandName": "光速云 LightSpeed",
+  "englishName": "LightSpeed",
+  "alias": "—",
+  "positioning": "专线机场，月付套餐 IEPL、轻量版 IPLC，有美国原生家宽 IP 定制",
+  "affiliateUrl": "https://eszqd.guangzssytt.cyou/#/?code=nnRRD56A",
+  "officialSiteRef": "以服务商推广入口及最新公告为准",
+  "minMonthlyPrice": null,
+  "minMonthlyPlanName": "轻量版",
+  "minMonthlyTraffic": "69GB/月（另有59GB记录）",
+  "minMonthlyText": "",
+  "minYearlyPrice": null,
+  "minYearlyMonthlyEq": null,
+  "minYearlyPlanName": "轻量版",
+  "minYearlyTraffic": "69GB/月（另有59GB记录）",
+  "minYearlyText": "",
+  "plans": [
+    {
+      "name": "轻量版",
+      "traffic": "69GB/月（另有59GB记录）",
+      "trafficGB": 69,
+      "monthly": null,
+      "quarterly": null,
+      "halfYearly": null,
+      "yearly": null,
+      "twoYear": null,
+      "threeYear": null,
+      "oneTime": null,
+      "raw": {
+        "套餐": "轻量版",
+        "流量": "69GB/月（另有59GB记录）",
+        "月付（元）": "—",
+        "年付（元）": "99",
+        "一次性（元）": "—"
+      }
+    },
+    {
+      "name": "极速版",
+      "traffic": "168GB/月",
+      "trafficGB": 168,
+      "monthly": null,
+      "quarterly": null,
+      "halfYearly": null,
+      "yearly": null,
+      "twoYear": null,
+      "threeYear": null,
+      "oneTime": null,
+      "raw": {
+        "套餐": "极速版",
+        "流量": "168GB/月",
+        "月付（元）": "25",
+        "年付（元）": "—",
+        "一次性（元）": "—"
+      }
+    },
+    {
+      "name": "流光版",
+      "traffic": "268GB/月",
+      "trafficGB": 268,
+      "monthly": null,
+      "quarterly": null,
+      "halfYearly": null,
+      "yearly": null,
+      "twoYear": null,
+      "threeYear": null,
+      "oneTime": null,
+      "raw": {
+        "套餐": "流光版",
+        "流量": "268GB/月",
+        "月付（元）": "34",
+        "年付（元）": "—",
+        "一次性（元）": "—"
+      }
+    },
+    {
+      "name": "量子版",
+      "traffic": "568GB/月",
+      "trafficGB": 568,
+      "monthly": null,
+      "quarterly": null,
+      "halfYearly": null,
+      "yearly": null,
+      "twoYear": null,
+      "threeYear": null,
+      "oneTime": null,
+      "raw": {
+        "套餐": "量子版",
+        "流量": "568GB/月",
+        "月付（元）": "68",
+        "年付（元）": "—",
+        "一次性（元）": "—"
+      }
+    },
+    {
+      "name": "无界版",
+      "traffic": "900GB/月",
+      "trafficGB": 900,
+      "monthly": null,
+      "quarterly": null,
+      "halfYearly": null,
+      "yearly": null,
+      "twoYear": null,
+      "threeYear": null,
+      "oneTime": null,
+      "raw": {
+        "套餐": "无界版",
+        "流量": "900GB/月",
+        "月付（元）": "138",
+        "年付（元）": "—",
+        "一次性（元）": "—"
+      }
+    },
+    {
+      "name": "147流量包",
+      "traffic": "247GB总量",
+      "trafficGB": 247,
+      "isOneTime": true,
+      "monthly": null,
+      "quarterly": null,
+      "halfYearly": null,
+      "yearly": null,
+      "twoYear": null,
+      "threeYear": null,
+      "oneTime": null,
+      "raw": {
+        "套餐": "147流量包",
+        "流量": "247GB总量",
+        "月付（元）": "—",
+        "年付（元）": "—",
+        "一次性（元）": "147"
+      }
+    },
+    {
+      "name": "定制版",
+      "traffic": "500GB/月",
+      "trafficGB": 500,
+      "monthly": null,
+      "quarterly": null,
+      "halfYearly": null,
+      "yearly": null,
+      "twoYear": null,
+      "threeYear": null,
+      "oneTime": null,
+      "raw": {
+        "套餐": "定制版",
+        "流量": "500GB/月",
+        "月付（元）": "680",
+        "年付（元）": "—",
+        "一次性（元）": "—"
+      }
+    }
+  ],
+  "coupon": {
+    "code": "AMM",
+    "discountText": "8折（用户已核实）",
+    "discountRate": 0.8,
+    "verifiedByUser": true,
+    "condition": "适用套餐与有效期以结账页面显示为准",
+    "rawNote": "`AMM`；8 折（用户已核实，优惠20%）；具体适用范围以结算为准，历史资料称部分年付及特价包不参与。"
+  },
+  "network": {
+    "lineType": "月付套餐为 IEPL 专线，轻量版为 IPLC 专线",
+    "lineConfirmedByUser": false,
+    "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，50+ 个节点",
+    "protocols": "VLESS、Shadowsocks",
+    "clientPolicy": "",
+    "deviceSpeed": "",
+    "afterSales": ""
+  },
+  "testEvidence": [
+    "第三方报告：2026-08-11 14:32，MAI-TEST-BOT / 联通5Gbps，平均下载约481Mbps、RTT约80ms（机场V报告）。原始截图未导入，非本站实测，不能视为当前速度或长期稳定性。"
+  ],
+  "recommendations": [
+    "低用量可比较轻量年包；日常较大用量可比较极速、流光档；低频备用可比较按量包。先短周期验证自身网络表现，不保证特定服务解锁。"
+  ],
+  "seoHints": [
+    "光速云、LightSpeed机场、光速云VPN、光速云套餐价格、光速云优惠码、光速云年付、光速云节点、光速云客户端、光速云怎么样。",
+    "内容方向：套餐流量与价格对比、按量包与周期包区别、节点测试条件及实际订阅权限。"
+  ],
+  "sourceConstraints": [
+    "近期套餐及节点历史档案：https://aiwangluounk.my/brands/guangsuyun/",
+    "另一价格版本、历史测试：https://jichangv.world/jichang/guangsuyun/",
+    "旧入门价格参考：https://jichangwenda.org/compare/guangsu-vs-xingdaomeng/",
+    "用户确认优惠码AMM为8折；未独立验券。公开来源可能相互转载，实际价格、线路和节点数量以购买时确认结果为准。遵循总索引规则。"
+  ],
+  "verifiedDate": "2026-12-03"
+}

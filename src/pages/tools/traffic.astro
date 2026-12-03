@@ -1,0 +1,138 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '实用工具中心', url: '/tools/' },
+  { name: '流量需求计算器', url: '/tools/traffic/' },
+];
+---
+
+<BaseLayout
+  title="机场流量需求计算器 - 追番与日常月流量估算 - 二次元机场"
+  description="根据每日视频观看时长、清晰度（720p/1080p/4K）、网页浏览与设备数量估算月度 GB 流量需求，辅助选择合适档位。"
+  canonicalPath="/tools/traffic/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Traffic Estimator · 仅供参考估算</span>
+          <h1>机场流量需求计算器</h1>
+          <p class="section-desc">提示：本计算结果基于通用视频码率与日常网页流量模型推算，仅作选购参考估算，不保证实际用量。</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="glass-card tc-panel">
+          <div class="form-row">
+            <label for="tc-hours">每日海外视频/追番时长（小时）：<strong id="tc-hours-val">1.5</strong> 小时</label>
+            <input id="tc-hours" type="range" min="0" max="8" step="0.5" value="1.5" />
+          </div>
+          <div class="form-row">
+            <label for="tc-quality">主要视频画质</label>
+            <select id="tc-quality">
+              <option value="0.8">720p 高清 (约 0.8 GB/小时)</option>
+              <option value="1.8" selected>1080p 全高清 (约 1.8 GB/小时)</option>
+              <option value="5.5">4K 超高清 (约 5.5 GB/小时)</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="tc-web">每日网页/插画/AI工具/社交浏览（小时）：<strong id="tc-web-val">2</strong> 小时</label>
+            <input id="tc-web" type="range" min="0.5" max="10" step="0.5" value="2" />
+          </div>
+          <div class="form-row">
+            <label for="tc-devices">同时使用设备数（倍增参考系数）</label>
+            <select id="tc-devices">
+              <option value="1" selected>1–2 台个人设备（单人串行使用）</option>
+              <option value="1.35">3 台以上多设备并行</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="glass-card tc-result" id="tc-output"></div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var hrs = document.getElementById('tc-hours');
+      var hrsVal = document.getElementById('tc-hours-val');
+      var qual = document.getElementById('tc-quality');
+      var web = document.getElementById('tc-web');
+      var webVal = document.getElementById('tc-web-val');
+      var dev = document.getElementById('tc-devices');
+      var out = document.getElementById('tc-output');
+
+      function calc() {
+        var h = Number(hrs.value);
+        var q = Number(qual.value);
+        var w = Number(web.value);
+        var d = Number(dev.value);
+        hrsVal.textContent = String(h);
+        webVal.textContent = String(w);
+
+        var dailyGB = h * q + w * 0.25;
+        var monthlyGB = Math.round(dailyGB * 30 * d);
+        var tier = monthlyGB <= 100 ? '60GB–120GB 入门档（如灵动云拂风 100GB、无忧连接 100GB）'
+          : monthlyGB <= 220 ? '150GB–200GB 标准档（如飞猫云 150GB、微风网络 200GB）'
+          : monthlyGB <= 350 ? '300GB 进阶档（如灵动云驭浪 300GB）'
+          : '500GB–1.5TB 重度档（如灵动云破晓 700GB / 凌霄 1.5TB）';
+
+        out.innerHTML =
+          '<span class="badge">月度估算结果（非实际保证）</span>' +
+          '<div class="res-big"><span>预计每月需求：</span><strong>约 ' + monthlyGB + ' GB / 月</strong></div>' +
+          '<p><strong>建议匹配档位：</strong>' + tier + '</p>' +
+          '<p style="font-size:13px;color:var(--text-muted);margin:0;">提醒：若使用 2x 以上倍率节点或频繁下载大文件，实际扣除流量将高于本估算值。</p>' +
+          '<div style="margin-top:12px;"><a href="/tools/match/?minTraffic=' + monthlyGB + '" class="btn btn-primary btn-sm">去需求匹配器筛选对应套餐 →</a></div>';
+      }
+
+      [hrs, qual, web, dev].forEach(function (el) {
+        el.addEventListener('input', calc);
+        el.addEventListener('change', calc);
+      });
+      calc();
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .tc-panel, .tc-result {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .form-row label {
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .form-row select {
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-soft);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: inherit;
+  }
+  .res-big {
+    font-size: 17px;
+    padding: 12px 14px;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-sm);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .res-big strong {
+    font-size: 24px;
+    color: var(--brand-purple);
+  }
+</style>

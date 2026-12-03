@@ -1,0 +1,117 @@
+---
+import type { CharacterProfile } from '../data/characters';
+
+interface Props {
+  character: CharacterProfile;
+  eager?: boolean;
+  className?: string;
+}
+
+const { character, eager = false, className = '' } = Astro.props;
+---
+
+<div
+  class={`char-visual ${className}`}
+  style={`--char-primary: ${character.primaryColor}; --char-secondary: ${character.secondaryColor};`}
+>
+  {character.hasPortraitImage ? (
+    <img
+      src={character.imagePath}
+      alt={character.imageAlt}
+      width="768"
+      height="1024"
+      loading={eager ? 'eager' : 'lazy'}
+      decoding={eager ? 'sync' : 'async'}
+      class="char-visual-img"
+    />
+  ) : (
+    <div class="char-placeholder" role="img" aria-label={character.imageAlt}>
+      <div class="char-placeholder-bg" style={`background: ${character.accentGradient};`}></div>
+      <svg class="char-placeholder-svg" viewBox="0 0 300 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="150" cy="145" r="78" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" stroke-dasharray="5 5" />
+        <circle cx="150" cy="145" r="56" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.65)" stroke-width="1.5" />
+        <path d="M150 96C132 96 118 110 118 128C118 142 126 154 138 158C121 165 106 184 102 214H198C194 184 179 165 162 158C174 154 182 142 182 128C182 110 168 96 150 96Z" fill="rgba(255,255,255,0.28)" stroke="rgba(255,255,255,0.75)" stroke-width="1.5" />
+        <path d="M90 288H210" stroke="rgba(255,255,255,0.4)" stroke-width="1" />
+      </svg>
+      <div class="char-placeholder-meta">
+        <span class="char-placeholder-icon">{character.badgeIcon}</span>
+        <strong class="char-placeholder-name">{character.name} · {character.romaji}</strong>
+        <span class="char-placeholder-world">{character.worldName}</span>
+        <span class="char-placeholder-tag">原画立绘待生成接入</span>
+      </div>
+    </div>
+  )}
+</div>
+
+<style>
+  .char-visual {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: var(--bg-secondary);
+  }
+  .char-visual-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.35s ease;
+  }
+  .char-placeholder {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 20px;
+    text-align: center;
+    color: #ffffff;
+  }
+  .char-placeholder-bg {
+    position: absolute;
+    inset: 0;
+    opacity: 0.92;
+  }
+  .char-placeholder-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .char-placeholder-meta {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    background: rgba(20, 17, 34, 0.42);
+    backdrop-filter: blur(6px);
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    width: 100%;
+  }
+  .char-placeholder-icon {
+    font-size: 20px;
+  }
+  .char-placeholder-name {
+    font-size: 16px;
+    line-height: 1.3;
+  }
+  .char-placeholder-world {
+    font-size: 12px;
+    opacity: 0.9;
+  }
+  .char-placeholder-tag {
+    margin-top: 4px;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2);
+  }
+</style>

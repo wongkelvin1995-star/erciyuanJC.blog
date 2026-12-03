@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ARTICLES } from '../data/articles';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '机场资讯中心', url: '/news/' },
+];
+---
+
+<BaseLayout
+  title="2026机场资讯中心 - 品牌动态、节点实测与客户端资讯 - 二次元机场"
+  description="汇总二次元机场 2026-12-03 最新品牌资料核查动态、6大时段站长实测上线公告、Clash客户端生态与选购知识更新。"
+  canonicalPath="/news/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Editorial News · 真实来源与日期</span>
+          <h1>二次元机场资讯与资料动态中心</h1>
+          <p class="section-desc">所有品牌动态与实测资讯均附带真实来源日期，绝不虚构机场维护公告或未发生的线路变更。</p>
+        </div>
+        <a href="/updates/" class="btn btn-outline btn-sm">查看更新日志 →</a>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:28px;">
+        <article class="glass-card" style="padding:20px;">
+          <span class="badge badge-gold">2026-12-03 · 资料库扩容</span>
+          <h2 style="margin:8px 0;font-size:20px;">导入《推荐机场资料库（19家）》2026-12-03 版</h2>
+          <p style="font-size:14.5px;color:var(--text-secondary);">同步更新 19 家品牌的最新推广入口、节点数量/地区分布、倍率说明、客服工单渠道与适用场景，同时完整保留 05 大佬云及全局 20 家固定顺序。</p>
+          <a href="/brands/" class="btn btn-outline btn-sm">浏览20家品牌档案 →</a>
+        </article>
+        <article class="glass-card" style="padding:20px;">
+          <span class="badge badge-pink">2026-12-02 · 实测上线</span>
+          <h2 style="margin:8px 0;font-size:20px;">接入站长 6 大时段宽带节点实测图与人群指南</h2>
+          <p style="font-size:14.5px;color:var(--text-secondary);">上线暮光加速（01:00）、隐形人（07:00）、飞猫云（11:00）、梯子云（14:00）、FLYV（17:00）与灵动云（20:00 晚高峰）真实延迟实测图。</p>
+          <a href="/benchmarks/" class="btn btn-primary btn-sm">进入网络实测中心 →</a>
+        </article>
+      </div>
+
+      <h2>精选实测与 Clash 资讯文章</h2>
+      <div class="grid-3" style="margin-top:14px;">
+        {ARTICLES.slice(0, 9).map((a) => (
+          <article class="glass-card" style="padding:18px;">
+            <span class="badge">{a.category} · {a.updatedAt}</span>
+            <h3 style="margin:8px 0 6px;font-size:17px;"><a href={`/articles/${a.slug}/`}>{a.title}</a></h3>
+            <p style="margin:0;font-size:13.5px;color:var(--text-secondary);">{a.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

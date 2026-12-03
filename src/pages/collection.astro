@@ -1,0 +1,162 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BRANDS } from '../data/brands';
+import { CHARACTER_MAP } from '../data/characters';
+
+const collectionData = BRANDS.map((b) => {
+  const ch = CHARACTER_MAP.get(b.slug)!;
+  return {
+    rank: b.rank,
+    slug: b.slug,
+    name: b.brandName,
+    charName: ch.name,
+    worldName: ch.worldName,
+    url: b.url,
+  };
+});
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '少女收藏与个人中心', url: '/collection/' },
+];
+---
+
+<BaseLayout
+  title="少女收藏与个人中心 - 本地保存收藏、对比与阅读历史 - 二次元机场"
+  description="管理您在二次元机场收藏的少女角色与品牌、已保存的对比清单、最近浏览记录以及浅色/星夜主题与动画偏好。纯本地存储，无需注册。"
+  canonicalPath="/collection/"
+  breadcrumbs={breadcrumbs}
+  noindex={true}
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">LocalStorage Personal Hub · 无需注册</span>
+          <h1>少女收藏与个人中心</h1>
+          <p class="section-desc">所有收藏、对比与浏览记录均保存在您的本地浏览器中，不涉及账号注册或云端同步。</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="glass-card col-box">
+          <div class="cb-head">
+            <h2>♡ 我收藏的角色与品牌</h2>
+            <button type="button" id="clear-favs" class="btn btn-outline btn-sm">清空收藏</button>
+          </div>
+          <div id="fav-list" class="col-list"></div>
+        </div>
+
+        <div class="glass-card col-box">
+          <div class="cb-head">
+            <h2>⇄ 已加入对比的品牌</h2>
+            <a href="/compare/" class="btn btn-primary btn-sm">进入对比 →</a>
+          </div>
+          <div id="cmp-list" class="col-list"></div>
+        </div>
+      </div>
+
+      <div class="glass-card col-box" style="margin-top:20px;">
+        <div class="cb-head">
+          <h2>🕒 最近阅读历史</h2>
+          <button type="button" id="clear-hist" class="btn btn-outline btn-sm">清空历史</button>
+        </div>
+        <div id="hist-list" class="col-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <script id="col-brands-data" type="application/json" set:html={JSON.stringify(collectionData)} />
+  <script is:inline>
+    (function () {
+      var brands = JSON.parse(document.getElementById('col-brands-data').textContent);
+      var bySlug = {};
+      brands.forEach(function (b) { bySlug[b.slug] = b; });
+
+      function readJson(k) {
+        try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch (e) { return []; }
+      }
+
+      function render() {
+        var favs = readJson('erciyuanjc_favorites');
+        var cmps = readJson('erciyuanjc_compare');
+        var hist = readJson('erciyuanjc_history');
+
+        var favEl = document.getElementById('fav-list');
+        favEl.innerHTML = favs.length ? '' : '<p style="color:var(--text-muted);font-size:14px;">尚未收藏任何角色或品牌，快去图鉴卡片点击“收藏”吧。</p>';
+        favs.forEach(function (slug) {
+          var b = bySlug[slug];
+          if (b) {
+            var a = document.createElement('a');
+            a.href = b.url;
+            a.className = 'col-item';
+            a.textContent = '#' + String(b.rank).padStart(2, '0') + ' ' + b.name + ' · ' + b.charName + '（' + b.worldName + '）';
+            favEl.appendChild(a);
+          }
+        });
+
+        var cmpEl = document.getElementById('cmp-list');
+        cmpEl.innerHTML = cmps.length ? '' : '<p style="color:var(--text-muted);font-size:14px;">当前对比栏为空，可在任意品牌卡点击“加入对比”。</p>';
+        cmps.forEach(function (slug) {
+          var b = bySlug[slug];
+          if (b) {
+            var a = document.createElement('a');
+            a.href = b.url;
+            a.className = 'col-item';
+            a.textContent = '#' + String(b.rank).padStart(2, '0') + ' ' + b.name;
+            cmpEl.appendChild(a);
+          }
+        });
+
+        var histEl = document.getElementById('hist-list');
+        histEl.innerHTML = hist.length ? '' : '<p style="color:var(--text-muted);font-size:14px;">暂无浏览记录。</p>';
+        hist.forEach(function (h) {
+          var a = document.createElement('a');
+          a.href = h.path;
+          a.className = 'col-item';
+          a.textContent = h.title + ' (' + h.path + ')';
+          histEl.appendChild(a);
+        });
+      }
+
+      document.getElementById('clear-favs').addEventListener('click', function () {
+        localStorage.setItem('erciyuanjc_favorites', '[]');
+        render();
+      });
+      document.getElementById('clear-hist').addEventListener('click', function () {
+        localStorage.setItem('erciyuanjc_history', '[]');
+        render();
+      });
+      render();
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .col-box {
+    padding: 20px;
+  }
+  .cb-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .cb-head h2 {
+    margin: 0;
+    font-size: 19px;
+  }
+  .col-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .col-item {
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-secondary);
+    font-size: 14px;
+    font-weight: 600;
+  }
+</style>

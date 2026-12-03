@@ -1,0 +1,226 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ARTICLES, type ArticleItem } from '../../data/articles';
+import { BRAND_BY_SLUG } from '../../data/brands';
+
+export function getStaticPaths() {
+  return ARTICLES.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+interface Props {
+  article: ArticleItem;
+}
+
+const { article } = Astro.props;
+const relatedBrands = article.relatedSlugs.map((s) => BRAND_BY_SLUG.get(s)).filter(Boolean);
+const canonicalPath = `/articles/${article.slug}/`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: article.title,
+    description: article.description,
+    datePublished: article.publishedAt,
+    dateModified: article.updatedAt,
+    author: { '@type': 'Person', name: article.author },
+    publisher: { '@type': 'Organization', name: '二次元机场' },
+    mainEntityOfPage: `https://erciyuanjc.blog${canonicalPath}`,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: article.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '原创文章中心', url: '/articles/' },
+  { name: article.title, url: canonicalPath },
+];
+---
+
+<BaseLayout
+  title={article.metaTitle}
+  description={article.description}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  breadcrumbs={breadcrumbs}
+  jsonLd={jsonLd}
+>
+  <article class="section">
+    <div class="container article-layout">
+      <div class="article-main glass-card">
+        <div class="art-header">
+          <span class="badge">{article.category}</span>
+          <h1>{article.title}</h1>
+          <p class="art-byline">作者：{article.author} · 发布日期：{article.publishedAt} · 最近核查更新：{article.updatedAt}</p>
+          <p class="art-intro">{article.description}</p>
+        </div>
+
+        {article.sections.map((sec) => (
+          <section class="art-section">
+            <h2>{sec.heading}</h2>
+            {sec.paragraphs.map((p) => <p>{p}</p>)}
+            {sec.subheadings && sec.subheadings.map((sub) => (
+              <div class="art-sub">
+                <h3>{sub.title}</h3>
+                <p>{sub.body}</p>
+              </div>
+            ))}
+          </section>
+        ))}
+
+        <section class="art-limitations">
+          <h2>资料来源与适用限制说明</h2>
+          <p>{article.limitations}</p>
+        </section>
+
+        <section class="art-faqs">
+          <h2>相关常见问题 FAQ</h2>
+          {article.faqs.map((f) => (
+            <details class="faq-item" open>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </section>
+      </div>
+
+      <aside class="article-aside">
+        <div class="glass-card side-box">
+          <h3>本文关联品牌档案</h3>
+          <ul class="side-links">
+            {relatedBrands.map((b) => b && (
+              <li>
+                <a href={b.url}>
+                  <strong>#{String(b.rank).padStart(2, '0')} {b.brandName}</strong>
+                  <small>月付 {b.minMonthlyPrice !== null ? `¥${b.minMonthlyPrice}` : '详见'} · 码 {b.coupon.code}</small>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="glass-card side-box">
+          <h3>推荐工具与栏目</h3>
+          <ul class="side-links">
+            {article.guideLinks.map((g) => (
+              <li><a href={g.url}>{g.label} →</a></li>
+            ))}
+            <li><a href="/articles/">返回全部30篇文章 →</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .article-layout {
+    display: grid;
+    grid-template-columns: 1.8fr 0.85fr;
+    gap: 24px;
+    align-items: start;
+  }
+  @media (max-width: 920px) {
+    .article-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+  .article-main {
+    padding: 28px;
+  }
+  @media (max-width: 560px) {
+    .article-main {
+      padding: 18px;
+    }
+  }
+  .art-header {
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border-soft);
+    margin-bottom: 22px;
+  }
+  .art-byline {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+  .art-intro {
+    font-size: 15.5px;
+    color: var(--text-secondary);
+    background: var(--bg-secondary);
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    margin: 0;
+  }
+  .art-section {
+    margin-bottom: 24px;
+  }
+  .art-sub {
+    padding: 12px 16px;
+    border-left: 3px solid var(--brand-purple);
+    background: var(--bg-secondary);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    margin: 12px 0;
+  }
+  .art-limitations {
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    background: var(--sakura-pink-soft);
+    border: 1px solid var(--border-pink);
+    margin-bottom: 22px;
+  }
+  .art-limitations p {
+    margin: 0;
+    font-size: 14px;
+  }
+  .faq-item {
+    padding: 12px 14px;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-sm);
+    margin-bottom: 10px;
+  }
+  .faq-item summary {
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .faq-item p {
+    margin: 8px 0 0;
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+  .article-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .side-box {
+    padding: 18px;
+  }
+  .side-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .side-links a {
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+  }
+  .side-links small {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+</style>

@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CHARACTERS } from '../data/characters';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '二次元品牌世界观', url: '/worlds/' },
+];
+---
+
+<BaseLayout
+  title="二次元品牌世界观 - 20重幻想世界地图 - 二次元机场"
+  description="探索灵动云紫焰星云神殿、暮光加速黄昏彼岸庭院等20座原创二次元机场角色世界，点击直达对应品牌档案。"
+  canonicalPath="/worlds/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">20 Fantasy Brand Worlds</span>
+          <h1>二次元机场 · 20重品牌世界观</h1>
+          <p class="section-desc">每家收录机场均拥有独立的美学世界与主题配色。以下虚构世界设定仅作视觉分类与图鉴叙事，不代表真实网络服务能力。</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        {CHARACTERS.map((ch) => (
+          <article class="glass-card world-card" style={`border-left: 5px solid ${ch.primaryColor};`}>
+            <div class="wc-top">
+              <span class="badge" style={`background:${ch.secondaryColor};color:${ch.primaryColor};`}>
+                #{String(ch.rank).padStart(2, '0')} {ch.brandName}
+              </span>
+              <span class="wc-icon">{ch.badgeIcon}</span>
+            </div>
+            <h2>{ch.worldName} · {ch.name}</h2>
+            <p>{ch.worldDescription}</p>
+            <div class="wc-foot">
+              <small>主题配色：{ch.styleTag}</small>
+              <a href={`/brands/${ch.slug}/`} class="btn btn-outline btn-sm">前往该品牌世界 →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .world-card {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .wc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .wc-icon {
+    font-size: 20px;
+  }
+  .world-card h2 {
+    margin: 0;
+    font-size: 20px;
+  }
+  .world-card p {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--text-secondary);
+    flex: 1;
+  }
+  .wc-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border-soft);
+  }
+  .wc-foot small {
+    color: var(--text-muted);
+    font-size: 12.5px;
+  }
+</style>

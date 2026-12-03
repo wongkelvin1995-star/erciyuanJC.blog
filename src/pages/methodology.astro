@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '推荐标准与资料来源', url: '/methodology/' },
+];
+---
+
+<BaseLayout
+  title="推荐标准与资料来源 - 二次元机场编辑规范与证据分级"
+  description="公开说明二次元机场的20家固定白名单机制、编辑展示顺位定义、价格与优惠核验边界以及第三方历史测试证据的局限性。"
+  canonicalPath="/methodology/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container" style="max-width:900px;">
+      <div class="glass-card" style="padding:28px;">
+        <span class="badge">Methodology · 透明与客观</span>
+        <h1>编辑推荐标准与资料来源说明</h1>
+        <h2>1. 编辑展示顺位 ≠ 实时测速排名</h2>
+        <p>本站首页、推荐榜与品牌目录默认采用全局统一的20家编辑展示顺序（01 灵动云至 20 星岛梦）。该顺序反映的是本站专题编排与第一旗舰定位，绝不冒充跨品牌同条件客观测速排名。</p>
+        <h2>2. 资料来源优先级</h2>
+        <p>数据严格遵循：最新明确的用户确认资料 ＞ 最新品牌 MD 档案 ＞ 较早版本 MD ＞ 历史公开参考。同一品牌存在历史口径差异时，会在对应页面如实标注。</p>
+        <h2>3. 禁止虚构原则</h2>
+        <p>本站不生成虚构的在线率、延迟、带宽速度、用户人数、满意度评分或未执行的“本站实测”报告；引用第三方公开测试时均标注原始日期、地点与来源链接。</p>
+        <h2>4. 角色设定与真实服务隔离</h2>
+        <p>20位日系少女角色及世界观仅作原创视觉图鉴用途，与真实网络服务参数严格分区展示。</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

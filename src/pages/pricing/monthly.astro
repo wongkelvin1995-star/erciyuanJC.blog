@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS } from '../../data/brands';
+
+const monthlyRows = BRANDS.flatMap((b) =>
+  b.plans
+    .filter((p) => p.monthly !== null)
+    .map((p) => {
+      const m = Number(p.monthly);
+      return {
+        rank: b.rank,
+        brandName: b.brandName,
+        url: b.url,
+        planName: p.name,
+        traffic: p.traffic,
+        monthly: m,
+        per100GBText: p.trafficGB ? `约 ¥${((m / p.trafficGB) * 100).toFixed(2)}` : '—',
+      };
+    })
+);
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '套餐价格中心', url: '/pricing/' },
+  { name: '月付套餐对比', url: '/pricing/monthly/' },
+];
+---
+
+<BaseLayout
+  title="2026机场月付套餐价格对比 - 按月付费方案与每100GB成本 - 二次元机场"
+  description="汇总20家机场全部可记录月付套餐，计算每100GB参考流量成本，方便按月预算筛选合适方案。"
+  canonicalPath="/pricing/monthly/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Monthly Plans · 全部月付档位</span>
+          <h1>机场月付套餐价格与流量成本对比</h1>
+          <p class="section-desc">共整理 {monthlyRows.length} 个月付周期套餐记录，支持按默认顺位或月付价格从低到高排序。</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-primary btn-sm js-msort" data-m="rank">默认顺位</button>
+          <button type="button" class="btn btn-outline btn-sm js-msort" data-m="price">月付低→高</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="monthly-table">
+          <thead>
+            <tr>
+              <th>品牌顺位</th>
+              <th>品牌</th>
+              <th>套餐名称</th>
+              <th>月度流量</th>
+              <th>月付标价</th>
+              <th>参考单价 (每100GB)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {monthlyRows.map((r) => (
+              <tr data-rank={r.rank} data-price={r.monthly}>
+                <td>#{String(r.rank).padStart(2, '0')}</td>
+                <td><a href={r.url}><strong>{r.brandName}</strong></a></td>
+                <td>{r.planName}</td>
+                <td>{r.traffic}</td>
+                <td><strong>¥{r.monthly}/月</strong></td>
+                <td>{r.per100GBText}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var tbody = document.querySelector('#monthly-table tbody');
+      document.querySelectorAll('.js-msort').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var m = btn.getAttribute('data-m');
+          var rows = Array.from(tbody.querySelectorAll('tr'));
+          rows.sort(function (a, b) {
+            if (m === 'price') return Number(a.getAttribute('data-price')) - Number(b.getAttribute('data-price'));
+            return Number(a.getAttribute('data-rank')) - Number(b.getAttribute('data-rank'));
+          });
+          rows.forEach(function (r) { tbody.appendChild(r); });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

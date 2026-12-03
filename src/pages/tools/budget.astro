@@ -1,0 +1,217 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS } from '../../data/brands';
+
+const budgetData = BRANDS.map((b) => ({
+  slug: b.slug,
+  name: b.brandName,
+  couponCode: b.coupon.code,
+  verified80: b.coupon.verifiedByUser,
+  couponNote: b.coupon.rawNote || b.coupon.condition,
+  plans: b.plans.map((p) => ({
+    name: p.name,
+    traffic: p.traffic,
+    monthly: p.monthly,
+    quarterly: p.quarterly,
+    halfYearly: p.halfYearly,
+    yearly: p.yearly,
+    oneTime: p.oneTime,
+  })),
+}));
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '实用工具中心', url: '/tools/' },
+  { name: '套餐预算计算器', url: '/tools/budget/' },
+];
+---
+
+<BaseLayout
+  title="机场套餐预算计算器 - 月付年付折算与优惠模拟 - 二次元机场"
+  description="选择品牌、套餐与计费周期，清晰区分一次性付款金额与月均折算金额，并按真实核验状态模拟8折优惠码效果。"
+  canonicalPath="/tools/budget/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Budget Calculator · 真实标价测算</span>
+          <h1>机场套餐预算计算器</h1>
+          <p class="section-desc">严格区分“一次付清总金额”与“月均折算金额”；仅对已核实8折的品牌提供折扣试算，星岛梦不套用8折。</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="glass-card calc-panel">
+          <div class="form-row">
+            <label for="bc-brand">选择机场品牌</label>
+            <select id="bc-brand"></select>
+          </div>
+          <div class="form-row">
+            <label for="bc-plan">选择套餐</label>
+            <select id="bc-plan"></select>
+          </div>
+          <div class="form-row">
+            <label for="bc-cycle">选择计费周期</label>
+            <select id="bc-cycle"></select>
+          </div>
+          <div class="form-row check-row">
+            <input type="checkbox" id="bc-apply-coupon" />
+            <label for="bc-apply-coupon" id="bc-coupon-label">尝试套用优惠码</label>
+          </div>
+        </div>
+
+        <div class="glass-card calc-result" id="bc-output"></div>
+      </div>
+    </div>
+  </section>
+
+  <script id="bc-data" type="application/json" set:html={JSON.stringify(budgetData)} />
+  <script is:inline>
+    (function () {
+      var brands = JSON.parse(document.getElementById('bc-data').textContent);
+      var brandSel = document.getElementById('bc-brand');
+      var planSel = document.getElementById('bc-plan');
+      var cycleSel = document.getElementById('bc-cycle');
+      var couponChk = document.getElementById('bc-apply-coupon');
+      var couponLbl = document.getElementById('bc-coupon-label');
+      var outEl = document.getElementById('bc-output');
+
+      brands.forEach(function (b, i) {
+        var opt = document.createElement('option');
+        opt.value = String(i);
+        opt.textContent = b.name;
+        brandSel.appendChild(opt);
+      });
+
+      function populatePlans() {
+        var b = brands[Number(brandSel.value)];
+        planSel.innerHTML = '';
+        b.plans.forEach(function (p, i) {
+          var opt = document.createElement('option');
+          opt.value = String(i);
+          opt.textContent = p.name + '（' + p.traffic + '）';
+          planSel.appendChild(opt);
+        });
+        if (b.verified80) {
+          couponChk.disabled = false;
+          couponLbl.textContent = '模拟套用已核实8折优惠码（' + b.couponCode + '，实际以结算页为准）';
+        } else {
+          couponChk.checked = false;
+          couponChk.disabled = true;
+          couponLbl.textContent = b.couponCode + ' 未现场验券，按规不套用8折折算';
+        }
+        populateCycles();
+      }
+
+      function populateCycles() {
+        var b = brands[Number(brandSel.value)];
+        var p = b.plans[Number(planSel.value)];
+        cycleSel.innerHTML = '';
+        var map = [
+          ['monthly', '月付 (1个月)', 1],
+          ['quarterly', '季付 (3个月)', 3],
+          ['halfYearly', '半年付 (6个月)', 6],
+          ['yearly', '年付 (12个月)', 12],
+          ['oneTime', '一次性按量包', 0],
+        ];
+        map.forEach(function (m) {
+          if (p[m[0]] !== null && p[m[0]] !== undefined) {
+            var opt = document.createElement('option');
+            opt.value = m[0] + ':' + m[2];
+            opt.textContent = m[1] + ' · 标价 ¥' + p[m[0]];
+            cycleSel.appendChild(opt);
+          }
+        });
+        renderResult();
+      }
+
+      function renderResult() {
+        var b = brands[Number(brandSel.value)];
+        var p = b.plans[Number(planSel.value)];
+        var val = (cycleSel.value || '').split(':');
+        var key = val[0];
+        var months = Number(val[1] || 0);
+        var basePrice = p[key];
+        if (basePrice === null || basePrice === undefined) {
+          outEl.innerHTML = '<p>该套餐暂无可用周期价格。</p>';
+          return;
+        }
+        var useCoupon = couponChk.checked && b.verified80;
+        var payTotal = useCoupon ? Number((basePrice * 0.8).toFixed(2)) : basePrice;
+        var monthlyEq = months > 0 ? (payTotal / months).toFixed(2) : null;
+
+        outEl.innerHTML =
+          '<span class="badge">' + b.name + ' · ' + p.name + '</span>' +
+          '<div class="res-big"><span>实付一次性总金额：</span><strong>¥' + payTotal + '</strong></div>' +
+          (monthlyEq ? '<div class="res-row"><span>折合每月均摊：</span><strong>约 ¥' + monthlyEq + '/月</strong></div>' : '<div class="res-row"><span>计费类型：</span><strong>一次性按量总价（非月循环）</strong></div>') +
+          '<div class="res-row"><span>套餐流量：</span><strong>' + p.traffic + '</strong></div>' +
+          '<p class="res-note">优惠备注：' + b.couponNote + '</p>';
+      }
+
+      brandSel.addEventListener('change', populatePlans);
+      planSel.addEventListener('change', populateCycles);
+      cycleSel.addEventListener('change', renderResult);
+      couponChk.addEventListener('change', renderResult);
+      populatePlans();
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .calc-panel, .calc-result {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .form-row label {
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .form-row select {
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-soft);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 14px;
+  }
+  .check-row {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+  .res-big {
+    font-size: 18px;
+    padding: 12px 14px;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-sm);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .res-big strong {
+    font-size: 26px;
+    color: var(--brand-purple);
+  }
+  .res-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14.5px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--border-soft);
+  }
+  .res-note {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+</style>

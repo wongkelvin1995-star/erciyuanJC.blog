@@ -1,0 +1,277 @@
+---
+import type { BrandData } from '../data/brands';
+import type { CharacterProfile } from '../data/characters';
+import { NODE_TEST_BY_SLUG } from '../data/nodeTests';
+import CharacterVisual from './CharacterVisual.astro';
+
+interface Props {
+  brand: BrandData;
+  character: CharacterProfile;
+  eager?: boolean;
+}
+
+const { brand, character, eager = false } = Astro.props;
+const rankStr = String(brand.rank).padStart(2, '0');
+const nodeTest = NODE_TEST_BY_SLUG.get(brand.slug);
+---
+
+<article
+  class="shoujo-card glass-card"
+  data-brand-slug={brand.slug}
+  data-rank={brand.rank}
+  style={`--card-accent: ${character.primaryColor};`}
+>
+  <div class="shoujo-card-media">
+    <CharacterVisual character={character} eager={eager} />
+    <span class="shoujo-rank-badge">#{rankStr} {brand.rank === 1 ? '· 第一旗舰' : ''}</span>
+    <span class="shoujo-char-badge">{character.badgeIcon} {character.name}</span>
+  </div>
+
+  <div class="shoujo-card-body">
+    <div class="shoujo-card-head">
+      <h3 class="shoujo-brand-title">
+        <a href={brand.url}>{brand.brandName}</a>
+      </h3>
+      <span class="shoujo-brand-en">{brand.englishName} · {character.worldName}</span>
+      {nodeTest && nodeTest.hasChartImage && (
+        <a href={`${brand.url}#node-test-chart`} class="badge badge-gold" style="margin-top:4px;font-size:11px;">
+          📊 含 {nodeTest.timeSlot} 实测图 ({nodeTest.avgLatency})
+        </a>
+      )}
+    </div>
+
+    <p class="shoujo-positioning">{brand.positioning}</p>
+
+    <dl class="shoujo-specs">
+      <div class="spec-row">
+        <dt>最低月付</dt>
+        <dd>{brand.minMonthlyPrice !== null ? `¥${brand.minMonthlyPrice}/月` : '详见套餐'}</dd>
+      </div>
+      <div class="spec-row">
+        <dt>最低年付</dt>
+        <dd>{brand.minYearlyPrice !== null ? `¥${brand.minYearlyPrice}/年 (约¥${brand.minYearlyMonthlyEq}/月)` : '详见套餐'}</dd>
+      </div>
+      <div class="spec-row">
+        <dt>对应流量</dt>
+        <dd>{brand.minMonthlyTraffic || brand.minYearlyTraffic || '多档可选'}</dd>
+      </div>
+      <div class="spec-row spec-row--stack">
+        <dt>客户端支持</dt>
+        <dd class="spec-clamp">{brand.network.clientPolicy}</dd>
+      </div>
+      <div class="spec-row">
+        <dt>优惠码</dt>
+        <dd>
+          <code class="coupon-pill">{brand.coupon.code}</code>
+          <span class="coupon-note">{brand.coupon.verifiedByUser ? '8折 · 以结算为准' : '未验券 · 以结算为准'}</span>
+        </dd>
+      </div>
+    </dl>
+
+    <div class="shoujo-card-actions">
+      <a href={brand.url} class="btn btn-primary btn-sm">查看品牌详情</a>
+      <a href={`${brand.url}#plans`} class="btn btn-outline btn-sm">查看套餐</a>
+      <a
+        href={brand.affiliateUrl}
+        target="_blank"
+        rel="sponsored nofollow noopener noreferrer"
+        class="btn btn-sakura btn-sm"
+      >
+        推广注册 ↗
+      </a>
+    </div>
+
+    <div class="shoujo-card-tools">
+      <button
+        type="button"
+        class="tool-chip js-fav-btn"
+        data-slug={brand.slug}
+        data-name={brand.brandName}
+        data-char={character.name}
+        aria-pressed="false"
+      >
+        ♡ 收藏角色/品牌
+      </button>
+      <button
+        type="button"
+        class="tool-chip js-compare-btn"
+        data-slug={brand.slug}
+        data-name={brand.brandName}
+        aria-pressed="false"
+      >
+        ⇄ 加入对比
+      </button>
+    </div>
+  </div>
+</article>
+
+<style>
+  .shoujo-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    border-top: 3px solid var(--card-accent, var(--brand-purple));
+  }
+  .shoujo-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+  }
+  .shoujo-card-media {
+    position: relative;
+    padding: 12px 12px 0;
+  }
+  .shoujo-rank-badge {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 3;
+    background: rgba(41, 36, 61, 0.84);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+  }
+  .shoujo-char-badge {
+    position: absolute;
+    bottom: 10px;
+    right: 20px;
+    z-index: 3;
+    background: rgba(255, 255, 255, 0.92);
+    color: #29243D;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  }
+  .shoujo-card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    padding: 14px 16px 16px;
+    gap: 10px;
+  }
+  .shoujo-brand-title {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.3;
+  }
+  .shoujo-brand-title a {
+    color: var(--text-primary);
+  }
+  .shoujo-brand-title a:hover {
+    color: var(--brand-purple);
+  }
+  .shoujo-brand-en {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .shoujo-positioning {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+  .shoujo-specs {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-secondary);
+    font-size: 13px;
+  }
+  .spec-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+  }
+  .spec-row--stack {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3px;
+  }
+  .spec-row dt {
+    color: var(--text-muted);
+    flex-shrink: 0;
+    font-weight: 600;
+  }
+  .spec-row dd {
+    margin: 0;
+    min-width: 0;
+    flex: 1;
+    color: var(--text-primary);
+    text-align: right;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .spec-row--stack dd {
+    text-align: left;
+  }
+  .spec-clamp {
+    font-weight: 500 !important;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--text-secondary) !important;
+  }
+  .coupon-pill {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: var(--brand-purple-soft);
+    color: var(--brand-purple);
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .coupon-note {
+    display: block;
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+  .shoujo-card-actions {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .shoujo-card-actions .btn {
+    flex: 1 1 auto;
+  }
+  .shoujo-card-tools {
+    display: flex;
+    gap: 8px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--border-soft);
+  }
+  .tool-chip {
+    flex: 1;
+    background: transparent;
+    border: 1px solid var(--border-soft);
+    color: var(--text-secondary);
+    border-radius: var(--radius-sm);
+    padding: 6px 8px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s ease;
+  }
+  .tool-chip:hover,
+  .tool-chip[aria-pressed="true"] {
+    background: var(--brand-purple-soft);
+    color: var(--brand-purple);
+    border-color: var(--brand-purple);
+    font-weight: 600;
+  }
+</style>

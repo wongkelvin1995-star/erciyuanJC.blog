@@ -1,0 +1,180 @@
+{
+  "rank": 14,
+  "id": "flashleap",
+  "slug": "flashleap",
+  "url": "/brands/flashleap/",
+  "brandName": "闪跃 FlashLeap",
+  "englishName": "FlashLeap",
+  "alias": "FlashLeap",
+  "positioning": "纯 IPLC 专线机场，主打晚高峰稳定，入门档约 ¥0.16/GB",
+  "affiliateUrl": "https://vip02.flashleapaff.com/#/?code=lD8lLXqy",
+  "officialSiteRef": "独立官方域名未确认；以指定入口的实际目的地为准。",
+  "minMonthlyPrice": 24,
+  "minMonthlyPlanName": "闪动Flicker",
+  "minMonthlyTraffic": "150GB/月",
+  "minMonthlyText": "¥24（闪动Flicker，150GB/月）；活动档不保证在售。",
+  "minYearlyPrice": 96,
+  "minYearlyMonthlyEq": 8,
+  "minYearlyPlanName": "闪跃年付版",
+  "minYearlyTraffic": "60GB/月",
+  "minYearlyText": "¥96/年（闪跃年付版，60GB/月），折合 ¥8.00/月（一次付清，非月付）。",
+  "plans": [
+    {
+      "name": "闪跃年付版",
+      "traffic": "60GB/月",
+      "trafficGB": 60,
+      "isOneTime": false,
+      "monthly": null,
+      "quarterly": null,
+      "halfYearly": null,
+      "yearly": 96,
+      "twoYear": null,
+      "threeYear": null,
+      "oneTime": null,
+      "raw": {
+        "套餐": "闪跃年付版",
+        "流量": "60GB/月",
+        "月付": "—",
+        "季付": "—",
+        "半年": "—",
+        "年付": "96",
+        "两年": "—",
+        "三年": "—",
+        "一次性": "—"
+      }
+    },
+    {
+      "name": "闪动Flicker",
+      "traffic": "150GB/月",
+      "trafficGB": 150,
+      "isOneTime": false,
+      "monthly": 24,
+      "quarterly": null,
+      "halfYearly": null,
+      "yearly": null,
+      "twoYear": null,
+      "threeYear": null,
+      "oneTime": null,
+      "raw": {
+        "套餐": "闪动Flicker",
+        "流量": "150GB/月",
+        "月付": "24",
+        "季付": "—",
+        "半年": "—",
+        "年付": "—",
+        "两年": "—",
+        "三年": "—",
+        "一次性": "—"
+      }
+    },
+    {
+      "name": "飞跃Leap",
+      "traffic": "300GB/月",
+      "trafficGB": 300,
+      "isOneTime": false,
+      "monthly": 44,
+      "quarterly": null,
+      "halfYearly": null,
+      "yearly": null,
+      "twoYear": null,
+      "threeYear": null,
+      "oneTime": null,
+      "raw": {
+        "套餐": "飞跃Leap",
+        "流量": "300GB/月",
+        "月付": "44",
+        "季付": "—",
+        "半年": "—",
+        "年付": "—",
+        "两年": "—",
+        "三年": "—",
+        "一次性": "—"
+      }
+    },
+    {
+      "name": "瞬移Teleport",
+      "traffic": "600GB/月",
+      "trafficGB": 600,
+      "isOneTime": false,
+      "monthly": 84,
+      "quarterly": null,
+      "halfYearly": null,
+      "yearly": null,
+      "twoYear": null,
+      "threeYear": null,
+      "oneTime": null,
+      "raw": {
+        "套餐": "瞬移Teleport",
+        "流量": "600GB/月",
+        "月付": "84",
+        "季付": "—",
+        "半年": "—",
+        "年付": "—",
+        "两年": "—",
+        "三年": "—",
+        "一次性": "—"
+      }
+    },
+    {
+      "name": "跃迁Warp",
+      "traffic": "1TB/月",
+      "trafficGB": 1024,
+      "isOneTime": false,
+      "monthly": 134,
+      "quarterly": null,
+      "halfYearly": null,
+      "yearly": null,
+      "twoYear": null,
+      "threeYear": null,
+      "oneTime": null,
+      "raw": {
+        "套餐": "跃迁Warp",
+        "流量": "1TB/月",
+        "月付": "134",
+        "季付": "—",
+        "半年": "—",
+        "年付": "—",
+        "两年": "—",
+        "三年": "—",
+        "一次性": "—"
+      }
+    }
+  ],
+  "coupon": {
+    "code": "shanyue",
+    "discountText": "8折（用户已核实）",
+    "discountRate": 0.8,
+    "verifiedByUser": true,
+    "condition": "适用套餐与有效期以结账页面显示为准",
+    "rawNote": "`shanyue`；8 折（优惠 20%，用户已核实）。具体适用套餐、周期及叠加条件未确认。 实际以结算为准；以下为未折扣标价。"
+  },
+  "network": {
+    "lineType": "全 IPLC 专线",
+    "lineConfirmedByUser": false,
+    "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，50 个节点",
+    "protocols": "VLESS",
+    "clientPolicy": "四平台官方客户端；Clash 有客服申请与仅官方客户端两种说法，以客服为准。",
+    "deviceSpeed": "公开套餐多数宣称不限设备或不限速；不视为实际速度、全套餐权益或 SLA 保证。定制/一次性包按各自限制。",
+    "afterSales": "从账号中心或客服确认退款、试用及服务规则；未承诺响应时效。"
+  },
+  "testEvidence": [
+    "第三方报告 2026-07-18 21:18 MiaoKo 4.7.0 / 珠海联通9Gbps / 32线程，49/50 节点取得有效速度。 来源：https://dengcloud.blog/",
+    "自有原始测速截图：本次未导入；下载、上传、延迟未测字段不填 0、不推算。历史记录不能当实时结果或跨品牌同条件排名。"
+  ],
+  "recommendations": [
+    "候选用户：150GB 至 1TB 月用量及轻量年包（依据套餐规格提出的选购建议，不是实测评价）。",
+    "选购：先核对客户端、流量及周期；预算不确定时优先短周期体验，不承诺流媒体/AI 解锁、低延迟或长期稳定。"
+  ],
+  "seoHints": [
+    "品牌词：闪跃、闪跃机场、闪跃VPN、闪跃官网。",
+    "长尾：闪跃套餐价格、闪跃优惠码、闪跃年付、闪跃节点、闪跃客户端、闪跃订阅、闪跃怎么样。",
+    "内容素材：按真实套餐对照预算；根据订阅规则解释设备接入；按已有证据讲明测试局限。不同博客重新组织，不复制文章或捏造体验。"
+  ],
+  "sourceConstraints": [
+    "套餐、线路、设备的主要公开档案：[机场日志品牌页](https://jichangrizhi.blog/airports/shanyue/)（历史参考，非独立官方验证）。",
+    "优惠码及折扣：用户本次确认，优先于历史公开参考；助手未独立验券。",
+    "指定链接及展示顺序：用户提供；保留原样，不采用资料来源中的他人邀请码。",
+    "公开参考存在来源关联或转载可能；不把多站重复记录当独立证据。未确认内容不标“已核实”。遵守总索引发布规则。"
+  ],
+  "verifiedDate": "2026-12-03"
+}

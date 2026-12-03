@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="页面未找到 (404) - 二次元机场"
+  description="您访问的页面不存在或已移动，可返回二次元机场首页、20家品牌资料库或使用全站搜索。"
+  canonicalPath="/404/"
+  noindex={true}
+>
+  <section class="section">
+    <div class="container" style="max-width:720px;text-align:center;">
+      <div class="glass-card" style="padding:40px 24px;">
+        <span class="badge badge-pink">404 · 页面迷失在星海边缘</span>
+        <h1 style="margin-top:12px;">找不到这个页面</h1>
+        <p style="color:var(--text-secondary);">您访问的地址可能已变更，或超出了本站固定收录的20家品牌范围。</p>
+        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px;">
+          <a href="/" class="btn btn-primary">返回首页</a>
+          <a href="/brands/" class="btn btn-outline">浏览20家品牌</a>
+          <a href="/search/" class="btn btn-sakura">全站搜索</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

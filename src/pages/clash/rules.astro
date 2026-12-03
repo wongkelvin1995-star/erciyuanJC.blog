@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '工具中心', url: '/tools/' },
+  { name: 'Clash 规则与分流', url: '/clash/rules/' },
+];
+---
+
+<BaseLayout
+  title="Clash 规则与分流配置指南 - Rule、Global 与 Direct 模式说明 | 二次元机场"
+  description="详解 Clash 客户端三种运行模式（规则 Rule、全局 Global、直连 Direct）以及 GeoSite/GeoIP 分流规则如何帮助节省机场月度流量。"
+  canonicalPath="/clash/rules/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container" style="max-width:920px;">
+      <article class="glass-card" style="padding:28px;">
+        <span class="badge">Rules & Split Tunneling · 节省流量核心</span>
+        <h1>Clash 规则与分流配置指南</h1>
+        <p>正确设置 Clash 运行模式，不仅能保证国内网站高速直连，还能避免国内视频或网盘下载消耗您的机场套餐流量。</p>
+
+        <h2>一、三种核心模式的区别</h2>
+        <ul>
+          <li><strong>规则模式（Rule，日常推荐）：</strong>根据配置文件内置规则自动分流——国内域名与 IP 走 <code>DIRECT</code> 直连，海外网站走代理策略组。</li>
+          <li><strong>全局模式（Global）：</strong>几乎所有流量统一走选定节点，仅在特定规则未命中或排查连通性时临时切换。</li>
+          <li><strong>直连模式（Direct）：</strong>全部流量不经过代理节点，相当于临时关闭代理通道。</li>
+        </ul>
+
+        <h2>二、策略组常见用途</h2>
+        <p>机场订阅通常会预设「自动选择（url-test）」「故障转移（fallback）」与「手动选择」组，日常建议保持 Rule 模式并按需挑选地区节点。</p>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+          <a href="/tools/traffic/" class="btn btn-primary btn-sm">去流量计算器估算用量 →</a>
+          <a href="/clash/troubleshooting/" class="btn btn-outline btn-sm">规则失效排查 →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

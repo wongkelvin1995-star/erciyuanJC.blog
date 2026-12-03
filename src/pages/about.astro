@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '关于本站', url: '/about/' },
+];
+---
+
+<BaseLayout
+  title="关于二次元机场 - 站点定位、作者凯文与内容理念"
+  description="了解二次元机场（erciyuanJC.blog）的站点定位、作者凯文的编辑理念，以及我们如何将日系少女图鉴与机场选购资料结合。"
+  canonicalPath="/about/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container" style="max-width:900px;">
+      <div class="glass-card" style="padding:28px;">
+        <span class="badge">About Us · 关于二次元机场</span>
+        <h1>关于本站（erciyuanJC.blog）</h1>
+        <p><strong>二次元机场</strong>是由作者 <strong>凯文</strong> 策划并维护的原创日系二次元主题机场品牌图鉴与选购知识博客。</p>
+        <p>我们致力于打破传统机场导航站千篇一律、堆砌虚假评分的现状，用“20家白名单品牌 × 20位原创少女角色 × 20座幻想世界”的视觉小说图鉴形式，配合经过核对的套餐价格表、优惠码核验状态与实用计算工具，帮助读者更轻松地看懂参数、理性对比预算。</p>
+        <p><strong>独立性声明：</strong>本站并非上述任何一家机场服务商的官方网站。所有品牌名称、别名与资料均来自公开档案整理与用户确认信息。</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

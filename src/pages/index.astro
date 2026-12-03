@@ -1,0 +1,607 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CharacterVisual from '../components/CharacterVisual.astro';
+import ShoujoBrandCharacterCard from '../components/ShoujoBrandCharacterCard.astro';
+import { BRANDS, getBrandClashProfile } from '../data/brands';
+import { CHARACTER_MAP } from '../data/characters';
+import { CLASH_ARTICLES } from '../data/clashArticles';
+
+const lingdong = BRANDS[0];
+const lingdongChar = CHARACTER_MAP.get('lingdongyun')!;
+
+const cheapBrands = BRANDS.filter((b) => (b.minMonthlyPrice !== null && b.minMonthlyPrice <= 20) || (b.minYearlyPrice !== null && b.minYearlyPrice <= 99)).slice(0, 6);
+const clashFeaturedArticles = CLASH_ARTICLES.slice(0, 12);
+
+const homeFaqs = [
+  {
+    q: 'Clash机场推荐2026中，20家品牌都可以直接导入 Clash 订阅吗？',
+    a: '并非全部入门套餐都默认开放第三方 Clash 订阅导出。例如灵动云最新核实政策为：常规档使用官方客户端，破晓与凌霄套餐可向客服申请第三方订阅。购买前建议先查看下方「Clash订阅兼容性对照表」或对应品牌详情页。',
+  },
+  {
+    q: 'Clash、Clash Verge Rev 与 Mihomo 是什么关系？',
+    a: '原版 Clash 核心已停止维护，2026年主流桌面端（Clash Verge Rev、Mihomo Party）与安卓端（Clash Meta for Android）均采用 Mihomo（原 Clash.Meta）内核，向下兼容传统 Clash YAML 订阅并支持 VLESS/Hysteria2 等新协议。',
+  },
+  {
+    q: '本站第01至第20名的排序是按 Clash 测速排名的吗？',
+    a: '不是。第01灵动云至第20星岛梦为本站编辑推荐展示顺序，并非跨品牌同条件客观测速排名；您可以在推荐榜或价格中心按月付或年付价格自行排序。',
+  },
+  {
+    q: '优惠码在购买 Clash 机场套餐时都能打8折吗？',
+    a: '前19家品牌优惠码由用户确认提供8折参考信息，星岛梦优惠码 nmw888 来自最新档案（公开参考新人9折，未现场验券）。部分特价年付或按量包可能不适用优惠码，最终以结账页面显示为准。',
+  },
+  {
+    q: '为什么不能用角色世界观和台词判断机场快慢？',
+    a: '20位二次元少女角色与世界观仅用于原创视觉图鉴与分类导览，不代表真实网络带宽、延迟或特定流媒体解锁能力。真实参数请以各品牌的套餐与线路资料分区为准。',
+  },
+];
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Clash机场推荐2026 · 20家品牌编辑展示顺序',
+  numberOfItems: BRANDS.length,
+  itemListElement: BRANDS.map((b) => ({
+    '@type': 'ListItem',
+    position: b.rank,
+    name: b.brandName,
+    url: `https://erciyuanjc.blog${b.url}`,
+  })),
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: homeFaqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: f.a,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title="Clash 机场推荐 2026 - 机场 Clash 节点与套餐指南 | 二次元机场"
+  description="二次元机场专注于 Clash 机场推荐，融合原创二次元品牌图鉴、20家机场品牌资料、套餐价格比较、节点测速、协议兼容性及 Clash 客户端使用指南，为用户提供机场选购参考。"
+  canonicalPath="/"
+  jsonLd={[itemListSchema, faqSchema]}
+>
+  <!-- 01. 灵动云紫焰少女旗舰 Hero -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="badge">✦ 二次元机场 · Clash 机场推荐与网络探索指南</span>
+        <h1>Clash 机场推荐 2026 · 二次元机场</h1>
+        <p class="hero-subtitle">融合 20 位原创少女品牌图鉴、Clash 兼容档案与全时段节点实测</p>
+        <p class="hero-lead">
+          <strong>二次元机场（erciyuanJC.blog）</strong> 以二次元视觉小说图鉴为品牌文化表达，核心专注于 <strong>Clash 机场推荐</strong>、<strong>机场 Clash 协议与客户端兼容性</strong>（涵盖 Clash Meta、Clash Verge Rev 与 Mihomo）以及真实套餐价格与节点延迟实测参考。
+        </p>
+        <div class="vn-dialogue hero-vn">
+          <span class="vn-dialogue-speaker">01 · {lingdongChar.name}（灵动云第一旗舰主角）</span>
+          <p style="margin:0;">{lingdongChar.dialogue}</p>
+        </div>
+        <div class="hero-flagship-box glass-card">
+          <div>
+            <strong>第一旗舰推荐：灵动云（IEPL 全9款套餐专线）</strong>
+            <p class="hero-sub">
+              2026-12-01 用户核实全套餐 IEPL 专线；月付 ¥20 起（拂风 100GB/月），年付低至 ¥99（穿云 70GB/月），优惠码 <code>ld888</code>；第三方订阅限破晓/凌霄联系客服申请。
+            </p>
+          </div>
+          <div class="hero-cta-row">
+            <a href="#clash-compat-matrix" class="btn btn-primary">查看Clash兼容表</a>
+            <a href="#brands-grid" class="btn btn-sakura">浏览20家少女图鉴</a>
+            <a href="/brands/lingdongyun/" class="btn btn-outline">灵动云第一旗舰详情</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-aura float-slow">
+          <span class="hero-tag-top">#01 第一主角 · {lingdongChar.worldName}</span>
+          <CharacterVisual character={lingdongChar} eager={true} />
+          <div class="hero-tag-bottom">
+            <span>{lingdongChar.name} · {lingdongChar.romaji}</span>
+            <small>{lingdongChar.styleTag}</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. 灵动云第一旗舰推荐 -->
+  <section class="section section-alt" aria-label="灵动云第一旗舰推荐">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">02 · Flagship Brand #01</span>
+          <h2 class="section-title">灵动云第一旗舰推荐 · IEPL专线与订阅政策</h2>
+          <p class="section-desc">2026-12-01 用户核实全9款套餐采用 IEPL 专线，严格区分官方客户端与高阶第三方 Clash 订阅申请条件。</p>
+        </div>
+        <a href="/brands/lingdongyun/" class="btn btn-primary btn-sm">进入灵动云专属世界 →</a>
+      </div>
+      <div class="flagship-panel glass-card">
+        <div class="flagship-summary">
+          <h3>核心规格与 Clash 第三方订阅规则</h3>
+          <p>
+            灵动云提供 Windows / macOS / Android 官方客户端（iOS Nextin 以客服指引为准）。若您计划导入 Clash Verge / Mihomo 等第三方客户端，请注意最新客服政策：<strong>仅限破晓（700GB/月 ¥100）与凌霄（1.5TB/月 ¥180）套餐联系客服申请第三方订阅</strong>，其余套餐使用官方客户端。
+          </p>
+          <p>
+            优惠码 <code>ld888</code>（用户已核实8折；历史记录穿云、闲云、惊云、飞云、私人定制不适用，实际以结算页为准）。
+          </p>
+          <div class="hero-cta-row">
+            <a href="/brands/lingdongyun/#plans" class="btn btn-primary btn-sm">查看全部9款套餐</a>
+            <a href={lingdong.affiliateUrl} target="_blank" rel="sponsored nofollow noopener noreferrer" class="btn btn-sakura btn-sm">前往灵动云注册入口 ↗</a>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>套餐</th>
+                <th>流量</th>
+                <th>月付</th>
+                <th>年付</th>
+                <th>一次性</th>
+              </tr>
+            </thead>
+            <tbody>
+              {lingdong.plans.map((p) => (
+                <tr>
+                  <td><strong>{p.name}</strong></td>
+                  <td>{p.traffic}</td>
+                  <td>{p.monthly !== null ? `¥${p.monthly}` : '—'}</td>
+                  <td>{p.yearly !== null ? `¥${p.yearly}` : '—'}</td>
+                  <td>{p.oneTime !== null ? `¥${p.oneTime}` : '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. Clash机场核心推荐榜 -->
+  <section class="section" aria-label="Clash机场核心推荐榜">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">03 · Clash Airport Ranking</span>
+          <h2 class="section-title">Clash机场核心推荐榜（20家固定顺序）</h2>
+          <p class="section-desc">声明：本表为本站编辑推荐展示顺序（非客观测速排名），价格为2026-12-01公开档案标价。</p>
+        </div>
+        <a href="/ranking/" class="btn btn-outline btn-sm">进入可排序完整榜单 →</a>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>序号</th>
+              <th>品牌 / 少女角色</th>
+              <th>最低月付</th>
+              <th>最低年付（折月）</th>
+              <th>优惠码</th>
+              <th>核心定位</th>
+              <th>详情</th>
+            </tr>
+          </thead>
+          <tbody>
+            {BRANDS.map((b) => {
+              const ch = CHARACTER_MAP.get(b.slug)!;
+              return (
+                <tr>
+                  <td><strong>#{String(b.rank).padStart(2, '0')}</strong></td>
+                  <td>
+                    <a href={b.url}><strong>{b.brandName}</strong></a>
+                    <div class="table-sub">{ch.badgeIcon} {ch.name} · {ch.worldName}</div>
+                  </td>
+                  <td>{b.minMonthlyPrice !== null ? `¥${b.minMonthlyPrice} (${b.minMonthlyTraffic})` : '详见档案'}</td>
+                  <td>{b.minYearlyPrice !== null ? `¥${b.minYearlyPrice} (¥${b.minYearlyMonthlyEq}/月)` : '—'}</td>
+                  <td><code>{b.coupon.code}</code></td>
+                  <td class="table-sub">{b.positioning}</td>
+                  <td><a href={b.url} class="btn btn-outline btn-sm">查看</a></td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. 20位机场少女品牌图鉴 -->
+  <section id="brands-grid" class="section section-alt" aria-label="20位机场少女品牌图鉴">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">04 · 20 Shoujo Brand Cards</span>
+          <h2 class="section-title">20位机场少女品牌图鉴</h2>
+          <p class="section-desc">一机场、一少女、一配色、一独立品牌世界。点击“加入对比”可横向比较最多3家品牌的 Clash 兼容性与价格。</p>
+        </div>
+        <a href="/characters/" class="btn btn-outline btn-sm">进入完整少女角色图鉴 →</a>
+      </div>
+      <div class="grid-4">
+        {BRANDS.map((b) => (
+          <ShoujoBrandCharacterCard brand={b} character={CHARACTER_MAP.get(b.slug)!} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. Clash订阅兼容性对照表 -->
+  <section id="clash-compat-matrix" class="section" aria-label="Clash订阅兼容性对照表">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">05 · Clash & Mihomo Compatibility Matrix</span>
+          <h2 class="section-title">Clash订阅兼容性对照表（20家全收录）</h2>
+          <p class="section-desc">基于各品牌公开协议与客户端政策整理 Clash Verge / Clash Meta / Mihomo 适配条件，绝不虚构未实测结论。</p>
+        </div>
+        <a href="/clients/" class="btn btn-primary btn-sm">打开客户端筛选中心 →</a>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>顺位</th>
+              <th>品牌</th>
+              <th>协议记录</th>
+              <th>Clash 订阅与第三方政策</th>
+              <th>Verge / Mihomo 条件说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            {BRANDS.map((b) => {
+              const clash = getBrandClashProfile(b);
+              return (
+                <tr>
+                  <td>#{String(b.rank).padStart(2, '0')}</td>
+                  <td><a href={`${b.url}#clash-compat`}><strong>{b.brandName}</strong></a></td>
+                  <td>{b.network.protocols || '以面板为准'}</td>
+                  <td style="font-size:13px;">{clash.clashSubSupport}</td>
+                  <td style="font-size:13px;color:var(--text-secondary);">{clash.clashVergeCompat}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06. Clash机场套餐价格比较 & 07. Clash机场优惠码中心 -->
+  <section class="section section-alt" aria-label="Clash套餐价格与优惠码中心">
+    <div class="container">
+      <div class="grid-2">
+        <div class="glass-card info-box">
+          <span class="badge">06 · 价格比较</span>
+          <h2>Clash机场套餐价格比较</h2>
+          <p>覆盖 20 家品牌的月付起步价（¥14.9–¥30）、年付折月单价（¥6.58–¥9.92/月）与一次性按量包，帮你按每 100GB 成本筛选性价比方案。</p>
+          <div class="hero-cta-row">
+            <a href="/pricing/" class="btn btn-primary btn-sm">完整价格中心</a>
+            <a href="/pricing/monthly/" class="btn btn-outline btn-sm">月付对比</a>
+            <a href="/pricing/yearly/" class="btn btn-outline btn-sm">年付对比</a>
+          </div>
+        </div>
+        <div class="glass-card info-box">
+          <span class="badge badge-pink">07 · 优惠码中心</span>
+          <h2>Clash机场优惠码中心</h2>
+          <p>收录前 19 家用户已核实 8 折优惠码（如灵动云 <code>ld888</code>、暮光 <code>mm88</code>、微风 <code>weifeng90</code>）及星岛梦 <code>nmw888</code>（未现场验券），支持一键复制。</p>
+          <div class="hero-cta-row">
+            <a href="/coupons/" class="btn btn-sakura btn-sm">查看全部20家优惠码 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08–10. 专线、便宜、稳定三大专题 -->
+  <section class="section" aria-label="Clash专线、便宜与稳定专题">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">08–10 · Core Topic Guides</span>
+          <h2 class="section-title">Clash 专线、平价与稳定性选购专题</h2>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="glass-card info-box">
+          <h3>08 · Clash专线机场专题</h3>
+          <p>深入对比 IEPL 与 IPLC 专线差异，同步灵动云 2026-12-01 全9款套餐 IEPL 专线确认及适用边界。</p>
+          <a href="/articles/clash-iepl-vs-iplc-dedicated-lines/" class="btn btn-outline btn-sm">阅读专线专题 →</a>
+        </div>
+        <div class="glass-card info-box">
+          <h3>09 · Clash便宜机场专题</h3>
+          <p>汇总 {cheapBrands.map((b) => b.brandName).join('、')} 等低门槛方案，提醒留意低价档流量上限与订阅权限。</p>
+          <a href="/guides/budget/" class="btn btn-outline btn-sm">查看便宜机场指南 →</a>
+        </div>
+        <div class="glass-card info-box">
+          <h3>10 · Clash稳定机场选择指南</h3>
+          <p>从传输架构、节点冗余、订阅域名维护与理性月付试错四个维度判断稳定性，拒绝虚构可用率。</p>
+          <a href="/articles/stable-clash-airport-requirements/" class="btn btn-outline btn-sm">阅读稳定性指南 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11–14. Clash Verge、Meta/Mihomo、客户端中心、节点知识中心 -->
+  <section class="section section-alt" aria-label="Clash客户端与节点知识">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">11–14 · Clash Ecosystem & Clients</span>
+          <h2 class="section-title">Clash Verge、Mihomo 内核与节点知识中心</h2>
+        </div>
+      </div>
+      <div class="grid-4">
+        <div class="glass-card info-box">
+          <h3>11 · Clash Verge机场专题</h3>
+          <p>详解桌面端 Clash Verge / Clash Verge Rev 的内核设置、系统代理与 TUN 模式要点。</p>
+          <a href="/articles/clash-verge-airport-selection-guide/" class="btn btn-outline btn-sm">查看 Verge 指南 →</a>
+        </div>
+        <div class="glass-card info-box">
+          <h3>12 · Clash Meta与Mihomo专题</h3>
+          <p>理清 Clash 与 Mihomo 演变关系，掌握 VLESS / Hysteria2 等现代协议的内核匹配方法。</p>
+          <a href="/articles/difference-between-clash-and-mihomo/" class="btn btn-outline btn-sm">查看 Mihomo 专题 →</a>
+        </div>
+        <div class="glass-card info-box">
+          <h3>13 · Clash客户端中心</h3>
+          <p>一键检索 20 家品牌的 Windows、macOS、Android、iOS、Clash 与 Shadowrocket 兼容详情。</p>
+          <a href="/clients/" class="btn btn-primary btn-sm">打开客户端中心 →</a>
+        </div>
+        <div class="glass-card info-box">
+          <h3>14 · Clash全时段节点实测中心</h3>
+          <p>收录暮光、隐形人、飞猫云、梯子云、FLYV 与灵动云 6 大时段站长实测图，按延迟与人群匹配。</p>
+          <a href="/node-tests/" class="btn btn-sakura btn-sm">查看6大实测图 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15–16. Clash机场需求匹配工具 & 订阅成本计算器 -->
+  <section class="section" aria-label="Clash选型与成本工具">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">15–16 · Interactive Selection Tools</span>
+          <h2 class="section-title">Clash 需求匹配与订阅成本计算工具</h2>
+        </div>
+        <a href="/tools/" class="btn btn-outline btn-sm">全部6大工具 →</a>
+      </div>
+      <div class="grid-3">
+        <a href="/tools/match/" class="glass-card tool-card">
+          <span class="badge">15 · 需求匹配</span>
+          <h3>Clash机场需求匹配工具</h3>
+          <p>按月均预算、最低流量、IEPL 用户确认与第三方订阅条件实时筛选 20 家品牌。</p>
+        </a>
+        <a href="/tools/budget/" class="glass-card tool-card">
+          <span class="badge">16 · 成本计算</span>
+          <h3>Clash订阅成本计算器</h3>
+          <p>清晰区分一次付清金额与折月成本，仅对已核实 8 折品牌开放折扣试算。</p>
+        </a>
+        <a href="/compare/" class="glass-card tool-card">
+          <span class="badge badge-pink">横向对比</span>
+          <h3>2–3品牌 Clash 参数对比</h3>
+          <p>并排比较套餐价格、协议支持、客户端政策与服务限制条款。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 17. Clash原创文章中心 -->
+  <section class="section section-alt" aria-label="Clash原创文章中心">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">17 · 24 Clash Articles + 30 Base Guides</span>
+          <h2 class="section-title">Clash原创文章中心（共54篇深度指南）</h2>
+          <p class="section-desc">全面覆盖 Clash 入门、Verge Rev、Mihomo 内核、订阅排查、Windows/macOS/Android 客户端与 20 家品牌专题。</p>
+        </div>
+        <a href="/articles/" class="btn btn-primary btn-sm">浏览全部54篇文章 →</a>
+      </div>
+      <div class="grid-3">
+        {clashFeaturedArticles.map((art) => (
+          <article class="glass-card art-mini">
+            <span class="badge">{art.category}</span>
+            <h3><a href={`/articles/${art.slug}/`}>{art.title}</a></h3>
+            <p>{art.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 18–19. Clash常见问题 & 品牌资料来源与编辑说明 -->
+  <section class="section" aria-label="Clash常见问题与编辑说明">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">18–19 · Clash FAQ & Methodology</span>
+          <h2 class="section-title">Clash常见问题与资料来源说明</h2>
+        </div>
+        <a href="/faq/" class="btn btn-outline btn-sm">查看120条品牌FAQ →</a>
+      </div>
+
+      <div class="faq-list">
+        {homeFaqs.map((f) => (
+          <details class="faq-item glass-card">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+
+      <div class="glass-card info-box" style="margin-top:24px;">
+        <h3>19 · 品牌资料来源与编辑说明</h3>
+        <p>
+          作者：<strong>凯文</strong>。本站收录的 20 家品牌资料来自 2026-12-03 与 2026-12-01 核查档案及站长提供的节点实测图（含灵动云全套餐 IEPL 专线及前 19 家 8 折优惠码）。本站非任何服务商官方网站，站内部分推广链接包含商业推广参数，展示顺位为编辑推荐顺序，不代表测速排名。
+        </p>
+        <div class="hero-cta-row">
+          <a href="/methodology/" class="btn btn-outline btn-sm">推荐标准与资料来源</a>
+          <a href="/disclosure/" class="btn btn-outline btn-sm">商业推广声明</a>
+          <a href="/updates/" class="btn btn-outline btn-sm">资料更新日志</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-section {
+    padding: 44px 0 52px;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.85fr;
+    gap: 32px;
+    align-items: center;
+  }
+  @media (max-width: 920px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .hero-subtitle {
+    font-size: clamp(18px, 2.2vw, 24px);
+    font-weight: 700;
+    color: var(--brand-purple);
+    margin: -8px 0 14px;
+  }
+  .hero-lead {
+    font-size: 16px;
+    color: var(--text-secondary);
+  }
+  .hero-vn {
+    margin: 16px 0;
+  }
+  .hero-flagship-box {
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-left: 4px solid var(--brand-purple);
+  }
+  .hero-sub {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+  .hero-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .hero-aura {
+    position: relative;
+    padding: 14px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(145deg, rgba(121, 87, 213, 0.16), rgba(243, 169, 200, 0.22));
+    border: 1.5px solid rgba(121, 87, 213, 0.28);
+    box-shadow: var(--shadow-hover);
+  }
+  .hero-tag-top {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    z-index: 4;
+    background: rgba(41, 36, 61, 0.85);
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .hero-tag-bottom {
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+  .hero-tag-bottom small {
+    color: var(--text-muted);
+  }
+  .table-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .flagship-panel {
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 24px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .flagship-panel {
+      grid-template-columns: 1fr;
+    }
+  }
+  .info-box {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .info-box p {
+    font-size: 14.5px;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+  .tool-card {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--text-primary);
+    transition: transform 0.2s ease;
+  }
+  .tool-card:hover {
+    transform: translateY(-3px);
+  }
+  .tool-card p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+  .art-mini {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .art-mini h3 {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.4;
+  }
+  .art-mini h3 a {
+    color: var(--text-primary);
+  }
+  .art-mini p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--text-secondary);
+  }
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .faq-item {
+    padding: 14px 18px;
+  }
+  .faq-item summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .faq-item p {
+    margin: 10px 0 0;
+    font-size: 14.5px;
+    color: var(--text-secondary);
+  }
+</style>

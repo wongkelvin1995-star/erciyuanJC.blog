@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '联系与纠错', url: '/contact/' },
+];
+---
+
+<BaseLayout
+  title="联系与资料纠错 - 二次元机场"
+  description="如发现20家机场套餐价格变动、优惠码失效或链接跳转异常，欢迎通过本页面说明渠道反馈纠错。"
+  canonicalPath="/contact/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container" style="max-width:900px;">
+      <div class="glass-card" style="padding:28px;">
+        <span class="badge">Contact & Corrections · 资料纠错</span>
+        <h1>联系与资料纠错渠道</h1>
+        <p>由于机场服务商的套餐定价、活动周期与客户端政策会随时间调整，若您发现本站收录的20家品牌存在价格过时、优惠码失效或跳转异常，欢迎提供最新公开截图或官方公告说明以便核查更新。</p>
+        <ul>
+          <li><strong>站长/作者：</strong>凯文（erciyuanJC.blog）</li>
+          <li><strong>纠错范围：</strong>套餐价格、流量规格、客户端政策变更、推广链接可达性问题。</li>
+          <li><strong>受理说明：</strong>本站仅维护固定20家白名单品牌，暂不接受第21家品牌新增投稿。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '推广关系声明', url: '/disclosure/' },
+];
+---
+
+<BaseLayout
+  title="商业推广关系声明 - 二次元机场"
+  description="披露二次元机场站内推广链接的商业合作属性、rel=sponsored 规范以及内容客观性原则。"
+  canonicalPath="/disclosure/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container" style="max-width:900px;">
+      <div class="glass-card" style="padding:28px;">
+        <span class="badge">Affiliate Disclosure · 商业关系披露</span>
+        <h1>商业推广与联盟关系声明</h1>
+        <p>为维持 <strong>二次元机场（erciyuanJC.blog）</strong> 的服务器运营、原创角色美术创作与长期资料核查工作，本站收录的20家机场跳转入口采用了对应服务商的推广链接（Affiliate Links）。</p>
+        <p>当您通过本站标注为推广入口的按钮注册或购买套餐时，本站可能会获得一定比例的推广佣金，但<strong>不会增加您的任何购买成本</strong>。</p>
+        <p>佣金合作不会改变本站对各品牌真实限制、未验券状态（如星岛梦优惠码）及历史证据局限的如实披露。</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

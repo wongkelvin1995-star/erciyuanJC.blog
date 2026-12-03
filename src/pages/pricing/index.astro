@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS } from '../../data/brands';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '套餐价格中心', url: '/pricing/' },
+];
+---
+
+<BaseLayout
+  title="20家机场套餐价格对比中心 - 月付、年付及流量价格 - 二次元机场"
+  description="集中对比20家收录机场的月付起步价、年付总价与折月均价、包含流量及每100GB流量参考成本，支持跳转月付专题与年付专题。"
+  canonicalPath="/pricing/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Pricing Matrix · 2026-12-01 核查标价</span>
+          <h1>20家机场套餐价格对比中心</h1>
+          <p class="section-desc">以下均为所选公开档案的未折扣标价，年付折月 = 年付总价 ÷ 12（需一次付清）。部分套餐可搭配优惠码，实际以结算页为准。</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="/pricing/monthly/" class="btn btn-outline btn-sm">月付对比专题</a>
+          <a href="/pricing/yearly/" class="btn btn-outline btn-sm">年付对比专题</a>
+          <a href="/tools/budget/" class="btn btn-primary btn-sm">预算计算器 →</a>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>顺位</th>
+              <th>品牌</th>
+              <th>最低月付档</th>
+              <th>月付流量</th>
+              <th>最低年付档</th>
+              <th>年付折月</th>
+              <th>套餐总数</th>
+              <th>详情</th>
+            </tr>
+          </thead>
+          <tbody>
+            {BRANDS.map((b) => (
+              <tr>
+                <td>#{String(b.rank).padStart(2, '0')}</td>
+                <td><a href={b.url}><strong>{b.brandName}</strong></a></td>
+                <td>{b.minMonthlyPrice !== null ? `¥${b.minMonthlyPrice} (${b.minMonthlyPlanName})` : '—'}</td>
+                <td>{b.minMonthlyTraffic || '—'}</td>
+                <td>{b.minYearlyPrice !== null ? `¥${b.minYearlyPrice} (${b.minYearlyPlanName})` : '—'}</td>
+                <td>{b.minYearlyMonthlyEq !== null ? `¥${b.minYearlyMonthlyEq}/月` : '—'}</td>
+                <td>{b.plans.length} 档</td>
+                <td><a href={`${b.url}#plans`} class="btn btn-outline btn-sm">完整价目</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

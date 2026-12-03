@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS } from '../../data/brands';
+
+const budgetMonthly = BRANDS.filter((b) => b.minMonthlyPrice !== null && b.minMonthlyPrice <= 20);
+const budgetYearly = BRANDS.filter((b) => b.minYearlyPrice !== null && b.minYearlyPrice <= 99);
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '知识指南', url: '/guides/' },
+  { name: '预算选购指南', url: '/guides/budget/' },
+];
+---
+
+<BaseLayout
+  title="便宜与学生机场推荐2026 - 低价与高性价比机场预算指南 - 二次元机场"
+  description="整理20家机场中月付 ¥20 以内及年付 ¥99 以内的真实标价方案，帮助学生与低预算用户理性对比成本与限制。"
+  canonicalPath="/guides/budget/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">S 级栏目 · 学生与预算选购</span>
+          <h1>学生与低预算机场套餐选购指南</h1>
+          <p class="section-desc">根据 2026-12-01 核查档案，汇总月付起点 ≤ ¥20 与年付起点 ≤ ¥99 的真实记录方案；低价不代表无限制，请同时留意流量与客户端条款。</p>
+        </div>
+        <a href="/tools/budget/" class="btn btn-primary btn-sm">预算折算计算器 →</a>
+      </div>
+
+      <div class="grid-2">
+        <div class="glass-card" style="padding:20px;">
+          <h2>月付 ¥20 以内入门档 ({budgetMonthly.length} 家)</h2>
+          <ul style="padding-left:18px;line-height:1.8;">
+            {budgetMonthly.map((b) => (
+              <li>
+                <a href={b.url}><strong>{b.brandName}</strong></a>：¥{b.minMonthlyPrice}/月（{b.minMonthlyPlanName}，{b.minMonthlyTraffic}）
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="glass-card" style="padding:20px;">
+          <h2>年付 ¥99 以内轻量档 ({budgetYearly.length} 家)</h2>
+          <ul style="padding-left:18px;line-height:1.8;">
+            {budgetYearly.map((b) => (
+              <li>
+                <a href={b.url}><strong>{b.brandName}</strong></a>：¥{b.minYearlyPrice}/年（折合 ¥{b.minYearlyMonthlyEq}/月，{b.minYearlyTraffic}）
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

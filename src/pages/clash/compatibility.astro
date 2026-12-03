@@ -1,0 +1,183 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS, getBrandClashProfile } from '../../data/brands';
+import { NODE_TEST_BY_SLUG } from '../../data/nodeTests';
+
+const compatRows = BRANDS.map((b) => {
+  const c = getBrandClashProfile(b);
+  const nt = NODE_TEST_BY_SLUG.get(b.slug);
+  const isOfficialOnly = /分档支持|官方客户端为主/.test(c.clashSubSupport);
+  const hasRealTest = Boolean(nt && nt.hasChartImage);
+  return {
+    rank: b.rank,
+    slug: b.slug,
+    name: b.brandName,
+    url: b.url,
+    minMonthly: b.minMonthlyPrice,
+    minYearly: b.minYearlyPrice,
+    traffic: b.minMonthlyTraffic || b.minYearlyTraffic || '详见档案',
+    protocols: b.network.protocols || '以面板为准',
+    isOfficialOnly,
+    hasRealTest,
+    testBadge: hasRealTest && nt ? `${nt.timeSlot} · ${nt.avgLatency}` : '暂无站长实测图',
+    clashSubSupport: c.clashSubSupport,
+    thirdPartyCondition: c.thirdPartyCondition,
+    clashVergeCompat: c.clashVergeCompat,
+    mihomoCompat: c.mihomoCompat,
+    androidNote: c.platformSupport.android,
+    iosNote: b.network.clientPolicy,
+  };
+});
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '工具中心', url: '/tools/' },
+  { name: 'Clash 兼容性数据库', url: '/clash/compatibility/' },
+];
+---
+
+<BaseLayout
+  title="Clash 机场兼容性数据库 - 20家机场订阅、Mihomo与Verge Rev筛选 | 二次元机场"
+  description="基于20家机场真实品牌MD档案构建的Clash兼容性筛选数据库：支持按第三方订阅权限、官方客户端限制、月付预算、协议及实测记录筛选。"
+  canonicalPath="/clash/compatibility/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">20-Brand Compatibility Database · 真实档案驱动</span>
+          <h1>Clash 机场兼容性筛选数据库</h1>
+          <p class="section-desc">严格依据 20 家机场最新 MD 与最新客服政策构建：对仅限指定套餐申请第三方订阅的品牌（如灵动云破晓/凌霄）明确标注领取条件，绝不默认全品牌通用。</p>
+        </div>
+        <a href="/clash/download/" class="btn btn-outline btn-sm">前往客户端下载中心 →</a>
+      </div>
+
+      <div class="compat-filters glass-card">
+        <div class="cf-item">
+          <label for="cf-sub">订阅与官方端限制</label>
+          <select id="cf-sub">
+            <option value="all" selected>全部 20 家品牌</option>
+            <option value="open">常规档倾向支持通用/第三方订阅</option>
+            <option value="restricted">仅指定高阶档或官方客户端为主</option>
+          </select>
+        </div>
+        <div class="cf-item">
+          <label for="cf-budget">最低月付预算</label>
+          <select id="cf-budget">
+            <option value="999" selected>不限月付价格</option>
+            <option value="20">¥20 / 月以内</option>
+            <option value="25">¥25 / 月以内</option>
+          </select>
+        </div>
+        <div class="cf-item">
+          <label for="cf-test">节点实测记录</label>
+          <select id="cf-test">
+            <option value="all" selected>全部</option>
+            <option value="tested">仅看含站长实测图品牌 (6家)</option>
+          </select>
+        </div>
+        <div class="cf-item">
+          <label for="cf-kw">协议 / 关键词过滤</label>
+          <input id="cf-kw" type="search" placeholder="如：VLESS、SS、Trojan、Nextin..." />
+        </div>
+      </div>
+
+      <p id="cf-status" style="margin:14px 0;font-weight:600;"></p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>顺位</th>
+              <th>品牌 / 价格流量</th>
+              <th>协议支持</th>
+              <th>Clash / Verge / Mihomo 与领取条件</th>
+              <th>Android / iOS 客户端说明</th>
+              <th>实测记录</th>
+            </tr>
+          </thead>
+          <tbody id="cf-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script id="compat-db-data" type="application/json" set:html={JSON.stringify(compatRows)} />
+  <script is:inline>
+    (function () {
+      var rows = JSON.parse(document.getElementById('compat-db-data').textContent);
+      var subSel = document.getElementById('cf-sub');
+      var budSel = document.getElementById('cf-budget');
+      var tstSel = document.getElementById('cf-test');
+      var kwInp = document.getElementById('cf-kw');
+      var statusEl = document.getElementById('cf-status');
+      var tbody = document.getElementById('cf-tbody');
+
+      function render() {
+        var sub = subSel.value;
+        var bud = Number(budSel.value);
+        var tst = tstSel.value;
+        var kw = (kwInp.value || '').trim().toLowerCase();
+
+        var filtered = rows.filter(function (r) {
+          if (sub === 'open' && r.isOfficialOnly) return false;
+          if (sub === 'restricted' && !r.isOfficialOnly) return false;
+          if (r.minMonthly !== null && r.minMonthly > bud) return false;
+          if (tst === 'tested' && !r.hasRealTest) return false;
+          if (kw) {
+            var hay = [r.name, r.protocols, r.clashSubSupport, r.thirdPartyCondition, r.iosNote].join(' ').toLowerCase();
+            if (hay.indexOf(kw) === -1) return false;
+          }
+          return true;
+        });
+
+        statusEl.textContent = '当前筛选结果：共 ' + filtered.length + ' 家品牌（按编辑固定顺序展示）';
+        tbody.innerHTML = filtered.map(function (r) {
+          return '<tr>' +
+            '<td><strong>#' + String(r.rank).padStart(2, '0') + '</strong></td>' +
+            '<td><a href="' + r.url + '"><strong>' + r.name + '</strong></a><div style="font-size:12px;color:var(--text-muted);">月付 ' + (r.minMonthly !== null ? '¥' + r.minMonthly : '详见') + ' · ' + r.traffic + '</div></td>' +
+            '<td style="font-size:13px;">' + r.protocols + '</td>' +
+            '<td style="font-size:13px;"><div><strong>' + r.clashSubSupport + '</strong></div><div style="color:var(--text-secondary);margin-top:4px;">领取条件：' + r.thirdPartyCondition + '</div></td>' +
+            '<td style="font-size:12.5px;color:var(--text-secondary);">' + r.iosNote + '</td>' +
+            '<td style="font-size:12.5px;">' + (r.hasRealTest ? '<a href="' + r.url + '#node-test-chart" class="badge badge-gold">' + r.testBadge + '</a>' : r.testBadge) + '</td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      [subSel, budSel, tstSel].forEach(function (el) { el.addEventListener('change', render); });
+      kwInp.addEventListener('input', render);
+      render();
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .compat-filters {
+    padding: 18px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 900px) {
+    .compat-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 520px) {
+    .compat-filters { grid-template-columns: 1fr; }
+  }
+  .cf-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .cf-item label { font-size: 13px; font-weight: 700; }
+  .cf-item select, .cf-item input {
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-soft);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 13.5px;
+  }
+</style>

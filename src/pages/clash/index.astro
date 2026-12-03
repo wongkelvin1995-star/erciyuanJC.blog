@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS, getBrandClashProfile } from '../../data/brands';
+import { CLASH_ARTICLES } from '../../data/clashArticles';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: 'Clash机场专题', url: '/clash/' },
+];
+---
+
+<BaseLayout
+  title="Clash 协议兼容性与客户端矩阵 - Clash Meta 与 Verge Rev 支持情况 | 二次元机场"
+  description="详细对照 20 家收录机场的 Clash Meta、Clash Verge Rev、Mihomo 内核兼容性、节点协议支持、第三方订阅领取条件及节点延迟实测入口。"
+  canonicalPath="/clash/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Clash Protocol & Client Matrix · 协议与客户端专题</span>
+          <h1>Clash 客户端与协议兼容性矩阵</h1>
+          <p class="section-desc">本页专注解答 20 家品牌的 Clash Meta、Clash Verge Rev、Mihomo 内核及第三方订阅领取条件，严格依据实际品牌资料展示，绝不默认所有机场均开放通用订阅。</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="/benchmarks/" class="btn btn-sakura btn-sm">查看节点实测中心 →</a>
+          <a href="/clients/" class="btn btn-primary btn-sm">客户端筛选中心 →</a>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:28px;">
+        <table>
+          <thead>
+            <tr>
+              <th>顺位</th>
+              <th>品牌</th>
+              <th>协议记录</th>
+              <th>Clash 订阅与第三方领取条件</th>
+              <th>Clash Verge / Mihomo 条件说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            {BRANDS.map((b) => {
+              const c = getBrandClashProfile(b);
+              return (
+                <tr>
+                  <td>#{String(b.rank).padStart(2, '0')}</td>
+                  <td><a href={`${b.url}#clash-compat`}><strong>{b.brandName}</strong></a></td>
+                  <td>{b.network.protocols || '以面板为准'}</td>
+                  <td style="font-size:13px;">{c.clashSubSupport}</td>
+                  <td style="font-size:13px;color:var(--text-secondary);">{c.clashVergeCompat}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Clash 与 Mihomo 深度指南（共 {CLASH_ARTICLES.length} 篇专题）</h2>
+      <div class="grid-3" style="margin-top:14px;">
+        {CLASH_ARTICLES.slice(0, 12).map((a) => (
+          <article class="glass-card" style="padding:18px;">
+            <span class="badge">{a.category}</span>
+            <h3 style="margin:8px 0 6px;font-size:17px;"><a href={`/articles/${a.slug}/`}>{a.title}</a></h3>
+            <p style="margin:0;font-size:13.5px;color:var(--text-secondary);">{a.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,252 @@
+{
+  "rank": 5,
+  "id": "dalaoyun",
+  "slug": "dalaoyun",
+  "url": "/brands/dalaoyun/",
+  "brandName": "大佬云",
+  "englishName": "Dalaoyun",
+  "alias": "—",
+  "positioning": "多周期和两档一次性流量包",
+  "affiliateUrl": "https://a01vipaff.dalaoyunaff.com/#/?code=RNCroNb4",
+  "officialSiteRef": "独立官方域名未确认；以指定入口的实际目的地为准。",
+  "minMonthlyPrice": 15,
+  "minMonthlyPlanName": "福云限时版",
+  "minMonthlyTraffic": "50GB/月",
+  "minMonthlyText": "¥15（福云限时版，50GB/月）；活动档不保证在售。",
+  "minYearlyPrice": 96,
+  "minYearlyMonthlyEq": 8,
+  "minYearlyPlanName": "年付活动包",
+  "minYearlyTraffic": "60GB/月",
+  "minYearlyText": "¥96/年（年付活动包，60GB/月），折合 ¥8.00/月（一次付清，非月付）。",
+  "plans": [
+    {
+      "name": "年付活动包",
+      "traffic": "60GB/月",
+      "trafficGB": 60,
+      "isOneTime": false,
+      "monthly": null,
+      "quarterly": null,
+      "halfYearly": null,
+      "yearly": 96,
+      "twoYear": null,
+      "threeYear": null,
+      "oneTime": null,
+      "raw": {
+        "套餐": "年付活动包",
+        "流量": "60GB/月",
+        "月付": "—",
+        "季付": "—",
+        "半年": "—",
+        "年付": "96",
+        "两年": "—",
+        "三年": "—",
+        "一次性": "—"
+      }
+    },
+    {
+      "name": "福云限时版",
+      "traffic": "50GB/月",
+      "trafficGB": 50,
+      "isOneTime": false,
+      "monthly": 15,
+      "quarterly": 40,
+      "halfYearly": 76,
+      "yearly": 141,
+      "twoYear": null,
+      "threeYear": null,
+      "oneTime": null,
+      "raw": {
+        "套餐": "福云限时版",
+        "流量": "50GB/月",
+        "月付": "15",
+        "季付": "40",
+        "半年": "76",
+        "年付": "141",
+        "两年": "—",
+        "三年": "—",
+        "一次性": "—"
+      }
+    },
+    {
+      "name": "财云福利版",
+      "traffic": "100GB/月",
+      "trafficGB": 100,
+      "isOneTime": false,
+      "monthly": 19.99,
+      "quarterly": 53.99,
+      "halfYearly": 99.99,
+      "yearly": 188.99,
+      "twoYear": 318.99,
+      "threeYear": 418.99,
+      "oneTime": null,
+      "raw": {
+        "套餐": "财云福利版",
+        "流量": "100GB/月",
+        "月付": "19.99",
+        "季付": "53.99",
+        "半年": "99.99",
+        "年付": "188.99",
+        "两年": "318.99",
+        "三年": "418.99",
+        "一次性": "—"
+      }
+    },
+    {
+      "name": "初云进阶版",
+      "traffic": "150GB/月",
+      "trafficGB": 150,
+      "isOneTime": false,
+      "monthly": 25,
+      "quarterly": 68,
+      "halfYearly": 128,
+      "yearly": 238,
+      "twoYear": 398,
+      "threeYear": 528,
+      "oneTime": null,
+      "raw": {
+        "套餐": "初云进阶版",
+        "流量": "150GB/月",
+        "月付": "25",
+        "季付": "68",
+        "半年": "128",
+        "年付": "238",
+        "两年": "398",
+        "三年": "528",
+        "一次性": "—"
+      }
+    },
+    {
+      "name": "凌云基础版",
+      "traffic": "300GB/月",
+      "trafficGB": 300,
+      "isOneTime": false,
+      "monthly": 43,
+      "quarterly": 123,
+      "halfYearly": 228,
+      "yearly": 408,
+      "twoYear": 718,
+      "threeYear": 968,
+      "oneTime": null,
+      "raw": {
+        "套餐": "凌云基础版",
+        "流量": "300GB/月",
+        "月付": "43",
+        "季付": "123",
+        "半年": "228",
+        "年付": "408",
+        "两年": "718",
+        "三年": "968",
+        "一次性": "—"
+      }
+    },
+    {
+      "name": "御云高级版",
+      "traffic": "600GB/月",
+      "trafficGB": 600,
+      "isOneTime": false,
+      "monthly": 73,
+      "quarterly": 210,
+      "halfYearly": 388,
+      "yearly": 696,
+      "twoYear": 1188,
+      "threeYear": 1588,
+      "oneTime": null,
+      "raw": {
+        "套餐": "御云高级版",
+        "流量": "600GB/月",
+        "月付": "73",
+        "季付": "210",
+        "半年": "388",
+        "年付": "696",
+        "两年": "1188",
+        "三年": "1588",
+        "一次性": "—"
+      }
+    },
+    {
+      "name": "闲云随心包",
+      "traffic": "200GB 总量",
+      "trafficGB": 200,
+      "isOneTime": true,
+      "monthly": null,
+      "quarterly": null,
+      "halfYearly": null,
+      "yearly": null,
+      "twoYear": null,
+      "threeYear": null,
+      "oneTime": 268,
+      "raw": {
+        "套餐": "闲云随心包",
+        "流量": "200GB 总量",
+        "月付": "—",
+        "季付": "—",
+        "半年": "—",
+        "年付": "—",
+        "两年": "—",
+        "三年": "—",
+        "一次性": "268"
+      }
+    },
+    {
+      "name": "悠云长享包",
+      "traffic": "500GB 总量",
+      "trafficGB": 500,
+      "isOneTime": true,
+      "monthly": null,
+      "quarterly": null,
+      "halfYearly": null,
+      "yearly": null,
+      "twoYear": null,
+      "threeYear": null,
+      "oneTime": 498,
+      "raw": {
+        "套餐": "悠云长享包",
+        "流量": "500GB 总量",
+        "月付": "—",
+        "季付": "—",
+        "半年": "—",
+        "年付": "—",
+        "两年": "—",
+        "三年": "—",
+        "一次性": "498"
+      }
+    }
+  ],
+  "coupon": {
+    "code": "dly88",
+    "discountText": "8折（用户已核实）",
+    "discountRate": 0.8,
+    "verifiedByUser": true,
+    "condition": "适用套餐与有效期以结账页面显示为准",
+    "rawNote": "`dly88`；8 折（优惠 20%，用户已核实）。具体适用套餐、周期及叠加条件未确认。 实际以结算为准；以下为未折扣标价。"
+  },
+  "network": {
+    "lineType": "IPLC/IEPL，按套餐区分（品牌说明/第三方记录，非独立线路验证）。",
+    "lineConfirmedByUser": false,
+    "regions": "港、台、日、新、美（历史/宣传覆盖，不是实时在线清单）。",
+    "protocols": "VLESS 后台样本。",
+    "clientPolicy": "Windows/macOS/Android 专属客户端；iOS Nextin（历史识别码 dly）；公开报告曾支持第三方订阅，当前以客服为准。",
+    "deviceSpeed": "公开套餐多数宣称不限设备或不限速；不视为实际速度、全套餐权益或 SLA 保证。定制/一次性包按各自限制。",
+    "afterSales": "从账号中心或客服确认退款、试用及服务规则；未承诺响应时效。"
+  },
+  "testEvidence": [
+    "第三方资料报告 2026-08-04 采集及 08-22 晚高峰复核，缺逐节点原图；不引用速度数值。 来源：https://civetjichang.blog/jichang/jichang-cesu/",
+    "自有原始测速截图：本次未导入；下载、上传、延迟未测字段不填 0、不推算。历史记录不能当实时结果或跨品牌同条件排名。"
+  ],
+  "recommendations": [
+    "候选用户：50–600GB 月用量、年包与备用流量（依据套餐规格提出的选购建议，不是实测评价）。",
+    "选购：先核对客户端、流量及周期；预算不确定时优先短周期体验，不承诺流媒体/AI 解锁、低延迟或长期稳定。"
+  ],
+  "seoHints": [
+    "品牌词：大佬云、大佬云机场、大佬云VPN、大佬云官网。",
+    "长尾：大佬云套餐价格、大佬云优惠码、大佬云年付、大佬云节点、大佬云客户端、大佬云订阅、大佬云怎么样。",
+    "内容素材：按真实套餐对照预算；根据订阅规则解释设备接入；按已有证据讲明测试局限。不同博客重新组织，不复制文章或捏造体验。"
+  ],
+  "sourceConstraints": [
+    "套餐、线路、设备的主要公开档案：[机场日志品牌页](https://jichangrizhi.blog/airports/dalaoyun/)（历史参考，非独立官方验证）。",
+    "优惠码及折扣：用户本次确认，优先于历史公开参考；助手未独立验券。",
+    "指定链接及展示顺序：用户提供；保留原样，不采用资料来源中的他人邀请码。",
+    "公开参考存在来源关联或转载可能；不把多站重复记录当独立证据。未确认内容不标“已核实”。遵守总索引发布规则。"
+  ],
+  "verifiedDate": "2026-12-01"
+}

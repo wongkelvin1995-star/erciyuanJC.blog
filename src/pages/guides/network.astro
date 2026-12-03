@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '知识指南', url: '/guides/' },
+  { name: '网络线路知识', url: '/guides/network/' },
+];
+---
+
+<BaseLayout
+  title="机场网络线路与稳定性知识 - IEPL、BGP、延迟与速度科普 - 二次元机场"
+  description="科普机场常见的IEPL专线、IPLC与常规BGP调度概念，阐明节点延迟、带宽速度与晚高峰稳定性的区别及历史测试证据局限。"
+  canonicalPath="/guides/network/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container guide-wrap">
+      <div class="glass-card guide-body">
+        <span class="badge">A+ 核心栏目 · 网络线路百科</span>
+        <h1>机场网络线路、延迟、速度与稳定性基础知识</h1>
+        <p>挑选机场时常会看到 IEPL、IPLC、BGP 中转、专线等术语。理解这些名词的真实边界，有助于避免被营销话术误导。</p>
+
+        <h2>一、常见传输架构概念</h2>
+        <ul>
+          <li><strong>常规 BGP 中转：</strong>利用多线 BGP 入口服务器转发流量，成本相对亲民，表现受入口运营商线路拥堵影响较大。</li>
+          <li><strong>IEPL / IPLC 专线：</strong>属于企业级跨境点对点传输通道，通常在晚高峰抗波动能力上更有优势，但最终体验仍取决于服务商购买的带宽上限与单节点并发用户数。例如本站收录的灵动云在 2026-12-01 由用户确认全9款套餐采用 IEPL 专线。</li>
+        </ul>
+
+        <h2>二、为什么延迟不能换算成带宽速度</h2>
+        <p>延迟（ms）测量的是小数据包往返时间，而带宽（Mbps）测量的是单位时间吞吐量。第三方历史测速仅代表当时当地样本，不能直接作为跨品牌同条件排名依据。</p>
+
+        <div class="guide-cta">
+          <a href="/articles/latency-speed-stability-difference/" class="btn btn-primary btn-sm">阅读延迟与稳定性深度对比 →</a>
+          <a href="/methodology/" class="btn btn-outline btn-sm">查看本站证据分级标准 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .guide-wrap { max-width: 920px; }
+  .guide-body { padding: 28px; }
+  .guide-body ul { line-height: 1.85; color: var(--text-secondary); }
+  .guide-cta { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+</style>

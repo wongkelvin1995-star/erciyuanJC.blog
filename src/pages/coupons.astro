@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BRANDS } from '../data/brands';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '优惠信息中心', url: '/coupons/' },
+];
+---
+
+<BaseLayout
+  title="2026机场优惠码大全 - 20家机场折扣与使用条件 - 二次元机场"
+  description="汇总灵动云 ld888、暮光加速 mm88、微风网络 weifeng90 等20家机场优惠码及使用条件说明，前19家为用户核实8折，星岛梦 nmw888 未验券。"
+  canonicalPath="/coupons/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">20 Brand Coupons · 优惠信息中心</span>
+          <h1>20家机场优惠码与折扣信息大全</h1>
+          <p class="section-desc">重要说明：前19家优惠码由用户确认提供8折信息；第20家星岛梦优惠码 nmw888 来自最新MD资料（折扣未现场验券）。所有优惠码适用套餐与有效期均以结账页面实际显示为准。</p>
+        </div>
+        <a href="/tools/budget/" class="btn btn-primary btn-sm">前往预算计算器 →</a>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>顺位</th>
+              <th>品牌</th>
+              <th>优惠码</th>
+              <th>折扣状态</th>
+              <th>适用条件与说明</th>
+              <th>复制 / 入口</th>
+            </tr>
+          </thead>
+          <tbody>
+            {BRANDS.map((b) => (
+              <tr>
+                <td>#{String(b.rank).padStart(2, '0')}</td>
+                <td><a href={b.url}><strong>{b.brandName}</strong></a></td>
+                <td><code class="cp-code">{b.coupon.code}</code></td>
+                <td>
+                  <span class={`badge ${b.coupon.verifiedByUser ? '' : 'badge-pink'}`}>
+                    {b.coupon.discountText}
+                  </span>
+                </td>
+                <td style="font-size:13px;color:var(--text-secondary);">{b.coupon.rawNote || b.coupon.condition}</td>
+                <td>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-outline btn-sm js-copy-coupon" data-code={b.coupon.code}>复制码</button>
+                    <a href={b.affiliateUrl} target="_blank" rel="sponsored nofollow noopener noreferrer" class="btn btn-sakura btn-sm">使用 ↗</a>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      document.querySelectorAll('.js-copy-coupon').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var code = btn.getAttribute('data-code');
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(code).then(function () {
+              btn.textContent = '已复制 ✓';
+              setTimeout(function () { btn.textContent = '复制码'; }, 1600);
+            });
+          }
+        });
+      });
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .cp-code {
+    font-family: ui-monospace, monospace;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--brand-purple);
+    background: var(--brand-purple-soft);
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+</style>

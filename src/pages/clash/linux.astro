@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS } from '../../data/brands';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: 'Clash 安装指南', url: '/clash/install/' },
+  { name: 'Linux 安装教程', url: '/clash/linux/' },
+];
+---
+
+<BaseLayout
+  title="Clash Linux 下载与安装教程 - .deb / .rpm / AppImage | 二次元机场"
+  description="Linux 桌面系统（Ubuntu、Debian、Arch、Fedora）安装 Clash Verge Rev (v2.5.10) 或部署 Mihomo 内核 (v1.19.34) 的完整说明。"
+  canonicalPath="/clash/linux/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container" style="max-width:920px;">
+      <article class="glass-card" style="padding:28px;">
+        <span class="badge">Linux · Clash Verge Rev v2.5.10 / Mihomo v1.19.34</span>
+        <h1>Clash Linux 下载与安装教程</h1>
+        <p>Linux 桌面环境推荐使用 <strong>Clash Verge Rev</strong>（<code>v2.5.10</code>）；无图形界面的服务器或终端环境可直接部署 <strong>Mihomo</strong> 内核（<code>v1.19.34</code>）。</p>
+
+        <h2>一、图形桌面端安装包选择</h2>
+        <ul>
+          <li><strong>Ubuntu / Debian：</strong>下载 <code>.deb</code> 安装包并使用 <code>sudo apt install ./clash-verge*.deb</code> 安装。</li>
+          <li><strong>Fedora / RHEL：</strong>下载 <code>.rpm</code> 安装包。</li>
+          <li><strong>通用发行版：</strong>下载 <code>.AppImage</code> 赋予可执行权限后直接运行。</li>
+        </ul>
+
+        <h2>二、系统代理与环境变量提醒</h2>
+        <p>部分命令行工具（如 curl、git）不会自动读取桌面系统代理，在 Linux 终端下需配合 TUN 模式或配置 <code>http_proxy</code> / <code>https_proxy</code> 本地端口环境变量。</p>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+          <a href="/clash/download/" class="btn btn-primary btn-sm">返回下载中心</a>
+          <a href="/clash/compatibility/" class="btn btn-outline btn-sm">筛选兼容机场</a>
+          {BRANDS.slice(0, 4).map((b) => <a href={b.url} class="btn btn-outline btn-sm">{b.brandName}</a>)}
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

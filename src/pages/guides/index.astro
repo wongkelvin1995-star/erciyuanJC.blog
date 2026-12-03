@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '机场知识指南', url: '/guides/' },
+];
+---
+
+<BaseLayout
+  title="机场知识指南中心 - 新手入门、预算选购、追番影音与线路百科"
+  description="二次元机场选购知识中心，汇集新手入门教程、学生平价预算攻略、动漫追番流量指南与IEPL/BGP线路基础知识。"
+  canonicalPath="/guides/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Knowledge Guides · 选购知识库</span>
+          <h1>二次元机场选购与使用知识指南</h1>
+          <p class="section-desc">面向不同需求场景的系统化选购建议，不夸大解锁能力，不虚构测速排名。</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <a href="/guides/beginner/" class="glass-card guide-card">
+          <span class="badge">A+ 专题 · 新手入门</span>
+          <h2>新手机场入门指南</h2>
+          <p>什么是机场、如何挑选第一款月付套餐、注册与客户端导入的完整准备清单。</p>
+        </a>
+        <a href="/guides/budget/" class="glass-card guide-card">
+          <span class="badge">S 专题 · 学生预算</span>
+          <h2>学生与预算型套餐选购指南</h2>
+          <p>对比 ¥14.9–¥25 月付轻量档与百元内年付折月成本，避开低价隐性限制。</p>
+        </a>
+        <a href="/guides/anime-streaming/" class="glass-card guide-card">
+          <span class="badge">S 专题 · 追番影音</span>
+          <h2>动漫及日常影音使用需求指南</h2>
+          <p>量化 720p/1080p/4K 追番月度流量消耗，合理匹配 100GB–300GB 档位。</p>
+        </a>
+        <a href="/guides/network/" class="glass-card guide-card">
+          <span class="badge">A+ 专题 · 线路百科</span>
+          <h2>网络线路与稳定性基础知识</h2>
+          <p>科普 IEPL 专线、IPLC 与 BGP 调度的差异，以及延迟、速度、稳定性的关系。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .guide-card {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: var(--text-primary);
+    transition: transform 0.2s ease;
+  }
+  .guide-card:hover {
+    transform: translateY(-3px);
+  }
+  .guide-card p {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--text-secondary);
+  }
+</style>

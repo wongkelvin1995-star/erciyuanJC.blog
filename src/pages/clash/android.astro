@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS } from '../../data/brands';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: 'Clash 安装指南', url: '/clash/install/' },
+  { name: 'Android 安装教程', url: '/clash/android/' },
+];
+---
+
+<BaseLayout
+  title="Clash 安卓下载与安装教程 - Clash Meta for Android v2.11.37 | 二次元机场"
+  description="安卓手机安装 Clash Meta for Android (CMFA v2.11.37) 的完整教程：APK架构选择、订阅导入、分应用代理与后台防杀设置。"
+  canonicalPath="/clash/android/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container" style="max-width:920px;">
+      <article class="glass-card" style="padding:28px;">
+        <span class="badge">Android 7.0+ · CMFA v2.11.37</span>
+        <h1>Clash 安卓下载与安装教程</h1>
+        <p>由于原版 Clash for Android 已停更，安卓端推荐使用 MetaCubeX 官方维护的 <strong>Clash Meta for Android (CMFA)</strong>（核实版本 <code>v2.11.37</code>，发布于 2026-11-11）。</p>
+
+        <h2>一、APK 架构选择</h2>
+        <p>前往 <a href="https://github.com/MetaCubeX/ClashMetaForAndroid/releases" target="_blank" rel="noopener noreferrer">官方 Releases</a>：现代安卓手机优先下载 <code>arm64-v8a</code> 版本；不确定设备架构时可下载 <code>universal</code> 通用包。</p>
+
+        <h2>二、配置与后台保活建议</h2>
+        <ol style="line-height:1.85;color:var(--text-secondary);">
+          <li>安装后进入「配置（Profiles）」→「新建」→「从 URL 导入」，粘贴您的机场订阅链接并保存选中。</li>
+          <li>返回主页点击「已停止」按钮启动 VPN 服务，首次启动需同意系统 VPN 连接请求。</li>
+          <li>在手机「电池设置」中将 CMFA 设为「无限制/允许后台运行」，避免切出桌面后断连。</li>
+        </ol>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+          <a href="/clash/download/" class="btn btn-primary btn-sm">返回下载中心</a>
+          <a href="/clash/compatibility/" class="btn btn-outline btn-sm">筛选兼容机场</a>
+          {BRANDS.slice(0, 4).map((b) => <a href={b.url} class="btn btn-outline btn-sm">{b.brandName}</a>)}
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

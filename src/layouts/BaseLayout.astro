@@ -1,0 +1,733 @@
+---
+import '../styles/global.css';
+
+interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogType?: string;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+  breadcrumbs?: BreadcrumbItem[];
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  ogType = 'website',
+  jsonLd,
+  breadcrumbs,
+  noindex = false,
+} = Astro.props;
+
+const siteUrl = 'https://erciyuanjc.blog';
+const normalizedPath = canonicalPath.endsWith('/') ? canonicalPath : `${canonicalPath}/`;
+const canonicalUrl = `${siteUrl}${normalizedPath === '//' ? '/' : normalizedPath}`;
+
+const baseSchema: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: '二次元机场',
+    url: siteUrl,
+    inLanguage: 'zh-CN',
+    description: '聚焦Clash客户端与第三方订阅兼容性的原创日系少女拟人化机场品牌图鉴与选购指南博客',
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${siteUrl}/search/?q={search_term_string}`,
+      'query-input': 'required name=search_term_string',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: '二次元机场',
+    url: siteUrl,
+    founder: { '@type': 'Person', name: '凯文' },
+  },
+];
+
+if (breadcrumbs && breadcrumbs.length > 0) {
+  baseSchema.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((b, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: b.name,
+      item: `${siteUrl}${b.url}`,
+    })),
+  });
+}
+
+if (jsonLd) {
+  if (Array.isArray(jsonLd)) {
+    baseSchema.push(...jsonLd);
+  } else {
+    baseSchema.push(jsonLd);
+  }
+}
+---
+
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-motion="on">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? (
+      <meta name="robots" content="noindex, follow" />
+    ) : (
+      <meta name="robots" content="index, follow" />
+    )}
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" type="application/rss+xml" title="二次元机场 RSS 订阅" href="/rss.xml" />
+
+    <!-- Open Graph -->
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="二次元机场" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Bing Webmaster Tools Verification Placeholder (replace content when verified in BWT) -->
+    <!-- <meta name="msvalidate.01" content="YOUR_BING_VERIFICATION_CODE" /> -->
+
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem('erciyuanjc_theme');
+          if (t === 'night' || t === 'light') {
+            document.documentElement.setAttribute('data-theme', t);
+          }
+          var m = localStorage.getItem('erciyuanjc_motion');
+          var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (m === 'off' || prefersReduced) {
+            document.documentElement.setAttribute('data-motion', 'off');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <script type="application/ld+json" set:html={JSON.stringify(baseSchema)} />
+  </head>
+  <body>
+    <div class="sakura-layer" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="site-logo" aria-label="二次元机场首页">
+          <span class="logo-emblem">✦</span>
+          <span class="logo-text">
+            <strong>二次元机场</strong>
+            <small>20位少女的机场世界</small>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="主导航">
+          <a href="/ranking/">推荐榜</a>
+          <a href="/characters/">少女图鉴</a>
+          <a href="/brands/">20家品牌</a>
+          <a href="/node-tests/">节点实测</a>
+          <a href="/pricing/">套餐价格</a>
+          <a href="/coupons/">优惠码</a>
+          <a href="/tools/">实用工具</a>
+          <a href="/articles/">原创文章</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="/search/" class="icon-btn" aria-label="全站搜索" title="全站搜索">🔍</a>
+          <a href="/collection/" class="icon-btn" aria-label="我的收藏与个人中心" title="我的收藏">
+            ♡ <span id="nav-fav-count" class="count-dot">0</span>
+          </a>
+          <button type="button" id="theme-toggle" class="icon-btn" aria-label="切换浅色与星夜模式" title="切换星夜模式">🌙</button>
+          <button type="button" id="motion-toggle" class="icon-btn" aria-label="开关页面动画效果" title="动画开关">🌸</button>
+          <button type="button" id="mobile-menu-btn" class="icon-btn mobile-only" aria-expanded="false" aria-controls="mobile-drawer" aria-label="展开菜单">☰</button>
+        </div>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer" hidden>
+        <nav class="mobile-nav" aria-label="移动端导航">
+          <a href="/">首页</a>
+          <a href="/ranking/">2026机场推荐榜</a>
+          <a href="/characters/">20位少女角色图鉴</a>
+          <a href="/worlds/">二次元品牌世界观</a>
+          <a href="/brands/">20家品牌资料库</a>
+          <a href="/node-tests/">全时段节点实测中心</a>
+          <a href="/pricing/">套餐价格中心</a>
+          <a href="/coupons/">优惠码中心</a>
+          <a href="/clients/">客户端兼容中心</a>
+          <a href="/compare/">品牌对比工具</a>
+          <a href="/tools/">实用工具中心</a>
+          <a href="/guides/">机场知识指南</a>
+          <a href="/articles/">原创文章中心</a>
+          <a href="/search/">全站智能搜索</a>
+          <a href="/collection/">少女收藏与个人中心</a>
+        </nav>
+      </div>
+    </header>
+
+    {breadcrumbs && breadcrumbs.length > 0 && (
+      <nav class="breadcrumb-bar" aria-label="面包屑导航">
+        <div class="container">
+          <ol class="breadcrumb-list">
+            {breadcrumbs.map((b, idx) => (
+              <li>
+                {idx < breadcrumbs.length - 1 ? (
+                  <a href={b.url}>{b.name}</a>
+                ) : (
+                  <span aria-current="page">{b.name}</span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </nav>
+    )}
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <!-- Floating Compare Tray -->
+    <div id="compare-tray" class="compare-tray" hidden aria-live="polite">
+      <div class="compare-tray-inner">
+        <span id="compare-tray-text">已选 0 家对比</span>
+        <a href="/compare/" id="compare-tray-go" class="btn btn-primary btn-sm">前往对比 →</a>
+        <button type="button" id="compare-tray-clear" class="btn btn-outline btn-sm">清空</button>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand-intro">
+            <div class="footer-brand">✦ 二次元机场 · Clash 机场推荐</div>
+            <p class="footer-subbrand">erciyuanJC.blog · 2026 Clash 网络探索指南</p>
+            <p class="footer-note">
+              专注于 Clash 机场推荐、机场节点比较、Clash 订阅配置、客户端安装下载及网络使用体验，结合主流机场品牌资料、套餐价格、协议兼容性及实际节点测速记录，为二次元爱好者提供实用的 Clash 机场选购参考与网络探索指南。
+            </p>
+            <p class="footer-note">
+              本站持续整理 Clash 客户端使用教程、订阅导入方式及机场网络资料，帮助用户了解不同 Clash 机场的服务特点与适用场景。
+            </p>
+          </div>
+
+          <nav class="footer-col" aria-label="Clash 机场推荐导航">
+            <h2>Clash 机场推荐</h2>
+            <ul>
+              <li><a href="/">Clash 机场推荐</a></li>
+              <li><a href="/ranking/">Clash 机场排行榜</a></li>
+              <li><a href="/benchmarks/">Clash 节点比较</a></li>
+              <li><a href="/pricing/">Clash 机场套餐</a></li>
+              <li><a href="/clash/compatibility/">Clash 机场订阅</a></li>
+              <li><a href="/clash/">Clash 机场选购指南</a></li>
+            </ul>
+          </nav>
+
+          <nav class="footer-col" aria-label="Clash 下载与安装导航">
+            <h2>Clash 下载与安装</h2>
+            <ul>
+              <li><a href="/clash/download/">Clash 客户端下载</a></li>
+              <li><a href="/clash/download/">Clash Verge Rev</a></li>
+              <li><a href="/clash/windows/">Clash Windows 客户端</a></li>
+              <li><a href="/clash/macos/">Clash macOS 客户端</a></li>
+              <li><a href="/clash/android/">Android Clash 兼容客户端</a></li>
+              <li><a href="/clash/install/">Clash 安装教程</a></li>
+            </ul>
+          </nav>
+
+          <nav class="footer-col" aria-label="Clash 使用指南导航">
+            <h2>Clash 使用指南</h2>
+            <ul>
+              <li><a href="/clash/subscription/">Clash 订阅导入</a></li>
+              <li><a href="/articles/clash-nodes-vs-airport-subscription/">Clash 节点配置</a></li>
+              <li><a href="/clash/rules/">Clash 代理模式</a></li>
+              <li><a href="/clash/rules/">Clash 规则配置</a></li>
+              <li><a href="/clash/troubleshooting/">Clash 连接故障排查</a></li>
+              <li><a href="/guides/beginner/">Clash 新手使用教程</a></li>
+            </ul>
+          </nav>
+
+          <nav class="footer-col" aria-label="关于二次元机场导航">
+            <h2>关于二次元机场</h2>
+            <ul>
+              <li><a href="/about/">关于本站</a></li>
+              <li><a href="/methodology/">机场推荐标准</a></li>
+              <li><a href="/node-tests/">节点测试说明</a></li>
+              <li><a href="/updates/">内容更新日志</a></li>
+              <li><a href="/contact/">联系与纠错</a></li>
+              <li><a href="/disclosure/">商业推广说明</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="footer-legal-links">
+            <a href="/privacy/">隐私政策</a>
+            <a href="/sitemap.xml">Sitemap</a>
+            <a href="/rss.xml">RSS订阅</a>
+          </div>
+          <p class="copyright">© 2026 二次元机场 · Clash 机场推荐与网络探索指南 · erciyuanJC.blog</p>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        var FAV_KEY = 'erciyuanjc_favorites';
+        var CMP_KEY = 'erciyuanjc_compare';
+        var HIST_KEY = 'erciyuanjc_history';
+
+        function readJson(key, fallback) {
+          try {
+            var raw = localStorage.getItem(key);
+            return raw ? JSON.parse(raw) : fallback;
+          } catch (e) {
+            return fallback;
+          }
+        }
+        function writeJson(key, val) {
+          try {
+            localStorage.setItem(key, JSON.stringify(val));
+          } catch (e) {}
+        }
+
+        // Theme & Motion
+        var themeBtn = document.getElementById('theme-toggle');
+        if (themeBtn) {
+          themeBtn.addEventListener('click', function () {
+            var cur = document.documentElement.getAttribute('data-theme') || 'light';
+            var next = cur === 'light' ? 'night' : 'light';
+            document.documentElement.setAttribute('data-theme', next);
+            try { localStorage.setItem('erciyuanjc_theme', next); } catch (e) {}
+            themeBtn.textContent = next === 'night' ? '☀️' : '🌙';
+          });
+          var initTheme = document.documentElement.getAttribute('data-theme');
+          themeBtn.textContent = initTheme === 'night' ? '☀️' : '🌙';
+        }
+
+        var motionBtn = document.getElementById('motion-toggle');
+        if (motionBtn) {
+          motionBtn.addEventListener('click', function () {
+            var cur = document.documentElement.getAttribute('data-motion') || 'on';
+            var next = cur === 'on' ? 'off' : 'on';
+            document.documentElement.setAttribute('data-motion', next);
+            try { localStorage.setItem('erciyuanjc_motion', next); } catch (e) {}
+            motionBtn.style.opacity = next === 'off' ? '0.5' : '1';
+          });
+          if (document.documentElement.getAttribute('data-motion') === 'off') {
+            motionBtn.style.opacity = '0.5';
+          }
+        }
+
+        // Mobile Drawer
+        var menuBtn = document.getElementById('mobile-menu-btn');
+        var drawer = document.getElementById('mobile-drawer');
+        if (menuBtn && drawer) {
+          menuBtn.addEventListener('click', function () {
+            var expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+            menuBtn.setAttribute('aria-expanded', String(!expanded));
+            drawer.hidden = expanded;
+          });
+        }
+
+        // Favorites & Compare sync
+        function syncUI() {
+          var favs = readJson(FAV_KEY, []);
+          var cmps = readJson(CMP_KEY, []);
+          var navCount = document.getElementById('nav-fav-count');
+          if (navCount) navCount.textContent = String(favs.length);
+
+          document.querySelectorAll('.js-fav-btn').forEach(function (btn) {
+            var slug = btn.getAttribute('data-slug');
+            var active = favs.indexOf(slug) !== -1;
+            btn.setAttribute('aria-pressed', String(active));
+            btn.textContent = active ? '♥ 已收藏' : '♡ 收藏角色/品牌';
+          });
+
+          document.querySelectorAll('.js-compare-btn').forEach(function (btn) {
+            var slug = btn.getAttribute('data-slug');
+            var active = cmps.indexOf(slug) !== -1;
+            btn.setAttribute('aria-pressed', String(active));
+            btn.textContent = active ? '✓ 已在对比中' : '⇄ 加入对比';
+          });
+
+          var tray = document.getElementById('compare-tray');
+          var trayText = document.getElementById('compare-tray-text');
+          if (tray && trayText) {
+            if (cmps.length > 0 && window.location.pathname.indexOf('/compare') !== 0) {
+              tray.hidden = false;
+              trayText.textContent = '已选 ' + cmps.length + '/3 家品牌进行对比';
+            } else {
+              tray.hidden = true;
+            }
+          }
+        }
+
+        document.addEventListener('click', function (e) {
+          var favBtn = e.target.closest('.js-fav-btn');
+          if (favBtn) {
+            var slug = favBtn.getAttribute('data-slug');
+            var favs = readJson(FAV_KEY, []);
+            var idx = favs.indexOf(slug);
+            if (idx === -1) favs.push(slug);
+            else favs.splice(idx, 1);
+            writeJson(FAV_KEY, favs);
+            syncUI();
+          }
+
+          var cmpBtn = e.target.closest('.js-compare-btn');
+          if (cmpBtn) {
+            var cslug = cmpBtn.getAttribute('data-slug');
+            var cmps = readJson(CMP_KEY, []);
+            var cidx = cmps.indexOf(cslug);
+            if (cidx === -1) {
+              if (cmps.length >= 3) {
+                cmps.shift();
+              }
+              cmps.push(cslug);
+            } else {
+              cmps.splice(cidx, 1);
+            }
+            writeJson(CMP_KEY, cmps);
+            syncUI();
+          }
+        });
+
+        var clearBtn = document.getElementById('compare-tray-clear');
+        if (clearBtn) {
+          clearBtn.addEventListener('click', function () {
+            writeJson(CMP_KEY, []);
+            syncUI();
+          });
+        }
+
+        // Record reading history
+        try {
+          var h = readJson(HIST_KEY, []);
+          var entry = { path: window.location.pathname, title: document.title, at: new Date().toISOString() };
+          h = h.filter(function (item) { return item.path !== entry.path; });
+          h.unshift(entry);
+          writeJson(HIST_KEY, h.slice(0, 20));
+        } catch (e) {}
+
+        syncUI();
+      })();
+    </script>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--bg-glass);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: 66px;
+  }
+  .site-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-primary);
+    flex-shrink: 0;
+  }
+  .logo-emblem {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--brand-purple) 0%, var(--sakura-pink) 100%);
+    color: #fff;
+    font-size: 18px;
+  }
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+  .logo-text strong {
+    font-size: 17px;
+  }
+  .logo-text small {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .main-nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .main-nav a {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    padding: 6px 2px;
+  }
+  .main-nav a:hover {
+    color: var(--brand-purple);
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 7px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border-soft);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font-size: 13px;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .count-dot {
+    font-weight: 700;
+    color: var(--brand-purple);
+  }
+  .mobile-only {
+    display: none;
+  }
+  .mobile-drawer {
+    border-top: 1px solid var(--border-soft);
+    background: var(--bg-card);
+    padding: 14px 20px;
+  }
+  .mobile-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .mobile-nav a {
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  @media (max-width: 1024px) {
+    .main-nav {
+      display: none;
+    }
+    .mobile-only {
+      display: inline-flex;
+    }
+  }
+  @media (max-width: 520px) {
+    .header-inner {
+      gap: 6px;
+      min-height: 58px;
+    }
+    .site-logo {
+      gap: 7px;
+    }
+    .logo-emblem {
+      width: 30px;
+      height: 30px;
+      font-size: 15px;
+      border-radius: 9px;
+    }
+    .logo-text strong {
+      font-size: 15px;
+    }
+    .logo-text small {
+      display: none;
+    }
+    .header-actions {
+      gap: 5px;
+    }
+    .icon-btn {
+      padding: 6px 8px;
+      font-size: 12px;
+    }
+  }
+  @media (max-width: 360px) {
+    .site-header .container {
+      padding: 0 10px;
+    }
+    .logo-emblem {
+      width: 26px;
+      height: 26px;
+      font-size: 13px;
+    }
+    .logo-text strong {
+      font-size: 13.5px;
+    }
+    .header-actions {
+      gap: 4px;
+    }
+    .icon-btn {
+      padding: 5px 6px;
+      font-size: 11px;
+    }
+  }
+  .breadcrumb-bar {
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-soft);
+    padding: 10px 0;
+    font-size: 13px;
+  }
+  .breadcrumb-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .breadcrumb-list li:not(:last-child)::after {
+    content: '/';
+    margin-left: 8px;
+    color: var(--text-muted);
+  }
+  .compare-tray {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 60;
+    background: var(--bg-card);
+    border: 1.5px solid var(--brand-purple);
+    border-radius: 999px;
+    padding: 8px 16px;
+    box-shadow: var(--shadow-hover);
+  }
+  .compare-tray-inner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .site-footer {
+    background: #1C192F;
+    color: #D9D3EB;
+    border-top: 1px solid #39334D;
+    padding: 40px 0 24px;
+    margin-top: 40px;
+    font-family: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Source Han Sans SC", system-ui, sans-serif;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.65fr repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+  }
+  @media (max-width: 1080px) {
+    .footer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .footer-brand-intro {
+      grid-column: 1 / -1;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #39334D;
+    }
+  }
+  @media (max-width: 560px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .footer-brand {
+    font-size: clamp(20px, 2vw, 24px);
+    font-weight: 700;
+    color: #AC8BFF;
+    line-height: 1.35;
+    margin-bottom: 4px;
+  }
+  .footer-subbrand {
+    font-size: 13px;
+    color: #A39BBE;
+    margin: 0 0 12px;
+  }
+  .footer-note {
+    font-size: 14.5px;
+    font-weight: 400;
+    color: #D9D3EB;
+    line-height: 1.75;
+    margin: 0 0 10px;
+  }
+  .footer-note:last-child {
+    margin-bottom: 0;
+  }
+  .footer-col h2 {
+    margin: 0 0 12px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #F5F0FF;
+    line-height: 1.4;
+  }
+  .footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .footer-col li a {
+    font-size: 13.5px;
+    font-weight: 400;
+    color: #D9D3EB;
+    line-height: 1.5;
+  }
+  .footer-col li a:hover {
+    color: #C4B5FD;
+  }
+  .footer-bottom {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid #39334D;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .footer-legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 12.5px;
+  }
+  .footer-legal-links a {
+    color: #A39BBE;
+  }
+  .footer-legal-links a:hover {
+    color: #C4B5FD;
+  }
+  .copyright {
+    margin: 0;
+    font-size: 12.5px;
+    color: #A39BBE;
+  }
+</style>

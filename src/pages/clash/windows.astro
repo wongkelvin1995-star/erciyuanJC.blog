@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS } from '../../data/brands';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: 'Clash 安装指南', url: '/clash/install/' },
+  { name: 'Windows 安装教程', url: '/clash/windows/' },
+];
+---
+
+<BaseLayout
+  title="Clash Windows 下载与安装教程 - Clash Verge Rev v2.5.10 | 二次元机场"
+  description="Windows 10/11 安装 Clash Verge Rev (v2.5.10) 的完整步骤：x64/arm64 包区分、订阅导入、系统代理开启与 TUN 服务模式权限说明。"
+  canonicalPath="/clash/windows/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container" style="max-width:920px;">
+      <article class="glass-card" style="padding:28px;">
+        <span class="badge">Windows 10 / 11 · Clash Verge Rev v2.5.10</span>
+        <h1>Clash Windows 下载与安装教程</h1>
+        <p>Windows 端目前推荐使用活跃维护的 <strong>Clash Verge Rev</strong>（核实版本 <code>v2.5.10</code>，发布于 2026-11-03）。如您使用的是灵动云等提供官方 Windows 客户端的品牌入门档，也可直接在服务商后台下载官方端免配置登录。</p>
+
+        <h2>一、选择正确的 Windows 安装包</h2>
+        <ul>
+          <li><strong>普通 Intel / AMD 电脑：</strong>在 <a href="https://github.com/clash-verge-rev/clash-verge-rev/releases" target="_blank" rel="noopener noreferrer">GitHub 官方 Releases</a> 选择 <code>Clash.Verge_x.x.x_x64-setup.exe</code>。</li>
+          <li><strong>ARM64 笔记本（如骁龙本）：</strong>选择带有 <code>arm64-setup.exe</code> 的安装文件。</li>
+        </ul>
+
+        <h2>二、安装与启用步骤</h2>
+        <ol style="line-height:1.85;color:var(--text-secondary);">
+          <li>运行安装程序并完成安装，首次启动若弹出 Windows 防火墙提示，请允许私有与公用网络访问。</li>
+          <li>在「订阅（Profiles）」页面粘贴支持第三方订阅的机场链接并点击导入（参考 <a href="/clash/subscription/">订阅导入教程</a>）。</li>
+          <li>在「设置」中开启 <strong>系统代理（System Proxy）</strong>；如需让终端或 UWP 应用走代理，需先安装「服务模式（Service Mode）」再开启 TUN 模式。</li>
+        </ol>
+
+        <h2>三、注意事项与常见相关品牌</h2>
+        <p>部分品牌基础套餐仅限官方客户端使用（如灵动云拂风/驭浪使用官方 Windows 客户端，破晓/凌霄可向客服申请第三方订阅）。建议购买前先在 <a href="/clash/compatibility/">Clash 机场兼容性数据库</a> 核对。</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+          <a href="/clash/download/" class="btn btn-primary btn-sm">返回下载中心</a>
+          <a href="/clash/compatibility/" class="btn btn-outline btn-sm">筛选兼容机场</a>
+          {BRANDS.slice(0, 4).map((b) => <a href={b.url} class="btn btn-outline btn-sm">{b.brandName}</a>)}
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

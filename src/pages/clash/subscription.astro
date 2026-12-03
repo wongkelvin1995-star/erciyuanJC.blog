@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '工具中心', url: '/tools/' },
+  { name: 'Clash 订阅导入', url: '/clash/subscription/' },
+];
+---
+
+<BaseLayout
+  title="Clash 订阅导入教程 - 从机场复制并安全导入订阅配置 | 二次元机场"
+  description="分步说明如何在 Clash Verge Rev 与 CMFA 中导入机场订阅链接，如何辨别官方客户端与第三方订阅限制，以及订阅 Token 安全保护建议。"
+  canonicalPath="/clash/subscription/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container" style="max-width:920px;">
+      <article class="glass-card" style="padding:28px;">
+        <span class="badge">Subscription Guide · 隐私保护声明</span>
+        <h1>Clash 订阅导入教程与安全规范</h1>
+        <p><strong>隐私声明：</strong>本站不提供任何在线订阅转换输入表单，也不会收集、上传或记录您的任何私人订阅链接与认证令牌。</p>
+
+        <h2>一、导入前的两项确认</h2>
+        <ol style="line-height:1.85;color:var(--text-secondary);">
+          <li>确认您购买的套餐已开放第三方 Clash 订阅权限（如灵动云仅破晓、凌霄套餐可向客服申请第三方订阅，拂风/驭浪等使用官方客户端）。</li>
+          <li>在服务商用户中心找到「一键导入 Clash」或「复制 Clash 订阅链接」，确保复制的是完整 HTTPS 地址。</li>
+        </ol>
+
+        <h2>二、在 Clash Verge Rev / CMFA 中导入</h2>
+        <ol style="line-height:1.85;color:var(--text-secondary);">
+          <li>打开客户端的「订阅（Profiles）」界面，粘贴订阅 URL 并点击「导入（Import）」。</li>
+          <li>等待配置拉取完成后，点击选中该配置文件使其生效，然后切换至「代理（Proxies）」页面确认节点列表已正常显示。</li>
+          <li>建议在订阅设置中开启适度的自动更新间隔，以便节点地址变动时自动同步。</li>
+        </ol>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+          <a href="/clash/compatibility/" class="btn btn-primary btn-sm">查询20家订阅领取条件 →</a>
+          <a href="/clash/troubleshooting/" class="btn btn-outline btn-sm">导入失败排查 →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

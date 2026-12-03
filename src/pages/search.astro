@@ -1,0 +1,198 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BRANDS } from '../data/brands';
+import { CHARACTER_MAP } from '../data/characters';
+import { ARTICLES } from '../data/articles';
+
+const searchIndex = {
+  brands: BRANDS.map((b) => {
+    const ch = CHARACTER_MAP.get(b.slug)!;
+    return {
+      rank: b.rank,
+      slug: b.slug,
+      name: b.brandName,
+      englishName: b.englishName,
+      alias: b.alias,
+      charName: ch.name,
+      worldName: ch.worldName,
+      coupon: b.coupon.code,
+      positioning: b.positioning,
+      clients: `${b.network.protocols} ${b.network.clientPolicy}`,
+      plansText: b.plans.map((p) => `${p.name} ${p.traffic}`).join(' '),
+      minMonthly: b.minMonthlyPrice,
+      minYearly: b.minYearlyPrice,
+      url: b.url,
+    };
+  }),
+  articles: ARTICLES.map((a) => ({
+    id: a.id,
+    title: a.title,
+    category: a.category,
+    description: a.description,
+    url: `/articles/${a.slug}/`,
+  })),
+};
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '全站智能搜索', url: '/search/' },
+];
+---
+
+<BaseLayout
+  title="全站智能搜索 - 搜索品牌、少女角色、套餐、文章与优惠码"
+  description="在二次元机场全站搜索20家机场品牌、别名、原创少女角色名、套餐规格、客户端支持、优惠码及30篇原创文章。"
+  canonicalPath="/search/"
+  breadcrumbs={breadcrumbs}
+  noindex={true}
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Smart Search · 全站检索</span>
+          <h1>全站智能搜索</h1>
+          <p class="section-desc">支持搜索品牌名称、别名（如 V2云、有一说一、LightSpeed）、角色名（如 紫灵、暮璃）、优惠码（如 ld888）、客户端或文章标题。</p>
+        </div>
+      </div>
+
+      <div class="search-box glass-card">
+        <input id="site-search-input" type="search" placeholder="输入关键词，例如：灵动云、紫灵、ld888、IEPL、Clash、年付..." autofocus />
+        <button type="button" id="site-search-clear" class="btn btn-outline btn-sm">清空</button>
+      </div>
+
+      <div id="search-status" class="search-status"></div>
+      <div id="search-results-brands" class="grid-3"></div>
+      <div id="search-results-articles" class="grid-2" style="margin-top:20px;"></div>
+      <div id="search-empty" class="glass-card empty-box" hidden>
+        <h3>未找到匹配的记录</h3>
+        <p>请尝试更换关键词，如输入品牌简称（灵动云、微风、FLYV）、角色名（紫灵、风音）或优惠码（ld888）。</p>
+        <a href="/brands/" class="btn btn-primary btn-sm">浏览全部20家品牌 →</a>
+      </div>
+    </div>
+  </section>
+
+  <script id="search-index-data" type="application/json" set:html={JSON.stringify(searchIndex)} />
+  <script is:inline>
+    (function () {
+      var data = JSON.parse(document.getElementById('search-index-data').textContent);
+      var input = document.getElementById('site-search-input');
+      var clearBtn = document.getElementById('site-search-clear');
+      var statusEl = document.getElementById('search-status');
+      var brandsEl = document.getElementById('search-results-brands');
+      var articlesEl = document.getElementById('search-results-articles');
+      var emptyEl = document.getElementById('search-empty');
+
+      function runSearch(raw) {
+        var q = (raw || '').trim().toLowerCase();
+        brandsEl.innerHTML = '';
+        articlesEl.innerHTML = '';
+
+        var bMatches = data.brands.filter(function (b) {
+          if (!q) return true;
+          var hay = [b.name, b.englishName, b.alias, b.charName, b.worldName, b.coupon, b.positioning, b.clients, b.plansText].join(' ').toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+
+        var aMatches = data.articles.filter(function (a) {
+          if (!q) return false;
+          var hay = [a.title, a.category, a.description].join(' ').toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+
+        if (bMatches.length === 0 && aMatches.length === 0) {
+          emptyEl.hidden = false;
+          statusEl.textContent = '共找到 0 条结果';
+          return;
+        }
+        emptyEl.hidden = true;
+        statusEl.textContent = q
+          ? '关键词「' + raw.trim() + '」匹配到 ' + bMatches.length + ' 家品牌、' + aMatches.length + ' 篇文章'
+          : '当前展示全部 20 家品牌（输入关键词可筛选品牌、角色与30篇原创文章）';
+
+        bMatches.forEach(function (b) {
+          var card = document.createElement('a');
+          card.href = b.url;
+          card.className = 'glass-card sr-card';
+          card.innerHTML =
+            '<span class="badge">#' + String(b.rank).padStart(2, '0') + ' ' + b.charName + ' · ' + b.worldName + '</span>' +
+            '<h3>' + b.name + ' (' + b.englishName + ')</h3>' +
+            '<p>' + b.positioning + '</p>' +
+            '<small>月付: ' + (b.minMonthly !== null ? '¥' + b.minMonthly : '详见') + ' · 优惠码: <code>' + b.coupon + '</code></small>';
+          brandsEl.appendChild(card);
+        });
+
+        aMatches.forEach(function (a) {
+          var card = document.createElement('a');
+          card.href = a.url;
+          card.className = 'glass-card sr-card';
+          card.innerHTML =
+            '<span class="badge badge-pink">文章 · ' + a.category + '</span>' +
+            '<h3>' + a.title + '</h3>' +
+            '<p>' + a.description + '</p>';
+          articlesEl.appendChild(card);
+        });
+      }
+
+      var params = new URLSearchParams(window.location.search);
+      var initQ = params.get('q') || '';
+      if (initQ) input.value = initQ;
+      runSearch(initQ);
+
+      input.addEventListener('input', function () { runSearch(input.value); });
+      clearBtn.addEventListener('click', function () {
+        input.value = '';
+        runSearch('');
+        input.focus();
+      });
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .search-box {
+    padding: 14px 18px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .search-box input {
+    flex: 1;
+    border: 1px solid var(--border-soft);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-family: inherit;
+  }
+  .search-status {
+    margin: 14px 0 18px;
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+  .sr-card {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--text-primary);
+  }
+  .sr-card h3 {
+    margin: 0;
+    font-size: 18px;
+  }
+  .sr-card p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--text-secondary);
+  }
+  .sr-card small {
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+  .empty-box {
+    padding: 28px;
+    text-align: center;
+  }
+</style>

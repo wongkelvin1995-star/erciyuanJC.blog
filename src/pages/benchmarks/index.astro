@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { NODE_TESTS } from '../../data/nodeTests';
+import { BRAND_BY_SLUG } from '../../data/brands';
+
+const utc8Slots = [
+  { range: '00:00–05:59', name: '凌晨观察时段', test: NODE_TESTS.find((t) => t.slug === 'twilight') },
+  { range: '06:00–08:59', name: '早间观察时段', test: NODE_TESTS.find((t) => t.slug === 'invisible') },
+  { range: '09:00–11:59', name: '上午观察时段', test: NODE_TESTS.find((t) => t.slug === 'flycat') },
+  { range: '12:00–13:59', name: '午间观察时段', test: undefined },
+  { range: '14:00–17:59', name: '下午观察时段', test: NODE_TESTS.find((t) => t.slug === 'laddercloud') },
+  { range: '18:00–19:59', name: '晚间过渡时段', test: NODE_TESTS.find((t) => t.slug === 'flyv') },
+  { range: '20:00–22:59', name: '晚间重点观察时段', test: NODE_TESTS.find((t) => t.slug === 'lingdongyun') },
+  { range: '23:00–23:59', name: '深夜观察时段', test: undefined },
+];
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '网络实测中心', url: '/benchmarks/' },
+];
+---
+
+<BaseLayout
+  title="机场网络实测中心 - UTC+8 24小时分时段节点延迟档案 - 二次元机场"
+  description="二次元机场网络实测中心：按中国标准时间 UTC+8 归档站长提供的 6 大真实节点测速截图与适用人群指南，无实测数据时段绝不模拟生成。"
+  canonicalPath="/benchmarks/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Network Benchmark Observatory PRO · UTC+8 归档</span>
+          <h1>机场网络实测中心 · 24小时分时段延迟档案</h1>
+          <p class="section-desc">所有数据严格提取自站长提供的真实节点测试截图（中国测试 · UTC+8）。单次截图仅代表该历史时间点的延迟与响应率，不代表实时在线率或全天稳定性；未提供截图的时段绝不生成模拟数据。</p>
+        </div>
+        <a href="/node-tests/" class="btn btn-primary btn-sm">查看全部实测原图与人群指南 →</a>
+      </div>
+
+      <h2 style="margin-bottom:14px;">中国时间 (UTC+8) 8 大观察时段归档</h2>
+      <div class="grid-4" style="margin-bottom:28px;">
+        {utc8Slots.map((slot) => (
+          <div class="glass-card" style="padding:16px;">
+            <span class="badge">{slot.range}</span>
+            <h3 style="margin:8px 0 4px;font-size:17px;">{slot.name}</h3>
+            {slot.test ? (
+              <div>
+                <p style="margin:0 0 6px;font-size:13.5px;">
+                  已收录：<strong>{slot.test.brandName}</strong>（<code>{slot.test.timeSlot}</code>）
+                </p>
+                <p style="margin:0 0 8px;font-size:13px;color:var(--text-secondary);">
+                  响应率 {slot.test.responseRate} · 均延 {slot.test.avgLatency}
+                </p>
+                <a href={`/node-tests/#chart-${slot.test.slug}`} class="btn btn-outline btn-sm">查看实测图 →</a>
+              </div>
+            ) : (
+              <p style="margin:0;font-size:13px;color:var(--text-muted);">该时段暂无站长上传实测截图，不生成虚拟数据。</p>
+            )}
+          </div>
+        ))}
+      </div>
+
+      <h2>已导入 6 份真实节点测速报告总览</h2>
+      <div class="table-wrap" style="margin-top:12px;">
+        <table>
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>UTC+8 测试时段</th>
+              <th>实测节点数</th>
+              <th>响应率</th>
+              <th>平均 / 最低 / 最高延迟</th>
+              <th>详情与原图</th>
+            </tr>
+          </thead>
+          <tbody>
+            {NODE_TESTS.filter((t) => t.hasChartImage).map((t) => {
+              const b = BRAND_BY_SLUG.get(t.slug);
+              return (
+                <tr>
+                  <td><a href={b ? b.url : `/brands/${t.slug}/`}><strong>{t.brandName}</strong></a></td>
+                  <td><code>{t.timeSlot}</code></td>
+                  <td>{t.respondedNodes}/{t.totalNodes}</td>
+                  <td><strong>{t.responseRate}</strong></td>
+                  <td>{t.avgLatency} / {t.minLatency} / {t.maxLatency}</td>
+                  <td><a href={`/node-tests/#chart-${t.slug}`} class="btn btn-sakura btn-sm">看截图与分析</a></td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

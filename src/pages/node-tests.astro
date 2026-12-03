@@ -1,0 +1,193 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { NODE_TESTS } from '../data/nodeTests';
+import { BRAND_BY_SLUG } from '../data/brands';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '全时段节点实测中心', url: '/node-tests/' },
+];
+---
+
+<BaseLayout
+  title="2026全时段机场节点实测与购买人群指南 - 6大实测图对比 - 二次元机场"
+  description="收录站长提供的凌晨01:00至晚间21:00全时段宽带节点实测图（灵动云、FLYV、暮光加速、隐形人、飞猫云、梯子云），结合延迟与响应率匹配合适购买人群。"
+  canonicalPath="/node-tests/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Node Latency & Time-Slot Tests · 站长提供原套餐实测</span>
+          <h1>2026全时段宽带节点实测与购买人群指南</h1>
+          <p class="section-desc">数据来源：品牌站长提供的原套餐节点测试图整理（中国测试 · UTC+8）。以下仅反映对应测试时段与网络环境下的延迟及响应率，不含带宽吞吐量测试，不代表长期固定在线率。</p>
+        </div>
+        <a href="/tools/match/" class="btn btn-primary btn-sm">去需求匹配器选套餐 →</a>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:32px;">
+        <table>
+          <thead>
+            <tr>
+              <th>序号</th>
+              <th>机场品牌</th>
+              <th>北京时间 (UTC+8)</th>
+              <th>网络时段定位</th>
+              <th>实测响应率 / 平均延迟</th>
+              <th>推荐购买人群</th>
+              <th>实测图</th>
+            </tr>
+          </thead>
+          <tbody>
+            {NODE_TESTS.map((t) => {
+              const b = BRAND_BY_SLUG.get(t.slug);
+              return (
+                <tr>
+                  <td>{String(t.order).padStart(2, '0')}</td>
+                  <td><a href={b ? b.url : `/brands/${t.slug}/`}><strong>{t.brandName}</strong></a></td>
+                  <td><code>{t.timeSlot}</code></td>
+                  <td>{t.slotLabel}</td>
+                  <td>
+                    <strong>{t.responseRate}</strong> · {t.avgLatency}
+                    <div style="font-size:12px;color:var(--text-muted);">最低 {t.minLatency} / 最高 {t.maxLatency}</div>
+                  </td>
+                  <td style="font-size:13px;">{t.targetAudience.join('、')}</td>
+                  <td>
+                    {t.hasChartImage ? (
+                      <a href={`#chart-${t.slug}`} class="btn btn-outline btn-sm">看实测图 ↓</a>
+                    ) : (
+                      <span class="badge badge-pink">待补原图</span>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="test-cards-list">
+        {NODE_TESTS.map((t) => {
+          const b = BRAND_BY_SLUG.get(t.slug);
+          return (
+            <article id={`chart-${t.slug}`} class="glass-card test-detail-card">
+              <div class="td-info">
+                <div class="td-badges">
+                  <span class="badge">#{String(t.order).padStart(2, '0')} · {t.timeSlot} (UTC+8)</span>
+                  <span class="badge badge-gold">{t.slotLabel}</span>
+                </div>
+                <h2><a href={b ? b.url : `/brands/${t.slug}/`}>{t.brandName} · 全时段节点实测与人群画像</a></h2>
+                <p class="td-summary">{t.summary}</p>
+                <div class="td-metrics">
+                  <div><small>测试口径</small><strong>{t.testDateNote}</strong></div>
+                  <div><small>响应率</small><strong>{t.responseRate}</strong></div>
+                  <div><small>平均延迟</small><strong>{t.avgLatency}</strong></div>
+                  <div><small>延迟区间</small><strong>{t.minLatency} ~ {t.maxLatency}</strong></div>
+                </div>
+                <p><strong>推荐主力使用时段：</strong>{t.recommendedWindow}</p>
+                <p><strong>适合购买人群：</strong>{t.audienceDetail}</p>
+                <div class="td-tags">
+                  {t.targetAudience.map((tag) => <span class="badge badge-pink">{tag}</span>)}
+                </div>
+                <p class="td-disclaimer">{t.disclaimer}</p>
+                {b && (
+                  <div class="td-actions">
+                    <a href={b.url} class="btn btn-primary btn-sm">查看 {t.brandName} 完整档案</a>
+                    <a href={b.affiliateUrl} target="_blank" rel="sponsored nofollow noopener noreferrer" class="btn btn-sakura btn-sm">前往推广入口 ↗</a>
+                  </div>
+                )}
+              </div>
+              {t.hasChartImage && t.chartImagePath && (
+                <div class="td-chart">
+                  <a href={t.chartImagePath} target="_blank" rel="noopener noreferrer" title="点击查看大图">
+                    <img src={t.chartImagePath} alt={t.chartAlt} loading="lazy" width="680" height="1020" />
+                  </a>
+                  <small>点击实测图可在新标签页查看原尺寸细节</small>
+                </div>
+              )}
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .test-cards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .test-detail-card {
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 24px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .test-detail-card {
+      grid-template-columns: 1fr;
+    }
+  }
+  .td-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .td-summary {
+    font-size: 15.5px;
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+  .td-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 12px 14px;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-sm);
+    margin: 12px 0;
+  }
+  .td-metrics small {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .td-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0;
+  }
+  .td-disclaimer {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-top: 10px;
+  }
+  .td-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .td-chart {
+    text-align: center;
+  }
+  .td-chart img {
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-soft);
+    box-shadow: var(--shadow-card);
+    width: 100%;
+    height: auto;
+  }
+  .td-chart small {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+</style>

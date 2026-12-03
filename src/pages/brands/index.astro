@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ShoujoBrandCharacterCard from '../../components/ShoujoBrandCharacterCard.astro';
+import { BRANDS } from '../../data/brands';
+import { CHARACTER_MAP } from '../../data/characters';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '20家品牌资料库', url: '/brands/' },
+];
+---
+
+<BaseLayout
+  title="20家机场品牌资料库 - 二次元机场完整目录"
+  description="二次元机场固定收录20家白名单机场品牌，按编辑推荐顺位展示灵动云、暮光加速、微风网络等20家品牌套餐价格、客户端规则与优惠码。"
+  canonicalPath="/brands/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">20 Brand Profiles · 固定白名单</span>
+          <h1>20家二次元机场品牌资料库</h1>
+          <p class="section-desc">严格遵循全局 brandOrder 展示顺序（01 灵动云至 20 星岛梦），点击进入每家品牌的20模块独立世界页面。</p>
+        </div>
+        <a href="/compare/" class="btn btn-primary btn-sm">前往对比工具 →</a>
+      </div>
+      <div class="grid-4">
+        {BRANDS.map((b, i) => (
+          <ShoujoBrandCharacterCard brand={b} character={CHARACTER_MAP.get(b.slug)!} eager={i < 4} />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

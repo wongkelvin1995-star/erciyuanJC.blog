@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CharacterVisual from '../components/CharacterVisual.astro';
+import { CHARACTERS } from '../data/characters';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '少女角色图鉴', url: '/characters/' },
+];
+---
+
+<BaseLayout
+  title="二次元机场图鉴 - 20位原创日系机场少女角色大全"
+  description="《Shoujo Airport Gijinka Character Library V1.0》完整收录灵动云紫灵、暮光加速暮璃、微风网络风音等20位原创日系成年女性角色立绘与世界观。"
+  canonicalPath="/characters/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Shoujo Airport Gijinka Character Library V1.0</span>
+          <h1>20位原创日系机场少女角色图鉴</h1>
+          <p class="section-desc">一机场、一少女、一立绘、一配色、一专属世界。角色设定仅作为原创艺术世界观，不代表真实网络性能或用户评价。</p>
+        </div>
+        <a href="/worlds/" class="btn btn-outline btn-sm">查看20重世界观地图 →</a>
+      </div>
+
+      <div class="grid-3">
+        {CHARACTERS.map((ch, idx) => (
+          <article class="glass-card char-codex-card" style={`border-top: 3px solid ${ch.primaryColor};`}>
+            <CharacterVisual character={ch} eager={idx < 3} />
+            <div class="char-codex-body">
+              <div class="char-head">
+                <span class="badge" style={`background:${ch.secondaryColor};color:${ch.primaryColor};`}>
+                  #{String(ch.rank).padStart(2, '0')} {ch.brandName}
+                </span>
+                <h2>{ch.name} · {ch.romaji}</h2>
+                <small>{ch.title}</small>
+              </div>
+              <p class="char-desc"><strong>世界：</strong>{ch.worldName} · {ch.styleTag}</p>
+              <p class="char-desc"><strong>外观：</strong>{ch.hairDescription}；{ch.outfitDescription}。</p>
+              <p class="char-desc"><strong>性格：</strong>{ch.personality}</p>
+              <div class="vn-dialogue">
+                <span class="vn-dialogue-speaker">{ch.name}</span>
+                <p style="margin:0;">{ch.dialogue}</p>
+              </div>
+              <div class="char-actions">
+                <a href={`/brands/${ch.slug}/`} class="btn btn-primary btn-sm">进入 {ch.brandName} 世界</a>
+                <button type="button" class="btn btn-outline btn-sm js-fav-btn" data-slug={ch.slug} aria-pressed="false">♡ 收藏</button>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .char-codex-card {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .char-codex-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+  .char-head h2 {
+    margin: 6px 0 2px;
+    font-size: 20px;
+  }
+  .char-head small {
+    color: var(--text-muted);
+    font-size: 12.5px;
+  }
+  .char-desc {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--text-secondary);
+  }
+  .char-actions {
+    margin-top: auto;
+    display: flex;
+    gap: 8px;
+    padding-top: 8px;
+  }
+  .char-actions .btn {
+    flex: 1;
+  }
+</style>

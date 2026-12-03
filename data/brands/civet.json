@@ -1,0 +1,205 @@
+{
+  "rank": 13,
+  "id": "civet",
+  "slug": "civet",
+  "url": "/brands/civet/",
+  "brandName": "灵猫网络",
+  "englishName": "Civet",
+  "alias": "灵猫",
+  "positioning": "全 IPLC 专线、不限设备的机场，年付性价比高",
+  "affiliateUrl": "https://vip02.civetaff.com/#/?code=hYsychWj",
+  "officialSiteRef": "独立官方域名未确认；以指定入口的实际目的地为准。",
+  "minMonthlyPrice": 25,
+  "minMonthlyPlanName": "Small",
+  "minMonthlyTraffic": "150GB/月",
+  "minMonthlyText": "¥25（Small，150GB/月）；活动档不保证在售。",
+  "minYearlyPrice": 85,
+  "minYearlyMonthlyEq": 7.08,
+  "minYearlyPlanName": "年付小包",
+  "minYearlyTraffic": "45GB/月",
+  "minYearlyText": "¥85/年（年付小包，45GB/月），折合 ¥7.08/月（一次付清，非月付）。",
+  "plans": [
+    {
+      "name": "年付小包",
+      "traffic": "45GB/月",
+      "trafficGB": 45,
+      "isOneTime": false,
+      "monthly": null,
+      "quarterly": null,
+      "halfYearly": null,
+      "yearly": 85,
+      "twoYear": null,
+      "threeYear": null,
+      "oneTime": null,
+      "raw": {
+        "套餐": "年付小包",
+        "流量": "45GB/月",
+        "月付": "—",
+        "季付": "—",
+        "半年": "—",
+        "年付": "85",
+        "两年": "—",
+        "三年": "—",
+        "一次性": "—"
+      }
+    },
+    {
+      "name": "Small",
+      "traffic": "150GB/月",
+      "trafficGB": 150,
+      "isOneTime": false,
+      "monthly": 25,
+      "quarterly": 65,
+      "halfYearly": null,
+      "yearly": 195,
+      "twoYear": null,
+      "threeYear": null,
+      "oneTime": null,
+      "raw": {
+        "套餐": "Small",
+        "流量": "150GB/月",
+        "月付": "25",
+        "季付": "65",
+        "半年": "—",
+        "年付": "195",
+        "两年": "—",
+        "三年": "—",
+        "一次性": "—"
+      }
+    },
+    {
+      "name": "Big",
+      "traffic": "300GB/月",
+      "trafficGB": 300,
+      "isOneTime": false,
+      "monthly": 45,
+      "quarterly": 125,
+      "halfYearly": null,
+      "yearly": 295,
+      "twoYear": null,
+      "threeYear": null,
+      "oneTime": null,
+      "raw": {
+        "套餐": "Big",
+        "流量": "300GB/月",
+        "月付": "45",
+        "季付": "125",
+        "半年": "—",
+        "年付": "295",
+        "两年": "—",
+        "三年": "—",
+        "一次性": "—"
+      }
+    },
+    {
+      "name": "不限时Small",
+      "traffic": "100GB 总量",
+      "trafficGB": 100,
+      "isOneTime": true,
+      "monthly": null,
+      "quarterly": null,
+      "halfYearly": null,
+      "yearly": null,
+      "twoYear": null,
+      "threeYear": null,
+      "oneTime": 100,
+      "raw": {
+        "套餐": "不限时Small",
+        "流量": "100GB 总量",
+        "月付": "—",
+        "季付": "—",
+        "半年": "—",
+        "年付": "—",
+        "两年": "—",
+        "三年": "—",
+        "一次性": "100"
+      }
+    },
+    {
+      "name": "不限时Big",
+      "traffic": "500GB 总量",
+      "trafficGB": 500,
+      "isOneTime": true,
+      "monthly": null,
+      "quarterly": null,
+      "halfYearly": null,
+      "yearly": null,
+      "twoYear": null,
+      "threeYear": null,
+      "oneTime": 350,
+      "raw": {
+        "套餐": "不限时Big",
+        "流量": "500GB 总量",
+        "月付": "—",
+        "季付": "—",
+        "半年": "—",
+        "年付": "—",
+        "两年": "—",
+        "三年": "—",
+        "一次性": "350"
+      }
+    },
+    {
+      "name": "定制大流量",
+      "traffic": "客服约定",
+      "trafficGB": null,
+      "isOneTime": false,
+      "monthly": 999,
+      "quarterly": null,
+      "halfYearly": null,
+      "yearly": null,
+      "twoYear": null,
+      "threeYear": null,
+      "oneTime": null,
+      "raw": {
+        "套餐": "定制大流量",
+        "流量": "客服约定",
+        "月付": "999",
+        "季付": "—",
+        "半年": "—",
+        "年付": "—",
+        "两年": "—",
+        "三年": "—",
+        "一次性": "—"
+      }
+    }
+  ],
+  "coupon": {
+    "code": "lingmao",
+    "discountText": "8折（用户已核实）",
+    "discountRate": 0.8,
+    "verifiedByUser": true,
+    "condition": "适用套餐与有效期以结账页面显示为准",
+    "rawNote": "`lingmao`；8 折（优惠 20%，用户已核实）。具体适用套餐、周期及叠加条件未确认。 实际以结算为准；以下为未折扣标价。"
+  },
+  "network": {
+    "lineType": "全 IPLC 专线",
+    "lineConfirmedByUser": false,
+    "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，50 个节点",
+    "protocols": "Shadowsocks、VLESS",
+    "clientPolicy": "Windows/macOS/Android/iOS 统一客户端；历史公告曾暂停通用订阅，需确认最新规则。",
+    "deviceSpeed": "公开套餐多数宣称不限设备或不限速；不视为实际速度、全套餐权益或 SLA 保证。定制/一次性包按各自限制。",
+    "afterSales": "从账号中心或客服确认退款、试用及服务规则；未承诺响应时效。",
+    "multiplier": "全节点 1x 倍率"
+  },
+  "testEvidence": [
+    "历史第三方截图索引：2026-08-11 18:45，MAI-TEST-BOT / 珠海联通5Gbps，54 个样本、5 个异常。非实时在线率。来源：https://jichanga.world/brands/",
+    "自有原始测速截图：本次未导入；下载、上传、延迟未测字段不填 0、不推算。历史记录不能当实时结果或跨品牌同条件排名。"
+  ],
+  "recommendations": [
+    "候选用户：45GB 轻量年包、150/300GB 周期用量或低频备用（依据套餐规格提出的选购建议，不是实测评价）。",
+    "选购：先核对客户端、流量及周期；预算不确定时优先短周期体验，不承诺流媒体/AI 解锁、低延迟或长期稳定。"
+  ],
+  "seoHints": [
+    "品牌词：灵猫网络、灵猫网络机场、灵猫网络VPN、灵猫网络官网。",
+    "长尾：灵猫网络套餐价格、灵猫网络优惠码、灵猫网络年付、灵猫网络节点、灵猫网络客户端、灵猫网络订阅、灵猫网络怎么样。",
+    "内容素材：按真实套餐对照预算；根据订阅规则解释设备接入；按已有证据讲明测试局限。不同博客重新组织，不复制文章或捏造体验。"
+  ],
+  "sourceConstraints": [
+    "套餐、线路、设备的主要公开档案：[机场日志品牌页](https://jichangrizhi.blog/airports/lingmaoyun/)（历史参考，非独立官方验证）。",
+    "优惠码及折扣：用户本次确认，优先于历史公开参考；助手未独立验券。",
+    "指定链接及展示顺序：用户提供；保留原样，不采用资料来源中的他人邀请码。",
+    "公开参考存在来源关联或转载可能；不把多站重复记录当独立证据。未确认内容不标“已核实”。遵守总索引发布规则。"
+  ],
+  "verifiedDate": "2026-12-03"
+}

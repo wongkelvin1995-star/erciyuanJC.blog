@@ -1,0 +1,184 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BRANDS } from '../data/brands';
+import { CHARACTER_MAP } from '../data/characters';
+
+const compareData = BRANDS.map((b) => {
+  const ch = CHARACTER_MAP.get(b.slug)!;
+  return {
+    rank: b.rank,
+    slug: b.slug,
+    name: b.brandName,
+    charName: ch.name,
+    worldName: ch.worldName,
+    url: b.url,
+    affiliateUrl: b.affiliateUrl,
+    positioning: b.positioning,
+    minMonthly: b.minMonthlyPrice !== null ? `¥${b.minMonthlyPrice} (${b.minMonthlyPlanName}, ${b.minMonthlyTraffic})` : '详见档案',
+    minYearly: b.minYearlyPrice !== null ? `¥${b.minYearlyPrice} (约¥${b.minYearlyMonthlyEq}/月)` : '—',
+    planCount: `${b.plans.length} 档`,
+    lineType: b.network.lineType,
+    regions: b.network.regions,
+    protocols: b.network.protocols,
+    clientPolicy: b.network.clientPolicy,
+    deviceSpeed: b.network.deviceSpeed,
+    coupon: `${b.coupon.code} (${b.coupon.discountText})`,
+  };
+});
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '品牌对比工具', url: '/compare/' },
+];
+---
+
+<BaseLayout
+  title="机场品牌对比工具 - 支持2至3家机场横向参数比较 - 二次元机场"
+  description="选择2至3家机场品牌，横向对比月付起步价、年付折月、套餐档数、线路协议、客户端政策、优惠码与服务限制。"
+  canonicalPath="/compare/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Multi-Brand Comparison · 2–3家对比</span>
+          <h1>双品牌与三品牌横向对比工具</h1>
+          <p class="section-desc">自由选择2至3家机场进行同屏对照。说明：价格较低不代表服务质量更好，请结合线路、客户端与流量额度综合判断。</p>
+        </div>
+      </div>
+
+      <div class="compare-selectors glass-card">
+        <div class="sel-group">
+          <label for="cmp-slot-0">品牌 A</label>
+          <select id="cmp-slot-0"></select>
+        </div>
+        <div class="sel-group">
+          <label for="cmp-slot-1">品牌 B</label>
+          <select id="cmp-slot-1"></select>
+        </div>
+        <div class="sel-group">
+          <label for="cmp-slot-2">品牌 C（可选）</label>
+          <select id="cmp-slot-2"></select>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-top:20px;">
+        <table id="compare-result-table">
+          <thead>
+            <tr id="compare-thead"></tr>
+          </thead>
+          <tbody id="compare-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script id="compare-brands-data" type="application/json" set:html={JSON.stringify(compareData)} />
+  <script is:inline>
+    (function () {
+      var brands = JSON.parse(document.getElementById('compare-brands-data').textContent);
+      var bySlug = {};
+      brands.forEach(function (b) { bySlug[b.slug] = b; });
+
+      var slots = [
+        document.getElementById('cmp-slot-0'),
+        document.getElementById('cmp-slot-1'),
+        document.getElementById('cmp-slot-2'),
+      ];
+
+      slots.forEach(function (sel, idx) {
+        if (idx === 2) {
+          var noneOpt = document.createElement('option');
+          noneOpt.value = '';
+          noneOpt.textContent = '— 不选第3家 —';
+          sel.appendChild(noneOpt);
+        }
+        brands.forEach(function (b) {
+          var opt = document.createElement('option');
+          opt.value = b.slug;
+          opt.textContent = '#' + String(b.rank).padStart(2, '0') + ' ' + b.name + '（' + b.charName + '）';
+          sel.appendChild(opt);
+        });
+      });
+
+      var saved = [];
+      try { saved = JSON.parse(localStorage.getItem('erciyuanjc_compare') || '[]'); } catch (e) {}
+      slots[0].value = saved[0] && bySlug[saved[0]] ? saved[0] : 'lingdongyun';
+      slots[1].value = saved[1] && bySlug[saved[1]] ? saved[1] : 'twilight';
+      slots[2].value = saved[2] && bySlug[saved[2]] ? saved[2] : 'breezenet';
+
+      var rowsConfig = [
+        ['编辑展示顺位', function (b) { return '#' + String(b.rank).padStart(2, '0'); }],
+        ['原创角色与世界', function (b) { return b.charName + ' · ' + b.worldName; }],
+        ['品牌定位', function (b) { return b.positioning; }],
+        ['最低记录月付', function (b) { return b.minMonthly; }],
+        ['最低记录年付', function (b) { return b.minYearly; }],
+        ['已记录套餐数', function (b) { return b.planCount; }],
+        ['线路资料', function (b) { return b.lineType; }],
+        ['节点地区', function (b) { return b.regions; }],
+        ['网络协议', function (b) { return b.protocols; }],
+        ['客户端与订阅政策', function (b) { return b.clientPolicy; }],
+        ['设备与速率说明', function (b) { return b.deviceSpeed; }],
+        ['优惠码及状态', function (b) { return b.coupon; }],
+      ];
+
+      function render() {
+        var selected = slots.map(function (s) { return bySlug[s.value]; }).filter(Boolean);
+        var thead = document.getElementById('compare-thead');
+        var tbody = document.getElementById('compare-tbody');
+
+        thead.innerHTML = '<th>对比维度</th>' + selected.map(function (b) {
+          return '<th><a href="' + b.url + '">' + b.name + '</a></th>';
+        }).join('');
+
+        tbody.innerHTML = rowsConfig.map(function (cfg) {
+          return '<tr><th>' + cfg[0] + '</th>' + selected.map(function (b) {
+            return '<td>' + (cfg[1](b) || '—') + '</td>';
+          }).join('') + '</tr>';
+        }).join('') + '<tr><th>直达入口</th>' + selected.map(function (b) {
+          return '<td><div style="display:flex;gap:6px;flex-wrap:wrap;"><a href="' + b.url + '" class="btn btn-outline btn-sm">详情</a><a href="' + b.affiliateUrl + '" target="_blank" rel="sponsored nofollow noopener noreferrer" class="btn btn-sakura btn-sm">注册 ↗</a></div></td>';
+        }).join('') + '</tr>';
+
+        try {
+          localStorage.setItem('erciyuanjc_compare', JSON.stringify(selected.map(function (b) { return b.slug; })));
+        } catch (e) {}
+      }
+
+      slots.forEach(function (s) { s.addEventListener('change', render); });
+      render();
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .compare-selectors {
+    padding: 18px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 768px) {
+    .compare-selectors {
+      grid-template-columns: 1fr;
+    }
+  }
+  .sel-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .sel-group label {
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .sel-group select {
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-soft);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 14px;
+  }
+</style>

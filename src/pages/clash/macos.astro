@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS } from '../../data/brands';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: 'Clash 安装指南', url: '/clash/install/' },
+  { name: 'macOS 安装教程', url: '/clash/macos/' },
+];
+---
+
+<BaseLayout
+  title="Clash Mac 下载与安装教程 - Apple Silicon 与 Intel 版 | 二次元机场"
+  description="macOS 安装 Clash Verge Rev (v2.5.10) 指南：区分 aarch64 与 x64 安装镜像、解决未知开发者拦截以及配置系统代理与 TUN。"
+  canonicalPath="/clash/macos/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container" style="max-width:920px;">
+      <article class="glass-card" style="padding:28px;">
+        <span class="badge">macOS 11+ · Clash Verge Rev v2.5.10</span>
+        <h1>Clash Mac 下载与安装教程</h1>
+        <p>Mac 用户请根据处理器芯片选择对应的 <strong>Clash Verge Rev</strong>（<code>v2.5.10</code>）安装镜像。</p>
+
+        <h2>一、Apple Silicon (M1–M4) 与 Intel 区分</h2>
+        <ul>
+          <li><strong>M1 / M2 / M3 / M4 芯片 Mac：</strong>下载文件名含 <code>aarch64.dmg</code> 的安装包。</li>
+          <li><strong>Intel 芯片旧款 Mac：</strong>下载文件名含 <code>x64.dmg</code> 的安装包。</li>
+        </ul>
+
+        <h2>二、安装与首次授权步骤</h2>
+        <ol style="line-height:1.85;color:var(--text-secondary);">
+          <li>打开 <code>.dmg</code> 镜像并将 Clash Verge 拖入「应用程序（Applications）」文件夹。</li>
+          <li>如系统提示“无法验证开发者”，请前往「系统设置 → 隐私与安全性」点击「仍要打开」。</li>
+          <li>导入机场订阅后，在菜单栏开启「系统代理」即可；如需开启 TUN 模式，首次启用需输入开机密码授权核心网络权限。</li>
+        </ol>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+          <a href="/clash/download/" class="btn btn-primary btn-sm">返回下载中心</a>
+          <a href="/clash/compatibility/" class="btn btn-outline btn-sm">筛选兼容机场</a>
+          {BRANDS.slice(0, 4).map((b) => <a href={b.url} class="btn btn-outline btn-sm">{b.brandName}</a>)}
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

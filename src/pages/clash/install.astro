@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const guides = [
+  { os: 'Windows', title: 'Clash Windows 安装教程 (Clash Verge Rev)', url: '/clash/windows/', desc: '涵盖 x64/arm64 安装包选择、Service Mode 服务模式与 TUN 虚拟网卡权限设置。' },
+  { os: 'macOS', title: 'Clash Mac 安装教程 (Apple Silicon / Intel)', url: '/clash/macos/', desc: '针对 M1–M4 与 Intel 芯片 Mac 的镜像选择、安全打开与系统代理权限说明。' },
+  { os: 'Android', title: 'Clash 安卓安装教程 (CMFA)', url: '/clash/android/', desc: '基于 Clash Meta for Android (v2.11.37) 的安装包校验、分应用代理与后台保活。' },
+  { os: 'iOS / iPadOS', title: 'iOS 兼容客户端使用指南 (Shadowrocket)', url: '/clash/ios/', desc: '说明 iOS 端非中国区 App Store 获取方式及机场官方 iOS 客户端指引差异。' },
+  { os: 'Linux', title: 'Clash Linux 安装教程 (.deb / AppImage)', url: '/clash/linux/', desc: '覆盖 Ubuntu / Debian / Arch 下的安装包部署、桌面托盘与 TUN 权限。' },
+];
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '工具中心', url: '/tools/' },
+  { name: 'Clash 安装指南', url: '/clash/install/' },
+];
+---
+
+<BaseLayout
+  title="Clash 安装教程中心 - Windows、macOS、Android、Linux 与 iOS 指南 | 二次元机场"
+  description="按 Windows、macOS、Android、Linux 与 iOS 分类整理的 Clash 客户端完整安装与配置步骤，基于官方开源项目实际版本编写。"
+  canonicalPath="/clash/install/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Install Guides · 5大平台完整教程</span>
+          <h1>Clash 客户端安装与配置教程中心</h1>
+          <p class="section-desc">所有教程均基于对应客户端的实际发布版本与官方文档编写，建议搭配官方下载中心使用。</p>
+        </div>
+        <a href="/clash/download/" class="btn btn-primary btn-sm">前往官方下载中心 →</a>
+      </div>
+
+      <div class="grid-3">
+        {guides.map((g) => (
+          <a href={g.url} class="glass-card" style="padding:22px;display:flex;flex-direction:column;gap:8px;color:var(--text-primary);">
+            <span class="badge">{g.os}</span>
+            <h2 style="margin:4px 0;font-size:19px;">{g.title}</h2>
+            <p style="margin:0;font-size:14px;color:var(--text-secondary);">{g.desc}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

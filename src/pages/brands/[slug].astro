@@ -1,0 +1,527 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CharacterVisual from '../../components/CharacterVisual.astro';
+import { BRANDS, getBrandFaqs, getBrandClashProfile, type BrandData } from '../../data/brands';
+import { CHARACTER_MAP } from '../../data/characters';
+import { ARTICLES } from '../../data/articles';
+import { NODE_TEST_BY_SLUG } from '../../data/nodeTests';
+
+export function getStaticPaths() {
+  return BRANDS.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+interface Props {
+  brand: BrandData;
+}
+
+const { brand } = Astro.props;
+const character = CHARACTER_MAP.get(brand.slug)!;
+const faqs = getBrandFaqs(brand);
+const clash = getBrandClashProfile(brand);
+const nodeTest = NODE_TEST_BY_SLUG.get(brand.slug);
+const relatedArticles = ARTICLES.filter((a) => a.relatedSlugs.includes(brand.slug)).slice(0, 4);
+const prevBrand = brand.rank > 1 ? BRANDS[brand.rank - 2] : null;
+const nextBrand = brand.rank < BRANDS.length ? BRANDS[brand.rank] : null;
+
+const shortName = brand.brandName.split('（')[0].split(' ')[0];
+const pageTitle = `${brand.brandName}机场推荐2026 - ${shortName}套餐价格、优惠码与${character.name}角色档案`;
+const pageDesc = `${brand.brandName}（第${brand.rank}位）完整品牌资料：${brand.positioning}，${brand.minMonthlyText || '多档月付'}，优惠码 ${brand.coupon.code}，含客户端政策、6条FAQ及原创角色${character.name}世界观。`;
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: f.answer,
+    },
+  })),
+};
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '20家品牌资料库', url: '/brands/' },
+  { name: brand.brandName, url: brand.url },
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDesc}
+  canonicalPath={brand.url}
+  breadcrumbs={breadcrumbs}
+  jsonLd={faqSchema}
+>
+  <!-- 01. 品牌专属 Hero & 02. 原创角色立绘 -->
+  <section class="brand-hero" style={`--b-primary: ${character.primaryColor}; --b-secondary: ${character.secondaryColor};`}>
+    <div class="container brand-hero-grid">
+      <div class="brand-hero-copy">
+        <div class="hero-badges">
+          <span class="badge" style={`background:${character.secondaryColor};color:${character.primaryColor};`}>
+            #{String(brand.rank).padStart(2, '0')} {brand.rank === 1 ? '· 第一旗舰推荐' : '· 编辑展示顺序'}
+          </span>
+          <span class="badge">{character.badgeIcon} {character.worldName}</span>
+          <span class="badge badge-gold">核查日期：{brand.verifiedDate}</span>
+        </div>
+
+        <h1>{brand.brandName}机场资料与套餐指南 · {character.name}</h1>
+        <p class="brand-lead">{brand.positioning}。英文名称：{brand.englishName}；别名：{brand.alias}。</p>
+
+        <div class="vn-dialogue">
+          <span class="vn-dialogue-speaker">{character.name}（{character.romaji}）· 角色导览台词</span>
+          <p style="margin:0;">{character.dialogue}</p>
+        </div>
+
+        <div class="brand-quick-stats glass-card">
+          <div>
+            <small>最低记录月付</small>
+            <strong>{brand.minMonthlyPrice !== null ? `¥${brand.minMonthlyPrice}/月` : '以官网为准'}</strong>
+          </div>
+          <div>
+            <small>最低记录年付</small>
+            <strong>{brand.minYearlyPrice !== null ? `¥${brand.minYearlyPrice}/年` : '以官网为准'}</strong>
+          </div>
+          <div>
+            <small>优惠码</small>
+            <strong><code>{brand.coupon.code}</code></strong>
+          </div>
+          <div>
+            <small>线路资料</small>
+            <strong>{brand.network.lineConfirmedByUser ? 'IEPL专线 (用户已核实)' : '详见下方档案'}</strong>
+          </div>
+        </div>
+
+        <div class="brand-hero-actions">
+          <a href={brand.affiliateUrl} target="_blank" rel="sponsored nofollow noopener noreferrer" class="btn btn-sakura">
+            前往 {shortName} 推广注册入口 ↗
+          </a>
+          <a href="#plans" class="btn btn-primary">查看完整套餐价格表</a>
+          <button type="button" class="btn btn-outline js-fav-btn" data-slug={brand.slug} aria-pressed="false">♡ 收藏角色/品牌</button>
+          <button type="button" class="btn btn-outline js-compare-btn" data-slug={brand.slug} aria-pressed="false">⇄ 加入对比</button>
+        </div>
+      </div>
+
+      <div class="brand-hero-art">
+        <div class="art-frame" style={`border-color: ${character.primaryColor};`}>
+          <CharacterVisual character={character} eager={true} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. 原创角色档案（视觉分区：虚构艺术设定） -->
+  <section class="section section-alt" aria-label="原创角色档案">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">03 · 虚构艺术设定分区（非真实网络参数）</span>
+          <h2 class="section-title">原创角色档案：{character.name}（{character.romaji}）</h2>
+          <p class="section-desc">以下角色世界观、外貌与性格设定仅作为二次元图鉴艺术创作，不代表真实网络性能、技术资质或用户评价。</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="glass-card box-pad">
+          <h3>角色外观与设定</h3>
+          <ul class="clean-list">
+            <li><strong>角色称号：</strong>{character.title}</li>
+            <li><strong>专属世界：</strong>{character.worldName}</li>
+            <li><strong>主配色方案：</strong>{character.styleTag}</li>
+            <li><strong>发型发色：</strong>{character.hairDescription}</li>
+            <li><strong>服饰设定：</strong>{character.outfitDescription}</li>
+          </ul>
+        </div>
+        <div class="glass-card box-pad">
+          <h3>人物性格与世界观</h3>
+          <p><strong>性格特征：</strong>{character.personality}</p>
+          <p><strong>世界观背景：</strong>{character.worldDescription}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. 品牌基本介绍 · 05. 服务定位 · 06. 发展资料 -->
+  <section class="section" aria-label="真实品牌基础资料">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">04–06 · 真实品牌资料分区</span>
+          <h2 class="section-title">{brand.brandName} 基本介绍与服务定位</h2>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="glass-card box-pad">
+          <h3>04 · 品牌基本介绍</h3>
+          <p>品牌名称：{brand.brandName}（{brand.englishName}），资料库标识 ID：<code>{brand.id}</code>。本站编辑展示顺位为第 {brand.rank} 位（非测速排名）。</p>
+          <p>官方参考入口信息：{brand.officialSiteRef}</p>
+        </div>
+        <div class="glass-card box-pad">
+          <h3>05 · 品牌服务定位与概述</h3>
+          <p>{brand.positioning}。</p>
+          <p>{brand.overview2026 || brand.minMonthlyText || '各周期套餐结构以官方在售清单为准。'}</p>
+        </div>
+        <div class="glass-card box-pad">
+          <h3>06 · 品牌发展与核查资料</h3>
+          <p>最新核查日期：<strong>{brand.verifiedDate}</strong>。</p>
+          <p>{brand.sourceConstraints[0] || '公开参考档案整理，不含实时后台接口同步。'}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07. 套餐完整价格表 · 08. 月付年付一次性说明 · 09. 流量重置规则 -->
+  <section id="plans" class="section section-alt" aria-label="套餐完整价格表">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">07–09 · 套餐价格与流量规则</span>
+          <h2 class="section-title">{brand.brandName} 完整套餐价格表</h2>
+          <p class="section-desc">单位：人民币元（未折扣标价）；“—”表示当前所选公开档案未列该周期价格，不代表免费或停售。</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>套餐名称</th>
+              <th>流量额度</th>
+              <th>月付</th>
+              <th>季付</th>
+              <th>半年</th>
+              <th>年付</th>
+              <th>两年</th>
+              <th>三年</th>
+              <th>一次性</th>
+            </tr>
+          </thead>
+          <tbody>
+            {brand.plans.map((p) => (
+              <tr>
+                <td><strong>{p.name}</strong></td>
+                <td>{p.traffic}</td>
+                <td>{p.monthly !== null ? `¥${p.monthly}` : '—'}</td>
+                <td>{p.quarterly !== null ? `¥${p.quarterly}` : '—'}</td>
+                <td>{p.halfYearly !== null ? `¥${p.halfYearly}` : '—'}</td>
+                <td>{p.yearly !== null ? `¥${p.yearly}` : '—'}</td>
+                <td>{p.twoYear !== null ? `¥${p.twoYear}` : '—'}</td>
+                <td>{p.threeYear !== null ? `¥${p.threeYear}` : '—'}</td>
+                <td>{p.oneTime !== null ? `¥${p.oneTime}` : '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2" style="margin-top:20px;">
+        <div class="glass-card box-pad">
+          <h3>08 · 月付、年付及一次性套餐说明</h3>
+          <p><strong>最低月付：</strong>{brand.minMonthlyText || '以套餐表为准'}</p>
+          <p><strong>最低年付及折月：</strong>{brand.minYearlyText || '未单列年付标价'}（年付折月 = 年付总价 ÷ 12，实际需一次付清）。</p>
+        </div>
+        <div class="glass-card box-pad">
+          <h3>09 · 流量与重置规则</h3>
+          <p>周期套餐按月度或对应账期额度计算；若档案中包含一次性/按量套餐，其标注为“总量”，不等于月度循环重置流量。具体重置日以用户中心面板为准。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10–14. 线路、地区、客户端、第三方订阅、设备规则 -->
+  <section class="section" aria-label="网络线路与客户端规则">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">10–14 · 网络技术与客户端兼容</span>
+          <h2 class="section-title">网络线路、地区与客户端支持信息</h2>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="glass-card box-pad">
+          <h3>10–11 · 网络线路与节点地区资料</h3>
+          <ul class="clean-list">
+            <li><strong>线路类型：</strong>{brand.network.lineType || '以服务商后台为准'}</li>
+            <li><strong>节点地区：</strong>{brand.network.regions || '以实时面板为准'}</li>
+            <li><strong>协议支持：</strong>{brand.network.protocols || '以用户中心为准'}</li>
+            {brand.network.multiplier && <li><strong>节点倍率：</strong>{brand.network.multiplier}</li>}
+          </ul>
+          {brand.streamingAiNotes && <p class="muted-note" style="color:var(--text-secondary);"><strong>适用场景参考：</strong>{brand.streamingAiNotes}</p>}
+          <p class="muted-note">提示：历史或宣传地区清单不代表实时全量在线状态。</p>
+        </div>
+        <div class="glass-card box-pad">
+          <h3>12–14 · 客户端、第三方订阅与设备规则</h3>
+          <ul class="clean-list">
+            <li><strong>客户端与订阅政策：</strong>{brand.network.clientPolicy || '以官方说明为准'}</li>
+            <li><strong>设备与速率说明：</strong>{brand.network.deviceSpeed || '以对应套餐条款为准'}</li>
+            <li><strong>售后与退款规则：</strong>{brand.network.afterSales || '请从账号中心或客服确认'}</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="glass-card box-pad" style="margin-top:20px;" id="clash-compat">
+        <h3>Clash / Mihomo 订阅与客户端兼容性专题</h3>
+        <div class="grid-2" style="margin-top:12px;">
+          <ul class="clean-list">
+            <li><strong>Clash 订阅支持情况：</strong>{clash.clashSubSupport}</li>
+            <li><strong>第三方订阅领取条件：</strong>{clash.thirdPartyCondition}</li>
+            <li><strong>Clash Verge 兼容性：</strong>{clash.clashVergeCompat}</li>
+            <li><strong>Clash Meta 兼容性：</strong>{clash.clashMetaCompat}</li>
+            <li><strong>Mihomo 内核兼容性：</strong>{clash.mihomoCompat}</li>
+          </ul>
+          <ul class="clean-list">
+            <li><strong>Windows 适用情况：</strong>{clash.platformSupport.windows}</li>
+            <li><strong>macOS 适用情况：</strong>{clash.platformSupport.macos}</li>
+            <li><strong>Android 适用情况：</strong>{clash.platformSupport.android}</li>
+          </ul>
+        </div>
+        <p class="muted-note">{clash.disclaimer}</p>
+      </div>
+
+      {nodeTest && (
+        <div class="glass-card box-pad" style="margin-top:20px;" id="node-test-chart">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+            <h3 style="margin:0;">站长实测节点数据与时段购买人群指南</h3>
+            <a href="/node-tests/" class="btn btn-outline btn-sm">查看全时段7家实测对比 →</a>
+          </div>
+          <div class={nodeTest.hasChartImage ? 'grid-2' : ''}>
+            <div>
+              <p><strong>测试时段：</strong><code>{nodeTest.timeSlot}</code>（{nodeTest.slotLabel}） · <strong>口径：</strong>{nodeTest.testDateNote}</p>
+              <p><strong>实测指标：</strong>响应率 <strong>{nodeTest.responseRate}</strong> · 平均延迟 <strong>{nodeTest.avgLatency}</strong>（最低 {nodeTest.minLatency} / 最高 {nodeTest.maxLatency}）</p>
+              <p>{nodeTest.summary}</p>
+              <p><strong>推荐主力时段：</strong>{nodeTest.recommendedWindow}</p>
+              <p><strong>适合购买人群：</strong>{nodeTest.audienceDetail}</p>
+              <p class="muted-note">{nodeTest.disclaimer}</p>
+            </div>
+            {nodeTest.hasChartImage && nodeTest.chartImagePath && (
+              <div style="text-align:center;">
+                <a href={nodeTest.chartImagePath} target="_blank" rel="noopener noreferrer">
+                  <img src={nodeTest.chartImagePath} alt={nodeTest.chartAlt} loading="lazy" width="600" height="900" style="border-radius:12px;border:1px solid var(--border-soft);width:100%;height:auto;" />
+                </a>
+                <small style="color:var(--text-muted);display:block;margin-top:6px;">点击查看原尺寸实测图</small>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- 15–18. 适用需求、优惠码、推广入口、优势与限制 -->
+  <section class="section section-alt" aria-label="适用需求、优惠与限制">
+    <div class="container">
+      <div class="grid-2">
+        <div class="glass-card box-pad">
+          <h3>15 · 适合的使用需求</h3>
+          <ul class="clean-list">
+            {brand.recommendations.map((r) => <li>{r}</li>)}
+          </ul>
+          <h3 style="margin-top:16px;">18 · 真实资料中的优势、测试证据与限制</h3>
+          <ul class="clean-list">
+            {brand.testEvidence.map((t) => <li>{t}</li>)}
+          </ul>
+        </div>
+
+        <div class="glass-card box-pad">
+          <h3>16 · 优惠活动与优惠码</h3>
+          <div class="coupon-box">
+            <div>
+              <small>优惠码</small>
+              <strong class="coupon-code-lg">{brand.coupon.code}</strong>
+            </div>
+            <div>
+              <small>折扣状态</small>
+              <strong>{brand.coupon.discountText}</strong>
+            </div>
+          </div>
+          <p>{brand.coupon.rawNote || brand.coupon.condition}</p>
+          <p class="muted-note">适用范围与有效期以结账页面实际显示为准，本站不将优惠码描述为永久有效或适用于全部套餐。</p>
+
+          <h3 style="margin-top:16px;">17 · 注册与购买入口</h3>
+          <p>通过以下本站指定推广入口访问，可能为本站带来推广佣金：</p>
+          <a href={brand.affiliateUrl} target="_blank" rel="sponsored nofollow noopener noreferrer" class="btn btn-sakura">
+            前往 {shortName} 注册入口 ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 19. 6条以上品牌专属FAQ -->
+  <section class="section" aria-label="品牌专属常见问题">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">19 · 6条品牌专属 FAQ</span>
+          <h2 class="section-title">{brand.brandName} 常见问题解答</h2>
+        </div>
+      </div>
+      <div class="faq-list">
+        {faqs.map((f) => (
+          <details class="faq-item glass-card" open>
+            <summary>{f.question}</summary>
+            <p>{f.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 20. 相关文章及其他品牌导航 -->
+  <section class="section section-alt" aria-label="相关文章与相邻品牌导航">
+    <div class="container">
+      <div class="grid-2">
+        <div class="glass-card box-pad">
+          <h3>20 · 相关原创专题文章</h3>
+          {relatedArticles.length > 0 ? (
+            <ul class="clean-list">
+              {relatedArticles.map((a) => (
+                <li><a href={`/articles/${a.slug}/`}>{a.title}</a></li>
+              ))}
+            </ul>
+          ) : (
+            <p><a href="/articles/">前往原创文章中心浏览全部30篇选购指南 →</a></p>
+          )}
+        </div>
+        <div class="glass-card box-pad">
+          <h3>继续浏览其他品牌世界</h3>
+          <div class="nav-neighbors">
+            {prevBrand ? (
+              <a href={prevBrand.url} class="btn btn-outline btn-sm">← #{String(prevBrand.rank).padStart(2, '0')} {prevBrand.brandName}</a>
+            ) : (
+              <a href="/brands/" class="btn btn-outline btn-sm">← 返回20家目录</a>
+            )}
+            {nextBrand ? (
+              <a href={nextBrand.url} class="btn btn-primary btn-sm">#{String(nextBrand.rank).padStart(2, '0')} {nextBrand.brandName} →</a>
+            ) : (
+              <a href="/ranking/" class="btn btn-primary btn-sm">查看完整推荐榜 →</a>
+            )}
+          </div>
+          <p class="muted-note" style="margin-top:12px;">资料来源：{brand.sourceConstraints.join('；')}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .brand-hero {
+    padding: 36px 0 44px;
+    background: linear-gradient(135deg, var(--b-secondary, var(--bg-secondary)) 0%, var(--bg-primary) 100%);
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .brand-hero-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 28px;
+    align-items: center;
+  }
+  @media (max-width: 880px) {
+    .brand-hero-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .brand-lead {
+    color: var(--text-secondary);
+    font-size: 15.5px;
+  }
+  .brand-quick-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    padding: 14px 16px;
+    margin: 16px 0;
+  }
+  @media (max-width: 640px) {
+    .brand-quick-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .brand-quick-stats small {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .brand-quick-stats strong {
+    font-size: 15px;
+  }
+  .brand-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .art-frame {
+    padding: 10px;
+    border-radius: var(--radius-lg);
+    border: 2px solid var(--b-primary, var(--brand-purple));
+    background: var(--bg-card);
+    box-shadow: var(--shadow-hover);
+  }
+  .box-pad {
+    padding: 20px;
+  }
+  .clean-list {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14.5px;
+    color: var(--text-secondary);
+  }
+  .muted-note {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: 10px 0 0;
+  }
+  .coupon-box {
+    display: flex;
+    gap: 20px;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-secondary);
+    margin-bottom: 12px;
+  }
+  .coupon-box small {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .coupon-code-lg {
+    font-family: ui-monospace, monospace;
+    font-size: 18px;
+    color: var(--brand-purple);
+  }
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .faq-item {
+    padding: 14px 18px;
+  }
+  .faq-item summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .faq-item p {
+    margin: 10px 0 0;
+    font-size: 14.5px;
+    color: var(--text-secondary);
+  }
+  .nav-neighbors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+</style>

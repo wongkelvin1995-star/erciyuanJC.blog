@@ -1,0 +1,234 @@
+{
+  "rank": 20,
+  "id": "stardream",
+  "slug": "stardream",
+  "url": "/brands/stardream/",
+  "brandName": "星岛梦 StarDream",
+  "englishName": "StarDream",
+  "alias": "XingDaoMeng / XDM",
+  "positioning": "套餐形式丰富的 IEPL / IPLC 专线机场，入门 ¥25 含 150 GB",
+  "affiliateUrl": "https://vip05.xdmaffvip.com/#/?code=hwCvKvoe",
+  "officialSiteRef": "以服务商推广入口及最新公告为准",
+  "minMonthlyPrice": null,
+  "minMonthlyPlanName": "贴心小包",
+  "minMonthlyTraffic": "60GB/月",
+  "minMonthlyText": "",
+  "minYearlyPrice": null,
+  "minYearlyMonthlyEq": null,
+  "minYearlyPlanName": "贴心小包",
+  "minYearlyTraffic": "60GB/月",
+  "minYearlyText": "",
+  "plans": [
+    {
+      "name": "贴心小包",
+      "traffic": "60GB/月",
+      "trafficGB": 60,
+      "monthly": null,
+      "quarterly": null,
+      "halfYearly": null,
+      "yearly": null,
+      "twoYear": null,
+      "threeYear": null,
+      "oneTime": null,
+      "raw": {
+        "套餐": "贴心小包",
+        "流量": "60GB/月",
+        "月付（元）": "—",
+        "年付（元）": "96",
+        "一次性（元）": "—"
+      }
+    },
+    {
+      "name": "超量150G",
+      "traffic": "150GB/月",
+      "trafficGB": 150,
+      "monthly": null,
+      "quarterly": null,
+      "halfYearly": null,
+      "yearly": null,
+      "twoYear": null,
+      "threeYear": null,
+      "oneTime": null,
+      "raw": {
+        "套餐": "超量150G",
+        "流量": "150GB/月",
+        "月付（元）": "25",
+        "年付（元）": "—",
+        "一次性（元）": "—"
+      }
+    },
+    {
+      "name": "进阶/澎湃300G",
+      "traffic": "300GB/月",
+      "trafficGB": 300,
+      "monthly": null,
+      "quarterly": null,
+      "halfYearly": null,
+      "yearly": null,
+      "twoYear": null,
+      "threeYear": null,
+      "oneTime": null,
+      "raw": {
+        "套餐": "进阶/澎湃300G",
+        "流量": "300GB/月",
+        "月付（元）": "50",
+        "年付（元）": "—",
+        "一次性（元）": "—"
+      }
+    },
+    {
+      "name": "闪光500G",
+      "traffic": "500GB/月",
+      "trafficGB": 500,
+      "monthly": null,
+      "quarterly": null,
+      "halfYearly": null,
+      "yearly": null,
+      "twoYear": null,
+      "threeYear": null,
+      "oneTime": null,
+      "raw": {
+        "套餐": "闪光500G",
+        "流量": "500GB/月",
+        "月付（元）": "70",
+        "年付（元）": "—",
+        "一次性（元）": "—"
+      }
+    },
+    {
+      "name": "旗舰1T",
+      "traffic": "1TB/月",
+      "trafficGB": 1024,
+      "monthly": null,
+      "quarterly": null,
+      "halfYearly": null,
+      "yearly": null,
+      "twoYear": null,
+      "threeYear": null,
+      "oneTime": null,
+      "raw": {
+        "套餐": "旗舰1T",
+        "流量": "1TB/月",
+        "月付（元）": "130",
+        "年付（元）": "—",
+        "一次性（元）": "—"
+      }
+    },
+    {
+      "name": "不限时100",
+      "traffic": "100GB总量",
+      "trafficGB": 100,
+      "isOneTime": true,
+      "monthly": null,
+      "quarterly": null,
+      "halfYearly": null,
+      "yearly": null,
+      "twoYear": null,
+      "threeYear": null,
+      "oneTime": null,
+      "raw": {
+        "套餐": "不限时100",
+        "流量": "100GB总量",
+        "月付（元）": "—",
+        "年付（元）": "—",
+        "一次性（元）": "100"
+      }
+    },
+    {
+      "name": "不限时300",
+      "traffic": "300GB总量",
+      "trafficGB": 300,
+      "isOneTime": true,
+      "monthly": null,
+      "quarterly": null,
+      "halfYearly": null,
+      "yearly": null,
+      "twoYear": null,
+      "threeYear": null,
+      "oneTime": null,
+      "raw": {
+        "套餐": "不限时300",
+        "流量": "300GB总量",
+        "月付（元）": "—",
+        "年付（元）": "—",
+        "一次性（元）": "300"
+      }
+    },
+    {
+      "name": "不限时1TB档",
+      "traffic": "1TB总量（另有500GB记录）",
+      "trafficGB": 1024,
+      "isOneTime": true,
+      "monthly": null,
+      "quarterly": null,
+      "halfYearly": null,
+      "yearly": null,
+      "twoYear": null,
+      "threeYear": null,
+      "oneTime": null,
+      "raw": {
+        "套餐": "不限时1TB档",
+        "流量": "1TB总量（另有500GB记录）",
+        "月付（元）": "—",
+        "年付（元）": "—",
+        "一次性（元）": "600"
+      }
+    },
+    {
+      "name": "定制套餐",
+      "traffic": "500GB/月",
+      "trafficGB": 500,
+      "monthly": null,
+      "quarterly": null,
+      "halfYearly": null,
+      "yearly": null,
+      "twoYear": null,
+      "threeYear": null,
+      "oneTime": null,
+      "raw": {
+        "套餐": "定制套餐",
+        "流量": "500GB/月",
+        "月付（元）": "680",
+        "年付（元）": "—",
+        "一次性（元）": "—"
+      }
+    }
+  ],
+  "coupon": {
+    "code": "nmw888",
+    "discountText": "公开参考新人9折（折扣未验券）",
+    "discountRate": null,
+    "verifiedByUser": false,
+    "condition": "最新MD记录为用户指定码 nmw888，折扣比例未现场验券，不套用8折；实际以结算为准",
+    "rawNote": "`nmw888`（用户指定）；公开资料多标注新人9折，用户未明确本品牌折扣比例，当前结算折扣及适用档位未确认，不归入已核实8折名单。"
+  },
+  "network": {
+    "lineType": "IEPL / IPLC 专线",
+    "lineConfirmedByUser": false,
+    "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，50+ 个节点",
+    "protocols": "Shadowsocks",
+    "clientPolicy": "",
+    "deviceSpeed": "",
+    "afterSales": "",
+    "multiplier": "全节点 1x 倍率"
+  },
+  "testEvidence": [
+    "第三方报告：2026-08-11 01:48，MAI-TEST-BOT / 联通5Gbps，平均下载约345Mbps、RTT约113ms（机场V报告）。无自有原图，非本站实测，不保证当前网络性能。"
+  ],
+  "recommendations": [
+    "低频用户比较60GB年付档；日常用户比较150GB月付；较高流量需求比较300GB至1TB档；备用需求比较一次性包。先验证实际线路及订阅权限再考虑长期付费。"
+  ],
+  "seoHints": [
+    "星岛梦、StarDream机场、星岛梦VPN、星岛梦套餐价格、星岛梦优惠码、星岛梦年付、星岛梦节点、星岛梦客户端、星岛梦怎么样。",
+    "内容方向：流量档位选择、按量包与年付差异、历史节点覆盖及实测方法。"
+  ],
+  "sourceConstraints": [
+    "套餐及历史测速：https://jichangv.world/jichang/xingdaomeng/",
+    "订阅与一次性包冲突：https://jichangtan.com/airports/xingdaomeng/",
+    "节点地区数量：https://jichangfangyuan.co/liang/xingdaomeng/",
+    "近期年付资料：https://jichangy.pro/scenes/budget/",
+    "另一月付价格版本：https://www.jichangtuijian.rest/airport/stardream/",
+    "优惠码由用户指定；公开资料9折未现场验券。遵守总索引规则，不把历史资料冒充实时在售或本站实测。"
+  ],
+  "verifiedDate": "2026-12-03"
+}

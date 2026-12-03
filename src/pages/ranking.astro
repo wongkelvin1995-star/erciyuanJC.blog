@@ -1,0 +1,126 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BRANDS } from '../data/brands';
+import { CHARACTER_MAP } from '../data/characters';
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '2026机场推荐排行榜（编辑展示顺序）',
+  numberOfItems: BRANDS.length,
+  itemListElement: BRANDS.map((b) => ({
+    '@type': 'ListItem',
+    position: b.rank,
+    name: b.brandName,
+    url: `https://erciyuanjc.blog${b.url}`,
+  })),
+};
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '2026机场推荐榜', url: '/ranking/' },
+];
+---
+
+<BaseLayout
+  title="2026机场推荐排行榜 - 20家机场品牌推荐与价格对照"
+  description="二次元机场2026年20家机场品牌推荐榜，按编辑展示顺序呈现灵动云、暮光加速、微风网络等20家套餐价格、流量与优惠信息。"
+  canonicalPath="/ranking/"
+  breadcrumbs={breadcrumbs}
+  jsonLd={itemListSchema}
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">SS-Tier Hub · 编辑推荐榜</span>
+          <h1>2026机场推荐排行榜 · 20家品牌展示</h1>
+          <p class="section-desc">声明：第01至第20名为本站编辑推荐展示顺序，并非实时客观测速排名。您可点击下方按钮按最低月付或年付临时重排。</p>
+        </div>
+        <div class="sort-controls">
+          <button type="button" class="btn btn-primary btn-sm js-sort" data-mode="default">默认编辑顺序</button>
+          <button type="button" class="btn btn-outline btn-sm js-sort" data-mode="monthly">按月付低→高</button>
+          <button type="button" class="btn btn-outline btn-sm js-sort" data-mode="yearly">按年付低→高</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="ranking-table">
+          <thead>
+            <tr>
+              <th>顺位</th>
+              <th>品牌与角色</th>
+              <th>品牌定位</th>
+              <th>最低月付</th>
+              <th>最低年付（折月）</th>
+              <th>优惠码</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            {BRANDS.map((b) => {
+              const ch = CHARACTER_MAP.get(b.slug)!;
+              return (
+                <tr
+                  data-rank={b.rank}
+                  data-monthly={b.minMonthlyPrice ?? 9999}
+                  data-yearly={b.minYearlyPrice ?? 9999}
+                >
+                  <td><strong>#{String(b.rank).padStart(2, '0')}</strong></td>
+                  <td>
+                    <a href={b.url}><strong>{b.brandName}</strong></a>
+                    <div style="font-size:12px;color:var(--text-muted);">{ch.badgeIcon} {ch.name} · {ch.worldName}</div>
+                  </td>
+                  <td>{b.positioning}</td>
+                  <td>{b.minMonthlyPrice !== null ? `¥${b.minMonthlyPrice} (${b.minMonthlyTraffic})` : '详见档案'}</td>
+                  <td>{b.minYearlyPrice !== null ? `¥${b.minYearlyPrice} (¥${b.minYearlyMonthlyEq}/月)` : '—'}</td>
+                  <td><code>{b.coupon.code}</code></td>
+                  <td>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                      <a href={b.url} class="btn btn-outline btn-sm">详情</a>
+                      <a href={b.affiliateUrl} target="_blank" rel="sponsored nofollow noopener noreferrer" class="btn btn-sakura btn-sm">入口 ↗</a>
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var tbody = document.querySelector('#ranking-table tbody');
+      var btns = document.querySelectorAll('.js-sort');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var mode = btn.getAttribute('data-mode');
+          btns.forEach(function (b) {
+            b.classList.remove('btn-primary');
+            b.classList.add('btn-outline');
+          });
+          btn.classList.remove('btn-outline');
+          btn.classList.add('btn-primary');
+
+          var rows = Array.from(tbody.querySelectorAll('tr'));
+          rows.sort(function (a, b) {
+            if (mode === 'monthly') return Number(a.getAttribute('data-monthly')) - Number(b.getAttribute('data-monthly'));
+            if (mode === 'yearly') return Number(a.getAttribute('data-yearly')) - Number(b.getAttribute('data-yearly'));
+            return Number(a.getAttribute('data-rank')) - Number(b.getAttribute('data-rank'));
+          });
+          rows.forEach(function (r) { tbody.appendChild(r); });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .sort-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+</style>

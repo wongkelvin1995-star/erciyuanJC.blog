@@ -1,0 +1,200 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS } from '../../data/brands';
+import { CHARACTER_MAP } from '../../data/characters';
+
+const matchData = BRANDS.map((b) => {
+  const ch = CHARACTER_MAP.get(b.slug)!;
+  return {
+    rank: b.rank,
+    slug: b.slug,
+    name: b.brandName,
+    charName: ch.name,
+    url: b.url,
+    affiliateUrl: b.affiliateUrl,
+    minMonthly: b.minMonthlyPrice,
+    minMonthlyTrafficGB: b.plans.find((p) => p.monthly === b.minMonthlyPrice)?.trafficGB ?? 0,
+    minMonthlyTraffic: b.minMonthlyTraffic || '详见档案',
+    minYearly: b.minYearlyPrice,
+    minYearlyEq: b.minYearlyMonthlyEq,
+    lineConfirmedByUser: b.network.lineConfirmedByUser,
+    lineType: b.network.lineType,
+    clientPolicy: b.network.clientPolicy,
+    supportsThirdPartyAll: !/仅.*申请|官方客户端为主/.test(b.network.clientPolicy),
+    couponCode: b.coupon.code,
+  };
+});
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '实用工具中心', url: '/tools/' },
+  { name: '个性化需求匹配', url: '/tools/match/' },
+];
+---
+
+<BaseLayout
+  title="个性化机场需求匹配工具 - 按预算、流量与客户端筛选 - 二次元机场"
+  description="输入月度预算上限、最低流量要求、付费周期与客户端偏好，从20家白名单机场中筛选符合真实档案条件的候选品牌。"
+  canonicalPath="/tools/match/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Smart Matcher · 真实数据筛选</span>
+          <h1>个性化机场需求匹配工具</h1>
+          <p class="section-desc">匹配结果完全依据20家档案的标价、流量与客户端规则过滤，不生成任何虚构评分。</p>
+        </div>
+      </div>
+
+      <div class="match-form glass-card">
+        <div class="mf-item">
+          <label for="m-budget">月均预算上限（人民币）</label>
+          <select id="m-budget">
+            <option value="999">不限预算</option>
+            <option value="15">¥15 / 月以内</option>
+            <option value="20">¥20 / 月以内</option>
+            <option value="25" selected>¥25 / 月以内</option>
+            <option value="35">¥35 / 月以内</option>
+          </select>
+        </div>
+        <div class="mf-item">
+          <label for="m-traffic">最低月流量需求</label>
+          <select id="m-traffic">
+            <option value="0">不限</option>
+            <option value="100" selected>至少 100GB / 月</option>
+            <option value="150">至少 150GB / 月</option>
+            <option value="200">至少 200GB / 月</option>
+          </select>
+        </div>
+        <div class="mf-item">
+          <label for="m-line">线路确认筛选</label>
+          <select id="m-line">
+            <option value="all" selected>全部线路类型</option>
+            <option value="user-iepl">仅显示用户已核实 IEPL 专线（灵动云）</option>
+          </select>
+        </div>
+        <div class="mf-item">
+          <label for="m-client">客户端偏好</label>
+          <select id="m-client">
+            <option value="all" selected>官方客户端或第三方均可</option>
+            <option value="third-party">优先基础档支持第三方订阅</option>
+          </select>
+        </div>
+      </div>
+
+      <p id="match-count" class="match-count"></p>
+      <div id="match-results" class="grid-3"></div>
+    </div>
+  </section>
+
+  <script id="match-data" type="application/json" set:html={JSON.stringify(matchData)} />
+  <script is:inline>
+    (function () {
+      var brands = JSON.parse(document.getElementById('match-data').textContent);
+      var bSel = document.getElementById('m-budget');
+      var tSel = document.getElementById('m-traffic');
+      var lSel = document.getElementById('m-line');
+      var cSel = document.getElementById('m-client');
+      var countEl = document.getElementById('match-count');
+      var resEl = document.getElementById('match-results');
+
+      function runMatch() {
+        var maxB = Number(bSel.value);
+        var minT = Number(tSel.value);
+        var line = lSel.value;
+        var cli = cSel.value;
+
+        var matched = brands.filter(function (b) {
+          if (b.minMonthly !== null && b.minMonthly > maxB) return false;
+          if (b.minMonthlyTrafficGB < minT) return false;
+          if (line === 'user-iepl' && !b.lineConfirmedByUser) return false;
+          if (cli === 'third-party' && !b.supportsThirdPartyAll) return false;
+          return true;
+        });
+
+        countEl.textContent = '共匹配到 ' + matched.length + ' 家符合条件的品牌（按编辑顺位展示）：';
+        resEl.innerHTML = '';
+
+        if (matched.length === 0) {
+          resEl.innerHTML = '<div class="glass-card" style="padding:20px;grid-column:1/-1;">当前筛选条件较严格，暂无完全匹配的基础档，建议放宽预算上限或流量门槛。</div>';
+          return;
+        }
+
+        matched.forEach(function (b) {
+          var div = document.createElement('div');
+          div.className = 'glass-card match-card';
+          div.innerHTML =
+            '<span class="badge">#' + String(b.rank).padStart(2, '0') + ' · ' + b.charName + '</span>' +
+            '<h3><a href="' + b.url + '">' + b.name + '</a></h3>' +
+            '<p><strong>匹配依据：</strong>最低月付 ¥' + b.minMonthly + '（' + b.minMonthlyTraffic + '），' + (b.minYearly ? '年付 ¥' + b.minYearly + '（折月 ¥' + b.minYearlyEq + '）' : '') + '。</p>' +
+            '<p style="font-size:13px;color:var(--text-secondary);"><strong>客户端政策：</strong>' + b.clientPolicy + '</p>' +
+            '<div style="display:flex;gap:8px;margin-top:auto;">' +
+              '<a href="' + b.url + '" class="btn btn-primary btn-sm">查看详情</a>' +
+              '<a href="' + b.affiliateUrl + '" target="_blank" rel="sponsored nofollow noopener noreferrer" class="btn btn-sakura btn-sm">入口 ↗</a>' +
+            '</div>';
+          resEl.appendChild(div);
+        });
+      }
+
+      [bSel, tSel, lSel, cSel].forEach(function (el) { el.addEventListener('change', runMatch); });
+      runMatch();
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .match-form {
+    padding: 18px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 860px) {
+    .match-form {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 520px) {
+    .match-form {
+      grid-template-columns: 1fr;
+    }
+  }
+  .mf-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .mf-item label {
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .mf-item select {
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-soft);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 13.5px;
+  }
+  .match-count {
+    margin: 18px 0 14px;
+    font-weight: 600;
+  }
+  .match-card {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .match-card h3 {
+    margin: 0;
+    font-size: 19px;
+  }
+  .match-card p {
+    margin: 0;
+    font-size: 13.5px;
+  }
+</style>

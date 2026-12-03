@@ -1,0 +1,207 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CLASH_CLIENTS } from '../../data/clashClients';
+
+const activeClients = CLASH_CLIENTS.filter((c) => c.maintenanceStatus !== '已停止维护（历史参考）');
+
+const softwareSchemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Clash Verge Rev',
+    operatingSystem: 'Windows, macOS, Linux',
+    softwareVersion: 'v2.5.10',
+    applicationCategory: 'NetworkingApplication',
+    downloadUrl: 'https://github.com/clash-verge-rev/clash-verge-rev/releases',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Clash Meta for Android',
+    operatingSystem: 'Android',
+    softwareVersion: 'v2.11.37',
+    applicationCategory: 'NetworkingApplication',
+    downloadUrl: 'https://github.com/MetaCubeX/ClashMetaForAndroid/releases',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Mihomo',
+    operatingSystem: 'Windows, macOS, Linux',
+    softwareVersion: 'v1.19.34',
+    applicationCategory: 'NetworkingApplication',
+    downloadUrl: 'https://github.com/MetaCubeX/mihomo/releases',
+  },
+];
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '工具中心', url: '/tools/' },
+  { name: 'Clash 客户端下载', url: '/clash/download/' },
+];
+---
+
+<BaseLayout
+  title="Clash 客户端下载中心 - Clash Verge Rev、CMFA 与 Mihomo 官方入口 | 二次元机场"
+  description="提供 Clash Verge Rev (v2.5.10)、Clash Meta for Android (v2.11.37)、Mihomo 内核 (v1.19.34) 等官方开源项目发布入口与维护状态说明，绝不转载来源不明的第三方安装包。"
+  canonicalPath="/clash/download/"
+  breadcrumbs={breadcrumbs}
+  jsonLd={softwareSchemas}
+>
+  <section class="pro-dark-sec">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="ptc-kicker">OFFICIAL RELEASES ONLY · 2026-12-03 核实</span>
+          <h1>Clash 客户端下载中心</h1>
+          <p class="ptc-sub">以下版本号与发布日期直接核实自对应 GitHub 官方 Releases，所有下载按钮均直链开源官方项目，本站不托管或修改任何第三方安装包。</p>
+        </div>
+        <a href="/clash/compatibility/" class="btn btn-primary btn-sm">查询兼容机场 →</a>
+      </div>
+
+      <div class="dl-grid">
+        {CLASH_CLIENTS.map((c) => (
+          <article class="dl-card">
+            <div class="dl-top">
+              <span class="dl-cat">{c.category}</span>
+              <span class={`dl-status ${c.maintenanceStatus === '活跃维护' ? 'ok' : c.maintenanceStatus === '第三方付费应用' ? 'warn' : 'arch'}`}>
+                {c.maintenanceStatus}
+              </span>
+            </div>
+            <h2>{c.name}</h2>
+            <p class="dl-desc">{c.summary}</p>
+            <dl class="dl-meta">
+              <div><dt>官方来源</dt><dd>{c.repoOrSource}</dd></div>
+              <div><dt>支持系统</dt><dd>{c.osList}</dd></div>
+              <div><dt>设备架构</dt><dd>{c.architectures}</dd></div>
+              <div><dt>核实版本</dt><dd><strong>{c.version}</strong></dd></div>
+              <div><dt>更新时间</dt><dd>{c.updatedAt}</dd></div>
+            </dl>
+            <div class="dl-actions">
+              {c.officialUrl.startsWith('http') ? (
+                <a href={c.officialUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">官方下载 ↗</a>
+              ) : (
+                <a href={c.officialUrl} class="btn btn-outline btn-sm">查看替代方案</a>
+              )}
+              <a href={c.installGuideUrl} class="btn btn-outline btn-sm">安装教程</a>
+              <a href={c.subGuideUrl} class="btn btn-outline btn-sm">订阅配置</a>
+              <a href={c.compatUrl} class="btn btn-sakura btn-sm">兼容机场</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .pro-dark-sec {
+    background: #151223;
+    color: #CEC4E3;
+    padding: 44px 0 64px;
+  }
+  .ptc-kicker {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #C4B5FD;
+    background: rgba(167, 139, 250, 0.16);
+    border: 1px solid #403354;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .pro-dark-sec h1 {
+    color: #F5F0FF;
+    font-size: clamp(28px, 3.6vw, 40px);
+    margin: 0 0 10px;
+  }
+  .ptc-sub {
+    color: #CEC4E3;
+    font-size: 15px;
+    max-width: 780px;
+    margin: 0;
+  }
+  .dl-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 28px;
+  }
+  @media (max-width: 980px) {
+    .dl-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 620px) {
+    .dl-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .dl-card {
+    background: #211A33;
+    border: 1px solid #403354;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .dl-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .dl-cat {
+    font-size: 12px;
+    font-weight: 700;
+    color: #A78BFA;
+    background: rgba(167, 139, 250, 0.15);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .dl-status {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .dl-status.ok { background: rgba(75, 168, 138, 0.2); color: #8CE0C4; }
+  .dl-status.warn { background: rgba(234, 203, 120, 0.2); color: #EACB78; }
+  .dl-status.arch { background: rgba(243, 169, 200, 0.18); color: #F3A9C8; }
+  .dl-card h2 {
+    color: #F5F0FF;
+    font-size: 20px;
+    margin: 0;
+  }
+  .dl-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #CEC4E3;
+    margin: 0;
+  }
+  .dl-meta {
+    margin: 0;
+    padding: 10px 12px;
+    background: rgba(21, 18, 35, 0.7);
+    border-radius: 10px;
+    font-size: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .dl-meta div {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .dl-meta dt { color: #9A90B8; flex-shrink: 0; }
+  .dl-meta dd { margin: 0; color: #F5F0FF; text-align: right; overflow-wrap: anywhere; }
+  .dl-actions {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+</style>

@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '知识指南', url: '/guides/' },
+  { name: '新手入门指南', url: '/guides/beginner/' },
+];
+---
+
+<BaseLayout
+  title="新手机场入门指南 - 机场是什么、怎么选与第一次购买准备 - 二次元机场"
+  description="面向零基础用户的机场入门指南：解释机场、订阅与客户端概念，提供第一次购买机场的6步检查清单与注意事项。"
+  canonicalPath="/guides/beginner/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container guide-wrap">
+      <div class="glass-card guide-body">
+        <span class="badge">A+ 核心栏目 · 新手入门</span>
+        <h1>新手机场入门指南：机场是什么、怎么选与怎么用</h1>
+        <p>第一次接触“机场”服务时，最重要的是先分清<strong>服务端账号（套餐）</strong>与<strong>本地软件（客户端）</strong>的关系：机场提供节点与订阅服务，而客户端负责在你的手机或电脑上建立连接。</p>
+
+        <h2>一、购买前先确认的三件事</h2>
+        <ul>
+          <li><strong>常用设备平台：</strong>先确认自己是 Windows、macOS、Android 还是 iOS，目标品牌提供官方客户端还是需要第三方订阅（如 Clash / Shadowrocket）。</li>
+          <li><strong>每月真实流量：</strong>普通网页与学习使用通常 60GB–120GB/月足够；高频看 1080p 视频建议 150GB–300GB/月，可用 <a href="/tools/traffic/">流量需求计算器</a> 估算。</li>
+          <li><strong>优先短周期试错：</strong>首次接触任何一家机场，优先选择月付档位体验，确认本地网络契合后再考虑年付。</li>
+        </ul>
+
+        <h2>二、注册与使用时的安全习惯</h2>
+        <p>务必核对推广入口跳转后的品牌名称与公告域名，不要将个人订阅链接发到公开聊天室或不明在线转换站。如对特定品牌有疑问，可先阅读 <a href="/articles/first-time-buying-airport-checklist/">第一次购买机场的完整准备清单</a>。</p>
+
+        <div class="guide-cta">
+          <a href="/tools/match/" class="btn btn-primary btn-sm">去需求匹配器选套餐 →</a>
+          <a href="/brands/lingdongyun/" class="btn btn-outline btn-sm">查看第01旗舰灵动云 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .guide-wrap { max-width: 920px; }
+  .guide-body { padding: 28px; }
+  .guide-body ul { line-height: 1.85; color: var(--text-secondary); }
+  .guide-cta { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+</style>

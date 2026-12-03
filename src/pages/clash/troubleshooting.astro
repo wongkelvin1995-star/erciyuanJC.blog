@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '工具中心', url: '/tools/' },
+  { name: 'Clash 故障排查', url: '/clash/troubleshooting/' },
+];
+---
+
+<BaseLayout
+  title="Clash 常见问题与故障排查指南 - 订阅更新、YAML报错与超时 | 二次元机场"
+  description="针对 Clash Verge Rev 与 CMFA 使用过程中常见的订阅更新失败、invalid YAML 报错、全节点 Timeout 与系统时间误差提供系统排查清单。"
+  canonicalPath="/clash/troubleshooting/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container" style="max-width:920px;">
+      <article class="glass-card" style="padding:28px;">
+        <span class="badge">Troubleshooting · 常见问题排查</span>
+        <h1>Clash 常见问题与故障排查指南</h1>
+
+        <h2>1. 订阅更新失败 / 网络超时</h2>
+        <p>先关闭系统代理尝试直连更新订阅；如本地运营商屏蔽了原订阅域名，请登录机场用户中心查看最新备用公告域名并重新复制订阅链接。</p>
+
+        <h2>2. 导入提示 invalid YAML 或节点列表为空</h2>
+        <p>常见原因为：1）服务器返回了网页跳转 HTML 而非配置文件；2）机场下发了 VLESS / Hysteria2 等新协议，而本地仍在使用已停更的旧版 Clash 内核。请更换至基于 Mihomo 内核的 Clash Verge Rev 或 CMFA。</p>
+
+        <h2>3. 节点全部显示 Timeout 但网络正常</h2>
+        <p>请检查电脑或手机的系统时间与时区是否准确（时间误差超过 90 秒会导致 TLS 与 VLESS 握手失败），并确认未同时运行其他 VPN 软件产生端口或虚拟网卡冲突。</p>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+          <a href="/clash/download/" class="btn btn-primary btn-sm">检查客户端版本 →</a>
+          <a href="/clash/compatibility/" class="btn btn-outline btn-sm">核对机场订阅权限 →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

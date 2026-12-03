@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BRANDS, getBrandFaqs } from '../data/brands';
+
+const allBrandFaqs = BRANDS.map((b) => ({
+  brand: b,
+  faqs: getBrandFaqs(b),
+}));
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '常见问题 FAQ', url: '/faq/' },
+];
+---
+
+<BaseLayout
+  title="全站常见问题 FAQ - 120条20家品牌专属问答汇总 - 二次元机场"
+  description="汇总二次元机场收录的20家品牌共计120条专属FAQ，覆盖月付年付价格、流量重置、客户端政策、优惠码条件与选购注意事项。"
+  canonicalPath="/faq/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">120 Brand FAQs · 20 × 6 专属解答</span>
+          <h1>全站常见问题与120条品牌专属 FAQ</h1>
+          <p class="section-desc">以下每家品牌均依据各自核查档案编写6条差异化问答，不共用同一套模板答案。</p>
+        </div>
+      </div>
+
+      <div class="faq-groups">
+        {allBrandFaqs.map(({ brand, faqs }) => (
+          <section class="glass-card faq-group">
+            <div class="fg-head">
+              <h2>#{String(brand.rank).padStart(2, '0')} <a href={brand.url}>{brand.brandName}</a></h2>
+              <a href={brand.url} class="btn btn-outline btn-sm">品牌详情 →</a>
+            </div>
+            {faqs.map((f) => (
+              <details class="fg-item">
+                <summary>{f.question}</summary>
+                <p>{f.answer}</p>
+              </details>
+            ))}
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .faq-groups { display: flex; flex-direction: column; gap: 18px; }
+  .faq-group { padding: 20px; }
+  .fg-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .fg-head h2 { margin: 0; font-size: 20px; }
+  .fg-item { padding: 10px 0; border-top: 1px dashed var(--border-soft); }
+  .fg-item summary { cursor: pointer; font-weight: 700; font-size: 15px; }
+  .fg-item p { margin: 8px 0 0; font-size: 14px; color: var(--text-secondary); }
+</style>

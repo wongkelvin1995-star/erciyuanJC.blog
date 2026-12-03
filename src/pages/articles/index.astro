@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ARTICLES } from '../../data/articles';
+
+const categories = ['全部', 'Clash专题', '二次元机场主题', '品牌专题', '价格及选购专题', '技术及新手专题'] as const;
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '原创文章中心', url: '/articles/' },
+];
+---
+
+<BaseLayout
+  title="Clash机场与二次元机场原创文章中心 - 54篇选购与兼容性指南"
+  description="二次元机场原创阅读中心，收录24篇Clash/Mihomo/Clash Verge深度指南及30篇20家品牌资料对比与选购文章。"
+  canonicalPath="/articles/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">30 Original Articles · 凯文署名</span>
+          <h1>二次元机场原创文章中心</h1>
+          <p class="section-desc">所有文章均基于20家机场公开核查资料撰写，定位为资料分析、套餐对比或选购指南，绝不虚构未进行的测速结果。</p>
+        </div>
+      </div>
+
+      <div class="cat-tabs" role="tablist" aria-label="文章分类筛选">
+        {categories.map((cat, idx) => (
+          <button type="button" class={`btn btn-sm ${idx === 0 ? 'btn-primary' : 'btn-outline'} js-cat-btn`} data-cat={cat}>
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      <div class="grid-3" id="articles-grid">
+        {ARTICLES.map((art) => (
+          <article class="glass-card art-card" data-category={art.category}>
+            <div class="art-meta">
+              <span class="badge">{art.category}</span>
+              {art.isHot && <span class="badge badge-pink">热门</span>}
+            </div>
+            <h2><a href={`/articles/${art.slug}/`}>{String(art.id).padStart(2, '0')}. {art.title}</a></h2>
+            <p>{art.description}</p>
+            <div class="art-foot">
+              <small>作者：{art.author} · 更新：{art.updatedAt}</small>
+              <a href={`/articles/${art.slug}/`} class="btn btn-outline btn-sm">阅读全文 →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var btns = document.querySelectorAll('.js-cat-btn');
+      var cards = document.querySelectorAll('#articles-grid .art-card');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var cat = btn.getAttribute('data-cat');
+          btns.forEach(function (b) {
+            b.classList.remove('btn-primary');
+            b.classList.add('btn-outline');
+          });
+          btn.classList.remove('btn-outline');
+          btn.classList.add('btn-primary');
+          cards.forEach(function (c) {
+            c.style.display = (cat === '全部' || c.getAttribute('data-category') === cat) ? 'flex' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .cat-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .art-card {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .art-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .art-card h2 {
+    font-size: 18px;
+    line-height: 1.4;
+    margin: 0;
+  }
+  .art-card h2 a {
+    color: var(--text-primary);
+  }
+  .art-card h2 a:hover {
+    color: var(--brand-purple);
+  }
+  .art-card p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin: 0;
+    flex: 1;
+  }
+  .art-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border-soft);
+  }
+  .art-foot small {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+</style>

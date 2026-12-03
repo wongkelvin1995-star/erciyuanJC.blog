@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS } from '../../data/brands';
+
+const yearlyRows = BRANDS.flatMap((b) =>
+  b.plans
+    .filter((p) => p.yearly !== null)
+    .map((p) => {
+      const y = Number(p.yearly);
+      return {
+        rank: b.rank,
+        brandName: b.brandName,
+        url: b.url,
+        planName: p.name,
+        traffic: p.traffic,
+        yearly: y,
+        monthlyEq: (y / 12).toFixed(2),
+      };
+    })
+);
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '套餐价格中心', url: '/pricing/' },
+  { name: '年付套餐对比', url: '/pricing/yearly/' },
+];
+---
+
+<BaseLayout
+  title="2026机场年付套餐价格对比 - 年付总价与折月成本 - 二次元机场"
+  description="汇总20家机场全部可记录年付套餐，清晰列示一次性年付总价与年付折月均摊金额，避免混淆。"
+  canonicalPath="/pricing/yearly/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Yearly Plans · 全部年付档位</span>
+          <h1>机场年付套餐价格与折月成本对比</h1>
+          <p class="section-desc">共整理 {yearlyRows.length} 个年付套餐记录。注意：年付需一次性支付整年费用，折月单价仅作成本对比参考。</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-primary btn-sm js-ysort" data-m="rank">默认顺位</button>
+          <button type="button" class="btn btn-outline btn-sm js-ysort" data-m="price">年付低→高</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="yearly-table">
+          <thead>
+            <tr>
+              <th>品牌顺位</th>
+              <th>品牌</th>
+              <th>套餐名称</th>
+              <th>月度流量</th>
+              <th>年付总价（一次付清）</th>
+              <th>折合月均</th>
+            </tr>
+          </thead>
+          <tbody>
+            {yearlyRows.map((r) => (
+              <tr data-rank={r.rank} data-price={r.yearly}>
+                <td>#{String(r.rank).padStart(2, '0')}</td>
+                <td><a href={r.url}><strong>{r.brandName}</strong></a></td>
+                <td>{r.planName}</td>
+                <td>{r.traffic}</td>
+                <td><strong>¥{r.yearly}/年</strong></td>
+                <td>约 ¥{r.monthlyEq}/月</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var tbody = document.querySelector('#yearly-table tbody');
+      document.querySelectorAll('.js-ysort').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var m = btn.getAttribute('data-m');
+          var rows = Array.from(tbody.querySelectorAll('tr'));
+          rows.sort(function (a, b) {
+            if (m === 'price') return Number(a.getAttribute('data-price')) - Number(b.getAttribute('data-price'));
+            return Number(a.getAttribute('data-rank')) - Number(b.getAttribute('data-rank'));
+          });
+          rows.forEach(function (r) { tbody.appendChild(r); });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

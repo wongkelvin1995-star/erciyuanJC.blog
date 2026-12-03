@@ -1,0 +1,209 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const clashTools = [
+  { num: '01', icon: '⬇️', title: 'Clash 客户端下载', desc: '核实收录 Clash Verge Rev、CMFA、Mihomo 内核与各平台官方发布入口。', url: '/clash/download/', cta: '前往下载中心' },
+  { num: '02', icon: '🛠️', title: 'Clash 安装指南', desc: 'Windows、macOS、Android、Linux 与 iOS 兼容端完整安装步骤与权限说明。', url: '/clash/install/', cta: '查看安装教程' },
+  { num: '03', icon: '🔗', title: 'Clash 订阅导入', desc: '分步演示如何安全复制并导入机场订阅链接，不收集或上传任何私人令牌。', url: '/clash/subscription/', cta: '学习订阅导入' },
+  { num: '04', icon: '🧩', title: 'Clash 兼容性查询', desc: '按 Mihomo、Verge Rev、官方客户端限制与协议筛选 20 家机场兼容档案。', url: '/clash/compatibility/', cta: '筛选兼容机场' },
+  { num: '05', icon: '🧭', title: 'Clash 规则与分流', desc: '理清 Rule 规则分流、Global 全局与 Direct 直连模式差异，减少流量浪费。', url: '/clash/rules/', cta: '阅读分流指南' },
+  { num: '06', icon: '🩺', title: 'Clash 故障排查', desc: '解决订阅更新失败、YAML 报错、节点 Timeout 与系统时间同步等常见异常。', url: '/clash/troubleshooting/', cta: '排查常见故障' },
+];
+
+const selectorTools = [
+  { num: '07', icon: '🔍', title: '全站智能搜索', desc: '支持检索 20 家机场品牌、别名、少女角色、套餐、优惠码及 56 篇原创文章。', url: '/search/', cta: '打开全站搜索' },
+  { num: '08', icon: '⚖️', title: 'Clash 机场对比', desc: '选择 2 至 3 家机场并排对照月付/年付标价、协议、客户端政策与服务限制。', url: '/compare/', cta: '开始横向对比' },
+  { num: '09', icon: '💰', title: '套餐预算计算器', desc: '清晰区分一次付清总金额与月均折算金额，支持已核实 8 折优惠码试算。', url: '/tools/budget/', cta: '测算套餐预算' },
+  { num: '10', icon: '📊', title: '流量需求计算器', desc: '根据每日追番/视频清晰度、时长与设备数估算月度 GB 流量需求。', url: '/tools/traffic/', cta: '估算月度流量' },
+  { num: '11', icon: '🎯', title: '机场智能需求匹配', desc: '按月均预算、最低流量、IEPL 专线确认与第三方订阅条件筛选真实套餐。', url: '/tools/match/', cta: '匹配合适机场' },
+  { num: '12', icon: '♡', title: '少女收藏与个人中心', desc: '本地保存收藏的少女角色、对比清单与阅读记录，无需注册账号。', url: '/collection/', cta: '进入个人中心' },
+];
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: 'Clash 客户端下载与机场实用工具中心', url: '/tools/' },
+];
+---
+
+<BaseLayout
+  title="Clash 客户端下载与机场实用工具中心 - 12大实用功能 | 二次元机场"
+  description="从 Clash 客户端下载、安装配置、机场订阅导入，到品牌对比、套餐预算及流量需求分析，二次元机场为用户提供一站式 Clash 机场选购与使用工具。"
+  canonicalPath="/tools/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="pro-tool-center">
+    <div class="container">
+      <header class="ptc-header">
+        <span class="ptc-kicker">CLASH ECOSYSTEM · 12 PRACTICAL TOOLS</span>
+        <h1>Clash 客户端下载与机场实用工具中心</h1>
+        <p class="ptc-intro">
+          从 Clash 客户端下载、安装配置、机场订阅导入，到品牌对比、套餐预算及流量需求分析，二次元机场为用户提供一站式 Clash 机场选购与使用工具。结合20家机场品牌资料，帮助用户选择适合自身设备、预算及网络需求的服务。
+        </p>
+      </header>
+
+      <div class="ptc-group">
+        <div class="ptc-group-head">
+          <h2>一、Clash 专属工具与教程（01–06）</h2>
+          <p>覆盖官方开源下载、系统安装、订阅导入、20家机场兼容性筛选、规则分流与故障排查。</p>
+        </div>
+        <div class="bento-grid">
+          {clashTools.map((item) => (
+            <a href={item.url} class="bento-card bento-card--highlight">
+              <div class="bc-top">
+                <span class="bc-num">{item.num}</span>
+                <span class="bc-icon" aria-hidden="true">{item.icon}</span>
+              </div>
+              <h3>{item.title}</h3>
+              <p>{item.desc}</p>
+              <span class="bc-cta">{item.cta} →</span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="ptc-group" style="margin-top:40px;">
+        <div class="ptc-group-head">
+          <h2>二、机场选购辅助工具（07–12）</h2>
+          <p>全部基于 20 家机场真实档案与本地浏览器运行，不收集任何个人订阅或账号信息。</p>
+        </div>
+        <div class="bento-grid">
+          {selectorTools.map((item) => (
+            <a href={item.url} class="bento-card">
+              <div class="bc-top">
+                <span class="bc-num">{item.num}</span>
+                <span class="bc-icon" aria-hidden="true">{item.icon}</span>
+              </div>
+              <h3>{item.title}</h3>
+              <p>{item.desc}</p>
+              <span class="bc-cta">{item.cta} →</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .pro-tool-center {
+    background: #151223;
+    color: #CEC4E3;
+    padding: 48px 0 64px;
+  }
+  .ptc-header {
+    max-width: 860px;
+    margin-bottom: 36px;
+  }
+  .ptc-kicker {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #C4B5FD;
+    background: rgba(167, 139, 250, 0.16);
+    border: 1px solid #403354;
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .ptc-header h1 {
+    color: #F5F0FF;
+    font-size: clamp(28px, 3.6vw, 42px);
+    font-weight: 700;
+    line-height: 1.35;
+    margin: 0 0 14px;
+  }
+  .ptc-intro {
+    color: #CEC4E3;
+    font-size: clamp(14px, 1.4vw, 16px);
+    line-height: 1.75;
+    margin: 0;
+  }
+  .ptc-group-head {
+    margin-bottom: 18px;
+  }
+  .ptc-group-head h2 {
+    color: #F5F0FF;
+    font-size: clamp(22px, 2.5vw, 28px);
+    font-weight: 700;
+    line-height: 1.35;
+    margin: 0 0 6px;
+  }
+  .ptc-group-head p {
+    color: #CEC4E3;
+    font-size: 14px;
+    margin: 0;
+  }
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  @media (max-width: 980px) {
+    .bento-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 600px) {
+    .bento-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .bento-card {
+    background: #211A33;
+    border: 1px solid #403354;
+    border-radius: 16px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: #CEC4E3;
+    text-decoration: none;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .bento-card--highlight {
+    border-color: rgba(167, 139, 250, 0.45);
+  }
+  .bento-card:hover {
+    transform: translateY(-4px);
+    border-color: #A78BFA;
+    box-shadow: 0 14px 32px rgba(167, 139, 250, 0.16);
+    color: #F5F0FF;
+  }
+  .bc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .bc-num {
+    font-size: 12px;
+    font-weight: 700;
+    color: #A78BFA;
+    background: rgba(167, 139, 250, 0.14);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .bc-icon {
+    font-size: 20px;
+  }
+  .bento-card h3 {
+    color: #F5F0FF;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.35;
+    margin: 0;
+  }
+  .bento-card p {
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: #CEC4E3;
+    margin: 0;
+    flex: 1;
+  }
+  .bc-cta {
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #C4B5FD;
+  }
+</style>

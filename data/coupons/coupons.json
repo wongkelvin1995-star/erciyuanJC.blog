@@ -1,0 +1,26 @@
+{
+  "updatedAt": "2026-12-01",
+  "disclaimer": "前19家优惠码由用户确认提供8折参考信息，星岛梦优惠码来自最新MD资料记录。本站未对所有套餐完成实时结算验券，具体适用套餐、折扣幅度与有效期请以服务商结算页面实际显示为准。",
+  "coupons": [
+    { "rank": 1, "slug": "lingdongyun", "brand": "灵动云", "code": "ld888", "discountText": "8折（用户已核实）", "discountRate": 0.8, "verifiedByUser": true, "condition": "历史记录：穿云、闲云、惊云、飞云、私人定制不适用；实际以结算为准" },
+    { "rank": 2, "slug": "twilight", "brand": "暮光加速", "code": "mm88", "discountText": "8折（用户已核实）", "discountRate": 0.8, "verifiedByUser": true, "condition": "适用套餐与有效期以结账页面显示为准" },
+    { "rank": 3, "slug": "breezenet", "brand": "微风网络", "code": "weifeng90", "discountText": "8折（用户已核实）", "discountRate": 0.8, "verifiedByUser": true, "condition": "适用套餐与有效期以结账页面显示为准" },
+    { "rank": 4, "slug": "flycat", "brand": "飞猫云", "code": "flycat888", "discountText": "8折（用户已核实）", "discountRate": 0.8, "verifiedByUser": true, "condition": "适用套餐与有效期以结账页面显示为准" },
+    { "rank": 5, "slug": "dalaoyun", "brand": "大佬云", "code": "dly88", "discountText": "8折（用户已核实）", "discountRate": 0.8, "verifiedByUser": true, "condition": "适用套餐与有效期以结账页面显示为准" },
+    { "rank": 6, "slug": "flyv", "brand": "FLYV", "code": "fly20", "discountText": "8折（用户已核实）", "discountRate": 0.8, "verifiedByUser": true, "condition": "适用套餐与有效期以结账页面显示为准" },
+    { "rank": 7, "slug": "wavenet", "brand": "浪网", "code": "lw888", "discountText": "8折（用户已核实）", "discountRate": 0.8, "verifiedByUser": true, "condition": "适用套餐与有效期以结账页面显示为准" },
+    { "rank": 8, "slug": "invisible", "brand": "隐形人", "code": "yxr888", "discountText": "8折（用户已核实）", "discountRate": 0.8, "verifiedByUser": true, "condition": "适用套餐与有效期以结账页面显示为准" },
+    { "rank": 9, "slug": "laddercloud", "brand": "梯子云", "code": "tzy888", "discountText": "8折（用户已核实）", "discountRate": 0.8, "verifiedByUser": true, "condition": "适用套餐与有效期以结账页面显示为准" },
+    { "rank": 10, "slug": "worryfree", "brand": "无忧连接", "code": "woyou666", "discountText": "8折（用户已核实）", "discountRate": 0.8, "verifiedByUser": true, "condition": "适用套餐与有效期以结账页面显示为准" },
+    { "rank": 11, "slug": "firefly", "brand": "Firefly", "code": "firefly", "discountText": "8折（用户已核实）", "discountRate": 0.8, "verifiedByUser": true, "condition": "适用套餐与有效期以结账页面显示为准" },
+    { "rank": 12, "slug": "globalcloud", "brand": "全球云", "code": "qq88", "discountText": "8折（用户已核实）", "discountRate": 0.8, "verifiedByUser": true, "condition": "适用套餐与有效期以结账页面显示为准" },
+    { "rank": 13, "slug": "civet", "brand": "灵猫网络", "code": "lingmao", "discountText": "8折（用户已核实）", "discountRate": 0.8, "verifiedByUser": true, "condition": "适用套餐与有效期以结账页面显示为准" },
+    { "rank": 14, "slug": "flashleap", "brand": "闪跃 FlashLeap", "code": "shanyue", "discountText": "8折（用户已核实）", "discountRate": 0.8, "verifiedByUser": true, "condition": "适用套餐与有效期以结账页面显示为准" },
+    { "rank": 15, "slug": "kuajie", "brand": "跨界云", "code": "kuajie", "discountText": "8折（用户已核实）", "discountRate": 0.8, "verifiedByUser": true, "condition": "适用套餐与有效期以结账页面显示为准" },
+    { "rank": 16, "slug": "sogo", "brand": "Sogo云", "code": "SOGO10000", "discountText": "8折（用户已核实）", "discountRate": 0.8, "verifiedByUser": true, "condition": "适用套餐与有效期以结账页面显示为准" },
+    { "rank": 17, "slug": "v2yun", "brand": "唯兔云（V2云）", "code": "rabbit", "discountText": "8折（用户已核实）", "discountRate": 0.8, "verifiedByUser": true, "condition": "适用套餐与有效期以结账页面显示为准" },
+    { "rank": 18, "slug": "u1s1", "brand": "U1S1（有一说一）", "code": "U1S1", "discountText": "8折（用户已核实）", "discountRate": 0.8, "verifiedByUser": true, "condition": "适用套餐与有效期以结账页面显示为准" },
+    { "rank": 19, "slug": "lightspeed", "brand": "光速云 LightSpeed", "code": "AMM", "discountText": "8折（用户已核实）", "discountRate": 0.8, "verifiedByUser": true, "condition": "适用套餐与有效期以结账页面显示为准" },
+    { "rank": 20, "slug": "stardream", "brand": "星岛梦 StarDream", "code": "nmw888", "discountText": "公开参考新人9折（折扣未验券）", "discountRate": null, "verifiedByUser": false, "condition": "最新MD记录为用户指定码 nmw888，折扣比例未现场验券，不套用8折；实际以结算为准" }
+  ]
+}

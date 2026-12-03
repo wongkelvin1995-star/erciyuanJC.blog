@@ -1,0 +1,24 @@
+{
+  "name": "erciyuanjc-blog",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "二次元机场 · 原创日系少女拟人化机场品牌图鉴与选购指南博客 (https://erciyuanjc.blog/)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "typecheck": "astro check",
+    "test": "vitest run",
+    "audit": "node scripts/audit-site.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.7.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.8.0",
+    "vitest": "^3.1.0"
+  }
+}

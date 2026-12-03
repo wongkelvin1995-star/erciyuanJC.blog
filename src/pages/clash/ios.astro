@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS } from '../../data/brands';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: 'Clash 安装指南', url: '/clash/install/' },
+  { name: 'iOS 兼容客户端指南', url: '/clash/ios/' },
+];
+---
+
+<BaseLayout
+  title="Clash 苹果兼容客户端指南 - iOS / iPadOS Shadowrocket 与官方指引 | 二次元机场"
+  description="说明 iPhone / iPad 苹果设备如何选择 Shadowrocket 等兼容客户端或服务商指定的 iOS 官方客户端方案，强调合法合规获取。"
+  canonicalPath="/clash/ios/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container" style="max-width:920px;">
+      <article class="glass-card" style="padding:28px;">
+        <span class="badge">iOS / iPadOS · 兼容客户端指南</span>
+        <h1>Clash 苹果兼容客户端使用指南（iOS / iPadOS）</h1>
+        <p>iOS 平台没有名为“Clash 官方版”的 App Store 上架软件。苹果设备用户通常通过以下两种正规途径接入机场服务：</p>
+
+        <h2>一、途径 A：通用第三方代理客户端（如 Shadowrocket）</h2>
+        <p>Shadowrocket 等通用客户端属于第三方商业软件，需通过非中国区 App Store 账号购买下载。购买机场前请确认目标套餐是否开放第三方订阅导入权限（可前往 <a href="/clash/compatibility/">兼容性数据库</a> 筛选）。</p>
+
+        <h2>二、途径 B：使用机场提供的 iOS 客户端指引</h2>
+        <p>部分品牌（如灵动云）在档案中标注“iOS Nextin 以客服指引为准”，且基础档位不直接提供第三方订阅链接。此类情况请登录后联系官方客服获取最新 iOS 安装指引。</p>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+          <a href="/clash/download/" class="btn btn-primary btn-sm">返回下载中心</a>
+          <a href="/clash/compatibility/" class="btn btn-outline btn-sm">筛选兼容机场</a>
+          {BRANDS.slice(0, 4).map((b) => <a href={b.url} class="btn btn-outline btn-sm">{b.brandName}</a>)}
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
